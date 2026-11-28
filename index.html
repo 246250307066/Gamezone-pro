@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<<<<<<< HEAD
   <meta name="theme-color" content="#07111f">
   <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiR2FtZVpvbmUgUHJvIC0gU25vb2tlciAmIExvdW5nZSBQT1MiLCJzaG9ydF9uYW1lIjoiR2FtZVpvbmUiLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzA3MTExZiIsInRoZW1lX2NvbG9yIjoiIzA3MTExZiJ9">
 
@@ -19,6 +20,32 @@
       vertical-align: middle;
       flex-shrink: 0;
     }
+=======
+  <meta name="theme-color" content="#020617">
+  <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiR2FtZVpvbmUgUHJvIC0gU25vb2tlciAmIExvdW5nZSBQT1MiLCJzaG9ydF9uYW1lIjoiR2FtZVpvbmUiLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzAyMDYxNyIsInRoZW1lX2NvbG9yIjoiIzAyMDYxNyJ9">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     body {
       background-color: #020617;
       color: #f8fafc;
@@ -39,10 +66,13 @@
     .custom-scroll::-webkit-scrollbar-thumb:hover {
       background: #475569;
     }
+<<<<<<< HEAD
     .history-calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
     }
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     @keyframes pulse-subtle {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.85; transform: scale(1.02); }
@@ -50,6 +80,7 @@
     .pulse-running {
       animation: pulse-subtle 2.5s infinite ease-in-out;
     }
+<<<<<<< HEAD
     body[class] {
       background-color: #07111f;
       color: #e2e8f0;
@@ -215,13 +246,19 @@
         animation: none;
       }
     }
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     /* Thermal Bill Print Styling */
     @media print {
       body * {
         visibility: hidden !important;
       }
+<<<<<<< HEAD
       #printable-receipt, #printable-receipt *,
       #printable-report, #printable-report * {
+=======
+      #printable-receipt, #printable-receipt * {
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         visibility: visible !important;
       }
       #printable-receipt {
@@ -234,6 +271,7 @@
         color: #000 !important;
         background: #fff !important;
       }
+<<<<<<< HEAD
       #printable-report {
         display: none !important;
       }
@@ -266,6 +304,8 @@
         overflow-wrap: anywhere !important;
         font: 10pt/1.5 monospace !important;
       }
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     }
   </style>
 </head>
@@ -298,15 +338,23 @@
         <div class="bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 flex items-center gap-1.5 shadow-inner">
           <i class="fa-solid fa-coins text-amber-400 text-xs"></i>
           <span class="text-slate-400">Shift:</span>
+<<<<<<< HEAD
           <button type="button" id="header-total-revenue" onclick="toggleHeaderRevenueVisibility(event, 'shift')" title="Reveal shift revenue" aria-label="Reveal shift revenue" class="text-amber-400 font-mono font-bold">••••</button>
           <button type="button" onclick="openShiftRevenueModal()" title="View games and café revenue breakdown" aria-label="View shift revenue breakdown" class="text-slate-400 hover:text-amber-400">
             <i class="fa-solid fa-circle-info text-xs"></i>
           </button>
+=======
+          <span id="header-total-revenue" class="text-amber-400 font-mono font-bold">₹0</span>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         </div>
         <div class="bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 flex items-center gap-1.5 shadow-inner" title="All-Time Total Revenue (Including Closed Shifts)">
           <i class="fa-solid fa-vault text-emerald-400 text-xs"></i>
           <span class="text-slate-400">All-Time:</span>
+<<<<<<< HEAD
           <button type="button" id="header-alltime-revenue" onclick="toggleHeaderRevenueVisibility(event, 'allTime')" title="Reveal all-time revenue" aria-label="Reveal all-time revenue" class="text-emerald-400 font-mono font-bold">••••</button>
+=======
+          <span id="header-alltime-revenue" class="text-emerald-400 font-mono font-bold">₹0</span>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           <button onclick="openAllTimeAdjustModal()" title="Edit All-Time Balance & Log Expenses" class="text-[11px] text-slate-400 hover:text-amber-400 hover:bg-slate-700/60 p-1 rounded transition ml-0.5">
             <i class="fa-solid fa-pen-to-square"></i>
           </button>
@@ -323,9 +371,12 @@
         <button onclick="openCloseShopModal()" title="Close Shop / End Shift Summary" class="bg-rose-600 hover:bg-rose-500 text-white px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition shadow shadow-rose-600/20 active:scale-95">
           <i class="fa-solid fa-store-slash"></i> <span>Close Shop</span>
         </button>
+<<<<<<< HEAD
         <button onclick="openGamesEditorModal()" title="Edit PC and PS5 games" class="bg-indigo-500 hover:bg-indigo-400 text-white px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition shadow shadow-indigo-500/20 active:scale-95">
           <i class="fa-solid fa-gamepad"></i> <span class="hidden sm:inline">Edit Games</span>
         </button>
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         <button onclick="openNewStationModal()" title="Add Custom Table or Station" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition shadow shadow-amber-400/20 active:scale-95">
           <i class="fa-solid fa-plus"></i> <span class="hidden md:inline">Add Station</span>
         </button>
@@ -333,6 +384,7 @@
     </div>
   </header>
 
+<<<<<<< HEAD
   <div id="printable-report" class="hidden"></div>
 
   <!-- MAIN BODY LAYOUT -->
@@ -361,6 +413,47 @@
       <!-- TAB 1: TABLES & GAMING STATIONS -->
       <section id="tab-tables" class="space-y-5">
         <!-- Tables overview -->
+=======
+  <!-- MAIN BODY LAYOUT -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- SIDEBAR NAV -->
+    <aside class="w-16 sm:w-20 lg:w-56 bg-slate-900/90 border-r border-slate-800/80 flex flex-col justify-between p-2.5 z-20">
+      <div class="space-y-1.5">
+        <button onclick="switchTab('tables')" id="nav-tables" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20">
+          <i class="fa-solid fa-dice text-lg w-5 text-center"></i>
+          <span class="hidden lg:inline">Tables & Slots</span>
+        </button>
+        <button onclick="switchTab('cafe')" id="nav-cafe" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:bg-slate-800/80 hover:text-white transition">
+          <i class="fa-solid fa-burger text-lg w-5 text-center"></i>
+          <span class="hidden lg:inline">Café POS</span>
+        </button>
+        <button onclick="switchTab('billing')" id="nav-billing" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:bg-slate-800/80 hover:text-white transition">
+          <i class="fa-solid fa-receipt text-lg w-5 text-center"></i>
+          <span class="hidden lg:inline">Settled History</span>
+        </button>
+        <button onclick="switchTab('players')" id="nav-players" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:bg-slate-800/80 hover:text-white transition">
+          <i class="fa-solid fa-folder-open text-lg w-5 text-center text-amber-400"></i>
+          <span class="hidden lg:inline">Player Dossier</span>
+        </button>
+        <button onclick="switchTab('manage')" id="nav-manage" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:bg-slate-800/80 hover:text-white transition">
+          <i class="fa-solid fa-sliders text-lg w-5 text-center"></i>
+          <span class="hidden lg:inline">Station Config</span>
+        </button>
+      </div>
+
+      <div class="p-2 border-t border-slate-800 text-slate-500 text-[11px] hidden lg:block text-center font-mono">
+        GameZone v3.2 &bull; Active
+      </div>
+    </aside>
+
+    <!-- CONTENT WORKSPACE -->
+    <main class="flex-1 overflow-y-auto custom-scroll p-4 sm:p-6 bg-slate-950">
+
+      <!-- TAB 1: TABLES & GAMING STATIONS -->
+      <section id="tab-tables" class="space-y-5">
+        <!-- Filter and Top Actions -->
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80">
           <div>
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
@@ -368,6 +461,18 @@
             </h2>
             <p class="text-xs text-slate-400">Monitor active timers, pause/resume matches, order snacks, COUSTMER NAME, CANCLE GAME and complete settlements.</p>
           </div>
+<<<<<<< HEAD
+=======
+
+          <!-- Category filter buttons -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="filterStations('all', this)" class="filter-chip active text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 transition shadow-sm">All</button>
+            <button onclick="filterStations('snooker', this)" class="filter-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Snooker</button>
+            <button onclick="filterStations('pool', this)" class="filter-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">8-Ball Pool</button>
+            <button onclick="filterStations('ps5', this)" class="filter-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">PS5 Consoles</button>
+            <button onclick="filterStations('pc', this)" class="filter-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Gaming PC</button>
+          </div>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         </div>
 
         <!-- Station Cards Grid -->
@@ -378,10 +483,13 @@
 
       <!-- TAB 2: CAFE POS ORDERING -->
       <section id="tab-cafe" class="hidden space-y-5">
+<<<<<<< HEAD
         <div id="settled-cafe-order-banner" class="hidden flex items-center justify-between gap-3 bg-amber-400/10 border border-amber-400/30 text-amber-200 p-3 rounded-xl text-xs">
           <span id="settled-cafe-order-label"></span>
           <button type="button" onclick="cancelSettledCafeOrder()" class="shrink-0 px-3 py-1.5 rounded-lg border border-amber-400/40 hover:bg-amber-400/10 font-bold">Cancel</button>
         </div>
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80">
           <div>
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
@@ -404,6 +512,7 @@
           </div>
         </div>
 
+<<<<<<< HEAD
         <form onsubmit="submitCafeExpense(event)" class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
           <div class="flex items-center gap-2 mb-3">
             <i class="fa-solid fa-receipt text-rose-400"></i>
@@ -419,6 +528,8 @@
           </div>
         </form>
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- Items Menu Grid -->
           <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3.5" id="cafe-menu-grid">
@@ -438,19 +549,26 @@
               </div>
 
               <!-- Destination Target -->
+<<<<<<< HEAD
               <div id="cafe-target-station-wrapper" class="mt-4">
+=======
+              <div class="mt-4">
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
                 <label class="block text-xs font-semibold text-slate-300 mb-1.5">Deliver Order To:</label>
                 <select id="cafe-target-station" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-slate-200 outline-none focus:border-amber-400">
                   <!-- Injected via JS -->
                 </select>
               </div>
 
+<<<<<<< HEAD
               <div id="cafe-customer-name-wrapper" class="mt-3">
                 <label for="cafe-customer-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Customer Name <span class="font-normal text-slate-500">(optional)</span></label>
                 <input type="text" id="cafe-customer-name" maxlength="80" autocomplete="off" placeholder="Enter customer name" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-slate-200 outline-none focus:border-amber-400">
                 <p class="mt-1 text-[10px] text-slate-500">Saved with standalone walk-in orders.</p>
               </div>
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
               <!-- Cart List -->
               <div class="mt-4">
                 <h4 class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-2">Selected Items</h4>
@@ -470,8 +588,13 @@
                 <span>Total Due:</span>
                 <span id="cafe-cart-total" class="text-amber-400 font-mono text-lg">₹0</span>
               </div>
+<<<<<<< HEAD
               <button id="commit-cafe-order-btn" onclick="commitCafeOrder()" class="w-full py-3 bg-amber-400 hover:bg-amber-300 active:scale-98 text-slate-950 font-black rounded-xl transition shadow-lg shadow-amber-400/20 text-xs uppercase tracking-wider flex items-center justify-center gap-2">
                 <i class="fa-solid fa-check"></i> Place Order
+=======
+              <button onclick="commitCafeOrder()" class="w-full py-3 bg-amber-400 hover:bg-amber-300 active:scale-98 text-slate-950 font-black rounded-xl transition shadow-lg shadow-amber-400/20 text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check"></i> Place & Attach Order
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
               </button>
             </div>
           </div>
@@ -493,7 +616,11 @@
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-500"></i>
                 <input type="text" id="log-search-input" onkeyup="filterLogs()" placeholder="Search invoice or customer..." class="bg-slate-950 border border-slate-700/80 text-xs rounded-xl pl-8 pr-3 py-2 text-slate-200 placeholder-slate-500 outline-none focus:border-amber-400 w-48 sm:w-60">
               </div>
+<<<<<<< HEAD
               <button onclick="downloadFilteredSummaryReport()" title="Save summary as PDF" class="bg-slate-800 hover:bg-slate-700 text-amber-400 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border border-slate-700">
+=======
+              <button onclick="downloadFilteredSummaryReport()" title="Download Summary Text" class="bg-slate-800 hover:bg-slate-700 text-amber-400 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border border-slate-700">
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
                 <i class="fa-solid fa-file-lines text-xs"></i> Summary
               </button>
               <button onclick="exportLogsCSV()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border border-slate-700">
@@ -508,10 +635,26 @@
               <span class="text-slate-400 font-semibold mr-1 flex items-center gap-1">
                 <i class="fa-solid fa-calendar-days text-amber-400"></i> Period:
               </span>
+<<<<<<< HEAD
               <button onclick="setDateFilter('open_day', this)" class="date-chip text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 transition shadow-sm">Open Day</button>
               <button onclick="setDateFilter('select_date', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1.5">
                 <i class="fa-solid fa-calendar-days"></i> Choose Date
               </button>
+=======
+              <button onclick="setDateFilter('today', this)" class="date-chip text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 transition shadow-sm">Today</button>
+              <button onclick="setDateFilter('yesterday', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Yesterday</button>
+              
+              <!-- Previous Day / Next Day Stepper -->
+              <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl px-1">
+                <button onclick="stepDay(-1)" title="Previous Day" class="px-2 py-1 text-slate-400 hover:text-amber-400 transition">
+                  <i class="fa-solid fa-chevron-left text-[10px]"></i> Prev Day
+                </button>
+                <button onclick="stepDay(1)" title="Next Day" class="px-2 py-1 text-slate-400 hover:text-amber-400 transition border-l border-slate-800">
+                  Next Day <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
               <button onclick="setDateFilter('this_month', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">This Month</button>
               <button onclick="setDateFilter('select_month', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Select Month</button>
               <button onclick="setDateFilter('custom', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Custom Range</button>
@@ -526,6 +669,7 @@
             </div>
           </div>
 
+<<<<<<< HEAD
           <!-- Dynamic Input Controls for Date, Month, or Custom Range -->
           <div id="filter-controls-container" class="hidden flex flex-wrap items-center gap-3 pt-2">
             <div id="date-picker-wrapper" class="hidden w-full max-w-sm">
@@ -553,6 +697,10 @@
               </div>
             </div>
 
+=======
+          <!-- Dynamic Input Controls for Month or Custom Range -->
+          <div id="filter-controls-container" class="hidden flex flex-wrap items-center gap-3 pt-2">
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
             <!-- Specific Month Picker -->
             <div id="month-picker-wrapper" class="hidden flex items-center gap-2">
               <span class="text-xs text-slate-400">Choose Month:</span>
@@ -598,7 +746,11 @@
             </table>
           </div>
           <div id="no-logs-msg" class="p-8 text-center text-slate-500 text-xs italic">
+<<<<<<< HEAD
             No settled transactions recorded for the current open day.
+=======
+            No settled transactions recorded yet today.
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           </div>
         </div>
       </section>
@@ -618,7 +770,11 @@
               <input type="text" id="player-search-input" onkeyup="filterPlayerFiles()" placeholder="Search player name..." class="bg-slate-950 border border-slate-700/80 text-xs rounded-xl pl-8 pr-3 py-2 text-slate-200 placeholder-slate-500 outline-none focus:border-amber-400 w-48 sm:w-60">
             </div>
             <button onclick="exportPlayerSummaryText()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border border-slate-700">
+<<<<<<< HEAD
               <i class="fa-solid fa-file-pdf text-amber-400"></i> Export PDF Summary
+=======
+              <i class="fa-solid fa-file-arrow-down text-amber-400"></i> Export File Summary
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
             </button>
           </div>
         </div>
@@ -702,6 +858,7 @@
     </main>
   </div>
 
+<<<<<<< HEAD
   <!-- CAFE WALK-IN PAYMENT MODAL -->
   <div id="cafe-payment-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl p-5 shadow-2xl relative text-xs">
@@ -741,6 +898,8 @@
     </div>
   </div>
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
   <!-- CHECKOUT & INVOICE MODAL -->
   <div id="checkout-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-2xl p-5 sm:p-6 shadow-2xl relative max-h-[95vh] flex flex-col justify-between overflow-hidden">
@@ -799,10 +958,13 @@
                 </button>
               </span>
             </div>
+<<<<<<< HEAD
             <div id="modal-extra-players-row" class="hidden flex justify-between text-xs text-slate-400 pt-1">
               <span id="modal-extra-players-label">Additional players</span>
               <span id="modal-extra-players-fee" class="font-mono text-amber-400">₹0</span>
             </div>
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           </div>
 
           <!-- Itemized Café Orders -->
@@ -848,9 +1010,15 @@
         </div>
 
         <!-- Payment Method Selection -->
+<<<<<<< HEAD
         <div id="checkout-payment-method-section" class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs">
           <label class="block text-slate-400 font-semibold mb-2">Payment Method:</label>
           <div class="grid grid-cols-2 gap-2">
+=======
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs">
+          <label class="block text-slate-400 font-semibold mb-2">Payment Method:</label>
+          <div class="grid grid-cols-3 gap-2">
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
             <label class="flex items-center justify-center gap-1.5 p-2 rounded-lg border border-slate-700 bg-slate-900 cursor-pointer text-slate-300 hover:border-amber-400 has-[:checked]:border-amber-400 has-[:checked]:bg-amber-400/10 has-[:checked]:text-amber-400">
               <input type="radio" name="payment-method" value="Cash" checked class="hidden">
               <i class="fa-solid fa-money-bill-wave"></i> Cash
@@ -859,6 +1027,14 @@
               <input type="radio" name="payment-method" value="UPI / QR" class="hidden">
               <i class="fa-solid fa-qrcode"></i> UPI / QR
             </label>
+<<<<<<< HEAD
+=======
+            <label class="flex items-center justify-center gap-1.5 p-2 rounded-lg border border-slate-700 bg-slate-900 cursor-pointer text-slate-300 hover:border-amber-400 has-[:checked]:border-amber-400 has-[:checked]:bg-amber-400/10 has-[:checked]:text-amber-400">
+              <input type="radio" name="payment-method" value="Card" class="hidden">
+              <i class="fa-solid fa-credit-card"></i> Card
+              
+            </label>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           </div>
         </div>
 
@@ -866,16 +1042,28 @@
 
       <!-- Action Buttons -->
       <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-2">
+<<<<<<< HEAD
         <button onclick="saveCurrentReceiptAsPdf()" class="px-3.5 py-2.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
           <i class="fa-solid fa-file-pdf text-amber-400"></i> Save as PDF
+=======
+        <button onclick="downloadTextFileReceipt()" class="px-3.5 py-2.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+          <i class="fa-solid fa-file-lines text-amber-400"></i> Text File
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         </button>
         <button onclick="closeCheckoutModal()" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 font-medium text-xs transition">
           Cancel
         </button>
+<<<<<<< HEAD
         <button id="checkout-settle-button" onclick="settleAndFreeSlot()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-98 text-slate-950 font-black text-xs transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-circle-check"></i> Settle & Clear 
         </button>
         <button id="checkout-unpaid-button" onclick="UNPAID()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-98 text-white font-black text-xs transition shadow-lg shadow-rose-600/20 flex items-center justify-center gap-1.5">
+=======
+        <button onclick="settleAndFreeSlot()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-98 text-slate-950 font-black text-xs transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-circle-check"></i> Settle & Clear 
+        </button>
+        <button onclick="UNPAID()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-98 text-white font-black text-xs transition shadow-lg shadow-rose-600/20 flex items-center justify-center gap-1.5">
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           <i class="fa-solid fa-clock-rotate-left"></i> Unpaid (Due)
         </button>
       </div>
@@ -931,6 +1119,7 @@
     </div>
   </div>
 
+<<<<<<< HEAD
   <!-- CHOOSE GAME LIST TO EDIT -->
   <div id="games-editor-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl p-5 shadow-2xl">
@@ -1004,6 +1193,8 @@
     </div>
   </div>
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
   <!-- START SESSION WITH CUSTOMER NAME MODAL -->
   <div id="start-session-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl p-5 shadow-2xl relative">
@@ -1027,12 +1218,17 @@
           <input type="tel" id="customer-mobile-input" inputmode="tel" autocomplete="tel" placeholder="e.g. +91 98765 43210" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400 mb-3">
 
           <label class="block text-slate-300 font-semibold mb-1.5">Select Game Mode</label>
+<<<<<<< HEAD
           <select id="game-mode-select" onchange="updateStartDurationOptions()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400 mb-3">
+=======
+          <select id="game-mode-select" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400 mb-3">
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
             <!-- Dynamically populated per table type -->
           </select>
 
           <!-- PS5 Player Count Selector (Shown dynamically if PS5 station) -->
           <div id="ps5-player-selector-container" class="hidden mb-3">
+<<<<<<< HEAD
             <label for="ps5-player-count-select" class="block text-slate-300 font-semibold mb-1.5">Players</label>
             <select id="ps5-player-count-select" onchange="updateStartDurationOptions()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400">
               <option value="1" selected>1 Player</option>
@@ -1043,17 +1239,37 @@
           </div>
 
           <label id="start-duration-label" for="frame-limit-select" class="block text-slate-300 font-semibold mb-1.5">Slot Duration (Fixed Price Model)</label>
+=======
+            <label class="block text-slate-300 font-semibold mb-1.5">Number of Players (PS5 Tiered Pricing)</label>
+            <select id="ps5-player-count-select" onchange="updateStartSlotPricePreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400">
+              <option value="1">1 Player (30m: ₹60 | 1hr: ₹100)</option>
+              <option value="2" selected>2 Players (30m: ₹100 | 1hr: ₹150)</option>
+              <option value="3">3 Players (30m: ₹130 | 1hr: ₹200)</option>
+              <option value="4">4 Players (30m: ₹150 | 1hr: ₹250)</option>
+            </select>
+          </div>
+
+          <label class="block text-slate-300 font-semibold mb-1.5">Slot Duration (Fixed Price Model)</label>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           <select id="frame-limit-select" onchange="updateStartSlotPricePreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400">
             <option value="1500">25 Minutes (Frame - ₹70 Fixed)</option>
             <option value="1800" selected>30 Minutes (Half Hour Fixed Slot)</option>
             <option value="3600">60 Minutes (1 Hour Fixed Slot)</option>
             <option value="900">15 Minutes (Quarter Hour Fixed Slot)</option>
             <option value="2700">45 Minutes (Extended Slot)</option>
+<<<<<<< HEAD
+=======
+            <option value="0">Unlimited / Open Running</option>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           </select>
 
           <!-- Fixed Price Preview Box -->
           <div class="mt-3 p-2.5 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+<<<<<<< HEAD
             <span id="start-session-price-label" class="text-slate-400 font-semibold">Fixed Slot Price:</span>
+=======
+            <span class="text-slate-400 font-semibold">Fixed Slot Price:</span>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
             <span id="start-session-price-preview" class="text-amber-400 font-bold font-mono text-sm">₹0</span>
           </div>
         </div>
@@ -1103,6 +1319,7 @@
     </div>
   </div>
 
+<<<<<<< HEAD
   <!-- EDIT CUSTOMER NAME MODAL -->
   <div id="edit-customer-name-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl p-5 shadow-2xl relative text-xs">
@@ -1130,6 +1347,8 @@
     </div>
   </div>
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
   <!-- CANCEL SESSION CONFIRMATION MODAL (Replaces window.confirm) -->
   <div id="cancel-session-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-rose-900/60 w-full max-w-sm rounded-2xl p-5 shadow-2xl relative text-xs text-center">
@@ -1149,6 +1368,7 @@
     </div>
   </div>
 
+<<<<<<< HEAD
   <!-- DELETE SETTLED HISTORY CONFIRMATION MODAL -->
   <div id="delete-settled-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-rose-900/60 w-full max-w-sm rounded-2xl p-5 shadow-2xl relative text-xs text-center">
@@ -1168,6 +1388,8 @@
     </div>
   </div>
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
   <!-- ADD / EDIT CAFE ITEM MODAL -->
   <div id="cafe-item-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl p-5 shadow-2xl relative text-xs">
@@ -1293,7 +1515,10 @@
               <option value="Maintenance">Equipment / Table Maintenance</option>
               <option value="Rent/Bills">Rent & Utilities</option>
               <option value="Snacks Restock">Café Stock Purchase</option>
+<<<<<<< HEAD
               <option value="Cafe Expense">Café Expense</option>
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
               <option value="Staff/Salary">Staff / Wages</option>
               <option value="Other">Other Business Expense</option>
             </select>
@@ -1361,9 +1586,12 @@
         </div>
       </div>
       <div class="flex gap-2">
+<<<<<<< HEAD
         <button onclick="openAddNextGameFromTimeUp()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition shadow-lg shadow-emerald-500/20">
           <i class="fa-solid fa-plus-circle mr-1"></i> Add Game
         </button>
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         <button onclick="extendSessionTime()" class="flex-1 py-2.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-200 font-bold text-xs transition">
           +15 Min Extra
         </button>
@@ -1410,7 +1638,11 @@
 
         <div>
           <label class="block text-slate-300 font-semibold mb-1">Select Next Game / Variant</label>
+<<<<<<< HEAD
           <select id="next-game-select" onchange="updateNextGameDurationOptions()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400">
+=======
+          <select id="next-game-select" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400">
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
             <!-- Populated via openAddNextGameModal -->
           </select>
         </div>
@@ -1422,6 +1654,10 @@
             <option value="1800">30 Minutes (Half Hour Fixed Slot)</option>
             <option value="3600">60 Minutes (1 Hour Fixed Slot)</option>
             <option value="900">15 Minutes (Short Slot)</option>
+<<<<<<< HEAD
+=======
+            <option value="0">Unlimited / Open Running</option>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           </select>
         </div>
 
@@ -1519,7 +1755,11 @@
 
         <div>
           <label id="pending-modal-method-label" class="block text-slate-300 font-semibold mb-2">Select Payment Method Received:</label>
+<<<<<<< HEAD
           <div id="pending-payment-method-options" class="grid grid-cols-2 gap-2">
+=======
+          <div class="grid grid-cols-3 gap-2">
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
             <label class="flex items-center justify-center gap-1.5 p-2 rounded-lg border border-slate-700 bg-slate-950 cursor-pointer text-slate-300 hover:border-emerald-400 has-[:checked]:border-emerald-400 has-[:checked]:bg-emerald-500/10 has-[:checked]:text-emerald-400 text-xs">
               <input type="radio" name="pending-payment-method" value="Cash" checked class="hidden">
               <i class="fa-solid fa-money-bill-wave"></i> Cash
@@ -1528,9 +1768,15 @@
               <input type="radio" name="pending-payment-method" value="UPI / QR" class="hidden">
               <i class="fa-solid fa-qrcode"></i> UPI
             </label>
+<<<<<<< HEAD
             <label id="pending-unpaid-method-option" class="hidden flex items-center justify-center gap-1.5 p-2 rounded-lg border border-slate-700 bg-slate-950 cursor-pointer text-slate-300 hover:border-rose-400 has-[:checked]:border-rose-400 has-[:checked]:bg-rose-500/10 has-[:checked]:text-rose-400 text-xs">
               <input type="radio" name="pending-payment-method" value="UNPAID" class="hidden">
               <i class="fa-solid fa-clock-rotate-left"></i> Unpaid
+=======
+            <label class="flex items-center justify-center gap-1.5 p-2 rounded-lg border border-slate-700 bg-slate-950 cursor-pointer text-slate-300 hover:border-emerald-400 has-[:checked]:border-emerald-400 has-[:checked]:bg-emerald-500/10 has-[:checked]:text-emerald-400 text-xs">
+              <input type="radio" name="pending-payment-method" value="Card" class="hidden">
+              <i class="fa-solid fa-credit-card"></i> Card
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
             </label>
           </div>
         </div>
@@ -1586,10 +1832,18 @@
           <span>UPI / QR Collected:</span>
           <span id="cs-upi-total" class="font-bold text-sky-400">₹0</span>
         </div>
+<<<<<<< HEAD
+=======
+        <div class="flex justify-between text-slate-300">
+          <span>Card Collected:</span>
+          <span id="cs-card-total" class="font-bold text-indigo-400">₹0</span>
+        </div>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         <div class="flex justify-between text-rose-400">
           <span>Pending / Unpaid Due:</span>
           <span id="cs-unpaid-total" class="font-bold">₹0</span>
         </div>
+<<<<<<< HEAD
         <div class="border-t border-slate-800/80 pt-2 flex justify-between text-sky-300">
           <span>Games Revenue:</span>
           <span id="cs-games-revenue" class="font-bold">₹0</span>
@@ -1608,6 +1862,10 @@
         </div>
         <div class="border-t border-slate-800 pt-2 flex justify-between items-center text-sm font-black text-amber-400">
           <span>NET SHIFT REVENUE:</span>
+=======
+        <div class="border-t border-slate-800 pt-2 flex justify-between items-center text-sm font-black text-amber-400">
+          <span>TOTAL PAID REVENUE:</span>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           <span id="cs-grand-total" class="text-base text-amber-400">₹0</span>
         </div>
       </div>
@@ -1618,8 +1876,13 @@
       </div>
 
       <div class="flex flex-wrap gap-2">
+<<<<<<< HEAD
         <button onclick="saveDayClosingReport()" class="px-3.5 py-2.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-200 font-bold transition flex items-center gap-1.5">
           <i class="fa-solid fa-file-pdf text-amber-400"></i> Save as PDF
+=======
+        <button onclick="downloadDayClosingReport()" class="px-3.5 py-2.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-200 font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-file-arrow-down text-amber-400"></i> Download Summary
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         </button>
         <button onclick="closeCloseShopModal()" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 font-medium transition">
           Cancel
@@ -1631,6 +1894,7 @@
     </div>
   </div>
 
+<<<<<<< HEAD
   <div id="shift-revenue-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl p-5 shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
@@ -1682,6 +1946,11 @@
   <script>
     // Initial Seed Data with available games per table
     const defaultPcGames = ["Valorant", "CS:GO 2", "PUBG PC", "Dota 2", "Apex Legends"];
+=======
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // Initial Seed Data with available games per table
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     const defaultStations = [
       { 
         id: 1, 
@@ -1720,7 +1989,11 @@
         active: false, 
         paused: false, 
         currentGame: "Snooker",
+<<<<<<< HEAD
         availableGames: ["Snooker", "Century", "Cricket", "SAFAL", "RD", "8-Ball Pool"],
+=======
+        availableGames: ["Snooker", "Century", "Cricket","SAFAL", "RD" ],
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         startTime: null, 
         elapsedSec: 0, 
         cafeBill: 0, 
@@ -1735,7 +2008,41 @@
         active: false, 
         paused: false, 
         currentGame: "Snooker",
+<<<<<<< HEAD
         availableGames: ["Snooker", "Century", "Cricket", "SAFAL", "RD", "8-Ball Pool"],
+=======
+        availableGames: ["Snooker", "Century", "Cricket","SAFAL", "RD"],
+        startTime: null, 
+        elapsedSec: 0, 
+        cafeBill: 0, 
+        items: [] 
+      },
+      { 
+        id: 5, 
+        name: "English 8-Ball Pool Table 1", 
+        type: "pool", 
+        hourlyRate: 140, 
+        frame25Rate: 70,
+        active: false, 
+        paused: false, 
+        currentGame: "8-Ball Pool",
+        availableGames: ["8-Ball Pool", "9-Ball Pool"],
+        startTime: null, 
+        elapsedSec: 0, 
+        cafeBill: 0, 
+        items: [] 
+      },
+      { 
+        id: 6, 
+        name: "English 8-Ball Pool Table 2", 
+        type: "pool", 
+        hourlyRate: 140, 
+        frame25Rate: 70,
+        active: false, 
+        paused: false, 
+        currentGame: "8-Ball Pool",
+        availableGames: ["8-Ball Pool", "9-Ball Pool"],
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         startTime: null, 
         elapsedSec: 0, 
         cafeBill: 0, 
@@ -1769,6 +2076,7 @@
         paused: false, 
         currentGame: "Cricket 24",
         availableGames: ["Cricket 24", "FIFA / FC 25", "Tekken 8", "Spider-Man 2", "Need for Speed"],
+<<<<<<< HEAD
         startTime: null,
         elapsedSec: 0,
         cafeBill: 0,
@@ -1786,6 +2094,9 @@
         currentGame: "FIFA / FC 25",
         availableGames: ["FIFA / FC 25", "Cricket 24", "WWE 2K24", "GTA V", "Mortal Kombat 1"],
         startTime: null,
+=======
+        startTime: null, 
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         elapsedSec: 0, 
         cafeBill: 0, 
         items: [] 
@@ -1794,12 +2105,21 @@
         id: 9, 
         name: "Alienware RTX Gaming PC #1", 
         type: "pc", 
+<<<<<<< HEAD
         hourlyRate: 180,
         halfHourlyRate: 90,
         active: false, 
         paused: false, 
         currentGame: "Valorant",
         availableGames: [...defaultPcGames],
+=======
+        hourlyRate: 120,
+        halfHourlyRate: 80,
+        active: false, 
+        paused: false, 
+        currentGame: "Valorant",
+        availableGames: ["Valorant", "CS:GO 2", "PUBG PC", "Dota 2", "Apex Legends"],
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         startTime: null, 
         elapsedSec: 0, 
         cafeBill: 0, 
@@ -1849,6 +2169,7 @@
       4: { halfHour: 150, fullHour: 250 }
     };
 
+<<<<<<< HEAD
     function getStationRates(station, game = station.currentGame) {
       if (station.type === 'pool' || isPoolGame(game)) {
         return { hourlyRate: 120, halfHourlyRate: 60, frame25Rate: station.frame25Rate || 70 };
@@ -1925,6 +2246,8 @@
       return Math.round((durationSec / 3600) * rates.hourlyRate);
     }
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     function calculateStationTableCost(station) {
       // 1. If manual override was entered via the Edit button, always honor it
       if (station.manualOverridePrice !== undefined && station.manualOverridePrice !== null) {
@@ -1963,6 +2286,7 @@
 
     // Local Storage or Defaults
     let stations = JSON.parse(localStorage.getItem('gz_stations')) || defaultStations;
+<<<<<<< HEAD
     let stationConfigurationUpdated = false;
     stations = stations.filter(station => {
       const isRemovedDefaultPoolTable = station.type === 'pool' &&
@@ -2033,11 +2357,15 @@
       pcGames = [...defaultPcGames];
     }
     localStorage.setItem('gz_pc_games', JSON.stringify(pcGames));
+=======
+    let settledLogs = JSON.parse(localStorage.getItem('gz_settled_logs')) || [];
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     let shiftStartTime = localStorage.getItem('gz_shift_start') || new Date().toLocaleString();
     if (!localStorage.getItem('gz_shift_start')) {
       localStorage.setItem('gz_shift_start', shiftStartTime);
     }
     let cafeCart = [];
+<<<<<<< HEAD
     let cafeReturnTab = 'cafe';
     let pendingCafeWalkInOrder = null;
     let currentCheckoutStation = null;
@@ -2051,15 +2379,27 @@
     let pendingSettleIdentity = null;
     let isEditingLogPaymentMethod = false;
     const headerRevenueVisibility = { shift: false, allTime: false };
+=======
+    let currentCheckoutStation = null;
+    let timeUpStationId = null;
+    let pendingSettleIndex = null;
+    let isEditingLogPaymentMethod = false;
+    let activeFilter = 'all';
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     let targetEditStationId = null;
     let isEditingCheckoutModalPrice = false;
     let targetCancelStationId = null;
     let currentAdjustMode = 'deduct'; // 'deduct' or 'add'
 
     // Settled History Date Filter State
+<<<<<<< HEAD
     let activeDateFilter = 'open_day';
     let selectedHistoryDate = formatISODate(new Date());
     let historyCalendarMonth = new Date();
+=======
+    let activeDateFilter = 'today';
+    let selectedDateCursor = new Date();
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     let currentFilteredLogs = [];
 
     // Helper to get normalized Date String (YYYY-MM-DD) from a log entry
@@ -2107,6 +2447,7 @@
       return `${year}-${month}-${day}`;
     }
 
+<<<<<<< HEAD
     function renderHistoryCalendar() {
       const monthLabel = document.getElementById('history-calendar-month');
       const daysContainer = document.getElementById('history-calendar-days');
@@ -2177,6 +2518,8 @@
       applyDateFilter();
     }
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     function setDateFilter(filterType, btnEl) {
       activeDateFilter = filterType;
       document.querySelectorAll('.date-chip').forEach(b => {
@@ -2189,6 +2532,7 @@
       }
 
       const container = document.getElementById('filter-controls-container');
+<<<<<<< HEAD
       const dateWrapper = document.getElementById('date-picker-wrapper');
       const monthWrapper = document.getElementById('month-picker-wrapper');
       const rangeWrapper = document.getElementById('range-picker-wrapper');
@@ -2204,25 +2548,72 @@
       } else if (filterType === 'select_month') {
         container.classList.remove('hidden');
         dateWrapper.classList.add('hidden');
+=======
+      const monthWrapper = document.getElementById('month-picker-wrapper');
+      const rangeWrapper = document.getElementById('range-picker-wrapper');
+
+      if (filterType === 'select_month') {
+        container.classList.remove('hidden');
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         monthWrapper.classList.remove('hidden');
         rangeWrapper.classList.add('hidden');
         const now = new Date();
         document.getElementById('filter-month-input').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       } else if (filterType === 'custom') {
         container.classList.remove('hidden');
+<<<<<<< HEAD
         dateWrapper.classList.add('hidden');
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         monthWrapper.classList.add('hidden');
         rangeWrapper.classList.remove('hidden');
         const todayStr = formatISODate(new Date());
         document.getElementById('filter-from-date').value = todayStr;
         document.getElementById('filter-to-date').value = todayStr;
       } else {
+<<<<<<< HEAD
         dateWrapper.classList.add('hidden');
         monthWrapper.classList.add('hidden');
         rangeWrapper.classList.add('hidden');
         container.classList.add('hidden');
       }
 
+=======
+        monthWrapper.classList.add('hidden');
+        rangeWrapper.classList.add('hidden');
+        if (filterType === 'day_cursor') {
+          container.classList.remove('hidden');
+        } else {
+          container.classList.add('hidden');
+        }
+      }
+
+      if (filterType === 'today') {
+        selectedDateCursor = new Date();
+      } else if (filterType === 'yesterday') {
+        const y = new Date();
+        y.setDate(y.getDate() - 1);
+        selectedDateCursor = y;
+      }
+
+      applyDateFilter();
+    }
+
+    function stepDay(offset) {
+      selectedDateCursor.setDate(selectedDateCursor.getDate() + offset);
+      activeDateFilter = 'day_cursor';
+
+      document.querySelectorAll('.date-chip').forEach(b => {
+        b.classList.remove('bg-amber-400', 'text-slate-950', 'font-bold');
+        b.classList.add('bg-slate-800', 'text-slate-300');
+      });
+
+      const container = document.getElementById('filter-controls-container');
+      container.classList.remove('hidden');
+      document.getElementById('month-picker-wrapper').classList.add('hidden');
+      document.getElementById('range-picker-wrapper').classList.add('hidden');
+
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       applyDateFilter();
     }
 
@@ -2232,6 +2623,7 @@
       let filtered = [];
       let label = '';
 
+<<<<<<< HEAD
       if (activeDateFilter === 'open_day') {
         filtered = settledLogs;
         label = `Showing Open Day (since ${shiftStartTime})`;
@@ -2241,6 +2633,21 @@
           filtered = allLogs.filter(l => parseLogISODate(l) === selectedDate);
           label = `Showing Settled History for ${selectedDate}`;
         }
+=======
+      if (activeDateFilter === 'today') {
+        filtered = allLogs.filter(l => parseLogISODate(l) === todayStr);
+        label = `Showing Today (${todayStr})`;
+      } else if (activeDateFilter === 'yesterday') {
+        const y = new Date();
+        y.setDate(y.getDate() - 1);
+        const yStr = formatISODate(y);
+        filtered = allLogs.filter(l => parseLogISODate(l) === yStr);
+        label = `Showing Yesterday (${yStr})`;
+      } else if (activeDateFilter === 'day_cursor') {
+        const curStr = formatISODate(selectedDateCursor);
+        filtered = allLogs.filter(l => parseLogISODate(l) === curStr);
+        label = `Viewing Day: ${selectedDateCursor.toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}`;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       } else if (activeDateFilter === 'this_month') {
         const curMonthPrefix = todayStr.slice(0, 7); // YYYY-MM
         filtered = allLogs.filter(l => parseLogISODate(l).startsWith(curMonthPrefix));
@@ -2355,6 +2762,7 @@
       localStorage.setItem('gz_stations', JSON.stringify(stations));
     }
 
+<<<<<<< HEAD
     function removeSettledLegacyPoolTables() {
       const previousCount = stations.length;
       stations = stations.filter(station => {
@@ -2441,10 +2849,13 @@
       showToast('PS5 game list updated.', 'success');
     }
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     function saveLogsToStorage() {
       localStorage.setItem('gz_settled_logs', JSON.stringify(settledLogs));
     }
 
+<<<<<<< HEAD
     function getSettledLogIdentity(log) {
       return [
         log.invoice || '',
@@ -2490,6 +2901,8 @@
       return updatedLog;
     }
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     // Timer Loop (1 Second Tick)
     setInterval(() => {
       const now = new Date();
@@ -2508,12 +2921,16 @@
 
           const timerEl = document.getElementById(`timer-${s.id}`);
           const costEl = document.getElementById(`cost-${s.id}`);
+<<<<<<< HEAD
           if (timerEl) {
             const remainingSec = Math.max(0, s.timeLimitSec - s.elapsedSec);
             timerEl.innerText = s.timeLimitSec > 0
               ? formatTime(remainingSec)
               : formatTime(s.elapsedSec);
           }
+=======
+          if (timerEl) timerEl.innerText = formatTime(s.elapsedSec);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           if (costEl) costEl.innerText = '₹' + calculateCurrentBill(s);
         }
       });
@@ -2565,11 +2982,16 @@
       let occupied = 0;
       stations.forEach(s => {
         if (s.active) occupied++;
+<<<<<<< HEAD
+=======
+        if (activeFilter !== 'all' && s.type !== activeFilter) return;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 
         const card = document.createElement('div');
         const isRunning = s.active && !s.paused;
         const isPaused = s.active && s.paused;
 
+<<<<<<< HEAD
         card.id = `station-card-${s.id}`;
         card.className = `station-card relative rounded-2xl border p-5 transition flex flex-col justify-between ${
           isRunning 
@@ -2577,6 +2999,14 @@
             : isPaused 
             ? 'station-card--paused'
             : 'station-card--available'
+=======
+        card.className = `rounded-2xl border p-5 transition flex flex-col justify-between ${
+          isRunning 
+            ? 'bg-slate-900 border-amber-500/50 shadow-xl shadow-amber-500/5 pulse-running' 
+            : isPaused 
+            ? 'bg-slate-900 border-amber-500/20 shadow-md'
+            : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         }`;
 
         // Get icon according to type
@@ -2591,6 +3021,7 @@
           <div>
             <div class="flex items-start justify-between">
               <div>
+<<<<<<< HEAD
                 <span class="station-status text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 ${
                   isRunning 
                     ? 'station-status--occupied'
@@ -2600,6 +3031,17 @@
                 }">
                   <span class="station-status-dot w-1.5 h-1.5 rounded-full ${isRunning ? 'station-status-dot--occupied animate-ping' : isPaused ? 'station-status-dot--paused' : 'station-status-dot--available'}"></span>
                   ${isRunning ? 'Occupied' : isPaused ? 'Paused' : 'Available'}
+=======
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 ${
+                  isRunning 
+                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' 
+                    : isPaused 
+                    ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' 
+                    : 'bg-slate-800 text-slate-400 border border-slate-700/60'
+                }">
+                  <span class="w-1.5 h-1.5 rounded-full ${isRunning ? 'bg-emerald-400 animate-ping' : isPaused ? 'bg-amber-400' : 'bg-slate-500'}"></span>
+                  ${isRunning ? 'In Play' : isPaused ? 'Paused' : 'Available'}
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
                 </span>
                 <h3 class="text-base font-bold text-white mt-2">${s.name}</h3>
                 ${s.currentGame ? `
@@ -2612,12 +3054,16 @@
                     <i class="fa-solid fa-user text-[10px]"></i> ${s.customerName}
                   </div>
                 ` : ''}
+<<<<<<< HEAD
                 ${s.extraPlayers > 0 ? `
                   <div class="text-[11px] text-amber-300 font-semibold flex items-center gap-1 mt-1">
                     <i class="fa-solid fa-user-plus text-[10px]"></i> ${s.extraPlayers} added player${s.extraPlayers === 1 ? '' : 's'}: +₹${s.extraPlayers * 10}
                   </div>
                 ` : ''}
                 <p class="text-xs text-slate-400 font-mono mt-0.5">${s.type === 'ps5' ? `PS5 Tier: ${s.playerCount || 1}P (₹${(ps5Rates[s.playerCount || 1] || ps5Rates[1]).halfHour}/30m, ₹${(ps5Rates[s.playerCount || 1] || ps5Rates[1]).fullHour}/1hr)` : `Tariff: ₹${getStationRates(s).hourlyRate}/hour`}</p>
+=======
+                <p class="text-xs text-slate-400 font-mono mt-0.5">${s.type === 'ps5' ? `PS5 Tier: ${s.playerCount || 1}P (₹${(ps5Rates[s.playerCount || 1] || ps5Rates[1]).halfHour}/30m, ₹${(ps5Rates[s.playerCount || 1] || ps5Rates[1]).fullHour}/1hr)` : `Tariff: ₹${s.hourlyRate}/hour`}</p>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
               </div>
               <div class="w-10 h-10 rounded-xl bg-slate-800/80 flex items-center justify-center text-lg shadow-inner">
                 <i class="fa-solid ${iconClass}"></i>
@@ -2628,6 +3074,7 @@
             <div class="mt-4 p-3 bg-slate-950 rounded-xl border border-slate-800/80 flex justify-between items-center font-mono">
               <div>
                 <span class="text-[10px] text-slate-500 uppercase block font-sans">
+<<<<<<< HEAD
                   ${s.active && s.timeLimitSec > 0 ? `Remaining · Selected slot: ${Math.ceil(s.timeLimitSec / 60)} min` : 'Elapsed Duration'}
                 </span>
                 <span id="timer-${s.id}" class="text-sm font-bold text-slate-100">${formatTime(
@@ -2639,6 +3086,15 @@
                   </div>
                 ` : s.active && s.startTime ? `
                   <div class="text-[10px] text-amber-400 font-sans">Started at ${s.startTime}</div>
+=======
+                  ${s.timeLimitSec ? `Time Left (${Math.round(s.timeLimitSec / 60)}m Frame)` : 'Elapsed Duration'}
+                </span>
+                <span id="timer-${s.id}" class="text-sm font-bold text-slate-100">${formatTime(s.elapsedSec)}</span>
+                ${s.timeLimitSec ? `
+                  <div class="text-[10px] text-amber-400 font-sans">
+                    ${s.elapsedSec >= s.timeLimitSec ? '⚠️ Frame Finished' : `${Math.max(0, Math.ceil((s.timeLimitSec - s.elapsedSec) / 60))}m remaining`}
+                  </div>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
                 ` : ''}
               </div>
               <div class="text-right">
@@ -2681,6 +3137,7 @@
                 <i class="fa-solid fa-play"></i> Start Match
               </button>
             ` : `
+<<<<<<< HEAD
               ${(s.type === 'pool' || s.type === 'snooker') ? `
                 ${s.extraPlayers > 0 ? `
                   <button onclick="removeStationPlayer(${s.id})" title="Remove one added player (reduce ₹10)" class="px-2.5 py-2.5 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95">
@@ -2693,6 +3150,8 @@
                   </button>
                 ` : ''}
               ` : ''}
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
               <button onclick="togglePauseSession(${s.id})" title="${s.paused ? 'Resume Timer' : 'Pause Timer'}" class="px-2.5 py-2.5 ${s.paused ? 'bg-blue-600 hover:bg-blue-500 text-white' : 'bg-slate-800 hover:bg-slate-700 text-slate-200'} font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95">
                 <i class="fa-solid ${s.paused ? 'fa-play' : 'fa-pause'}"></i>
               </button>
@@ -2724,6 +3183,7 @@
       renderConfigTable();
     }
 
+<<<<<<< HEAD
     function animateStationCompletion(stationId, label) {
       const card = document.getElementById(`station-card-${stationId}`);
       if (!card) return;
@@ -2736,6 +3196,17 @@
         card.classList.remove('station-card--complete');
         delete card.dataset.completionLabel;
       }, 2300);
+=======
+    function filterStations(type, btnElement) {
+      activeFilter = type;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.classList.remove('bg-amber-400', 'text-slate-950', 'font-bold', 'active');
+        btn.classList.add('bg-slate-800', 'text-slate-300');
+      });
+      btnElement.classList.add('bg-amber-400', 'text-slate-950', 'font-bold', 'active');
+      btnElement.classList.remove('bg-slate-800', 'text-slate-300');
+      renderStations();
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     }
 
     function promptStartSession(id) {
@@ -2745,11 +3216,15 @@
       document.getElementById('start-session-station-name').innerText = s.name;
       document.getElementById('customer-name-input').value = '';
       document.getElementById('customer-mobile-input').value = '';
+<<<<<<< HEAD
       document.getElementById('ps5-player-count-select').value = '1';
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 
       // Populate game options for this specific table/station
       const gameSelect = document.getElementById('game-mode-select');
       gameSelect.innerHTML = '';
+<<<<<<< HEAD
       const games = s.type === 'ps5'
         ? ps5Games
         : s.type === 'pc'
@@ -2757,6 +3232,11 @@
         : (s.availableGames && s.availableGames.length > 0
           ? s.availableGames
           : (s.type === 'snooker' ? ['Snooker', 'Century', 'Cricket', '6-Red Snooker'] : ['Standard Match']));
+=======
+      const games = s.availableGames && s.availableGames.length > 0 
+        ? s.availableGames 
+        : (s.type === 'snooker' ? ['Snooker', 'Century', 'Cricket', '6-Red Snooker'] : ['Standard Match']);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       
       games.forEach(game => {
         const opt = document.createElement('option');
@@ -2765,6 +3245,7 @@
         gameSelect.appendChild(opt);
       });
 
+<<<<<<< HEAD
       const isPs5 = s.type === 'ps5';
       document.getElementById('ps5-player-selector-container').classList.toggle('hidden', !isPs5);
       document.getElementById('start-duration-label').innerText = isPs5 ? 'Duration' : 'Slot Duration (Fixed Price Model)';
@@ -2772,11 +3253,14 @@
       document.getElementById('frame-limit-select').value = '1800';
       document.getElementById('frame-limit-select').dataset.defaultGame = '';
       updateStartDurationOptions();
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       document.getElementById('start-session-modal').classList.remove('hidden');
       updateStartSlotPricePreview();
       setTimeout(() => document.getElementById('customer-name-input').focus(), 50);
     }
 
+<<<<<<< HEAD
     function updateStartDurationOptions() {
       const id = parseInt(document.getElementById('start-session-station-id').value);
       const s = stations.find(x => x.id === id);
@@ -2847,6 +3331,8 @@
       updateStartSlotPricePreview();
     }
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     function updateStartSlotPricePreview() {
       const id = parseInt(document.getElementById('start-session-station-id').value);
       const s = stations.find(x => x.id === id);
@@ -2858,6 +3344,7 @@
       if (s.type === 'ps5') {
         const players = parseInt(document.getElementById('ps5-player-count-select').value) || 1;
         const tier = ps5Rates[players] || ps5Rates[1];
+<<<<<<< HEAD
         if (durationSec === 1800) {
           calculatedPrice = tier.halfHour;
         } else if (durationSec === 3600) {
@@ -2888,14 +3375,47 @@
           calculatedPrice = Math.round((rates.halfHourlyRate + rates.hourlyRate) / 2);
         } else {
           calculatedPrice = rates.hourlyRate;
+=======
+        if (durationSec === 1500) {
+          calculatedPrice = tier.halfHour;
+        } else if (durationSec === 1800) {
+          calculatedPrice = tier.halfHour;
+        } else if (durationSec === 3600) {
+          calculatedPrice = tier.fullHour;
+        } else if (durationSec === 900) {
+          calculatedPrice = Math.round(tier.halfHour / 2);
+        } else if (durationSec === 2700) {
+          calculatedPrice = Math.round((tier.halfHour + tier.fullHour) / 2);
+        } else {
+          calculatedPrice = tier.fullHour;
+        }
+      } else {
+        const halfRate = s.halfHourlyRate || Math.round(s.hourlyRate / 2);
+        if (durationSec === 1500) {
+          calculatedPrice = s.frame25Rate || 70; // 25 minutes = ₹70
+        } else if (durationSec === 1800) {
+          calculatedPrice = halfRate; // Uses explicit ₹80 for PC
+        } else if (durationSec === 3600) {
+          calculatedPrice = s.hourlyRate; // 1 hour = full price
+        } else if (durationSec === 900) {
+          calculatedPrice = Math.round(halfRate / 2);
+        } else if (durationSec === 2700) {
+          calculatedPrice = Math.round((halfRate + s.hourlyRate) / 2);
+        } else {
+          calculatedPrice = s.hourlyRate;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         }
       }
 
       const previewEl = document.getElementById('start-session-price-preview');
       if (previewEl) {
+<<<<<<< HEAD
         previewEl.innerText = s.type === 'ps5'
           ? `₹${calculatedPrice} (Fixed)`
           : durationSec === 0 ? '₹' + calculatedPrice + '/hr (Metered)' : '₹' + calculatedPrice + ' (Fixed)';
+=======
+        previewEl.innerText = durationSec === 0 ? '₹' + calculatedPrice + '/hr (Metered)' : '₹' + calculatedPrice + ' (Fixed)';
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       }
     }
 
@@ -2922,7 +3442,10 @@
         s.timeLimitSec = timeLimitSec;
         s.timeUpTriggered = false;
         s.manualOverridePrice = null;
+<<<<<<< HEAD
         s.extraPlayers = 0;
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 
         // Calculate and fix the exact price for this session
         if (timeLimitSec > 0) {
@@ -2935,10 +3458,23 @@
             else if (timeLimitSec === 2700) s.fixedPrice = Math.round((tier.halfHour + tier.fullHour) / 2);
             else s.fixedPrice = Math.round((timeLimitSec / 3600) * tier.fullHour);
           } else {
+<<<<<<< HEAD
             s.fixedPrice = getFixedSlotPrice(s, timeLimitSec, selectedGame);
           }
         } else {
           s.fixedPrice = null;
+=======
+            const halfRate = s.halfHourlyRate || Math.round(s.hourlyRate / 2);
+            if (timeLimitSec === 1500) s.fixedPrice = s.frame25Rate || 70; // Exact 25 min price (₹70)
+            else if (timeLimitSec === 1800) s.fixedPrice = halfRate; // Exact 30 min price (₹80 for PC)
+            else if (timeLimitSec === 3600) s.fixedPrice = s.hourlyRate; // Exact 1 hour price
+            else if (timeLimitSec === 900) s.fixedPrice = Math.round(halfRate / 2);
+            else if (timeLimitSec === 2700) s.fixedPrice = Math.round((halfRate + s.hourlyRate) / 2);
+            else s.fixedPrice = Math.round((timeLimitSec / 3600) * s.hourlyRate);
+          }
+        } else {
+          s.fixedPrice = null; // Unlimited meter
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           if (s.type === 'ps5') {
             s.playerCount = ps5Players;
           }
@@ -2953,6 +3489,7 @@
       }
     }
 
+<<<<<<< HEAD
     function addStationPlayer(stationId) {
       const station = stations.find(item => item.id === stationId);
       if (!station || !station.active || station.paused || (station.type !== 'pool' && station.type !== 'snooker')) return;
@@ -2976,6 +3513,8 @@
       showToast(`Player removed from ${station.name}: -₹10`, 'success');
     }
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     // Toggle Pause/Resume
     function togglePauseSession(stationId) {
       const s = stations.find(x => x.id === stationId);
@@ -3016,8 +3555,11 @@
         s.elapsedSec = 0;
         s.cafeBill = 0;
         s.items = [];
+<<<<<<< HEAD
         s.extraPlayers = 0;
         removeSettledLegacyPoolTables();
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         saveStationsToStorage();
         renderStations();
         showToast(`Cancelled session on ${s.name}. Slot is now free.`, 'info');
@@ -3061,11 +3603,19 @@
       document.getElementById('edit-price-modal').classList.add('hidden');
       targetEditStationId = null;
       isEditingCheckoutModalPrice = false;
+<<<<<<< HEAD
       editingSettledLogIdentity = null;
       editingSettledLogField = 'tableFee';
     }
 
     function confirmEditPrice() {
+=======
+    }
+
+    function confirmEditPrice() {
+      if (!targetEditStationId) return;
+      const s = stations.find(x => x.id === targetEditStationId);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       const newAmount = parseFloat(document.getElementById('edit-price-input').value);
 
       if (isNaN(newAmount) || newAmount < 0) {
@@ -3073,6 +3623,7 @@
         return;
       }
 
+<<<<<<< HEAD
       if (editingSettledLogIdentity !== null) {
         const identity = editingSettledLogIdentity;
         const field = editingSettledLogField;
@@ -3110,11 +3661,19 @@
           : 0;
         const extraPlayerCharge = calculateAdditionalPlayerCharge(s);
         s.manualOverridePrice = Math.max(0, Math.round(newAmount) - completedGamesTotal - extraPlayerCharge);
+=======
+      if (s) {
+        s.manualOverridePrice = Math.round(newAmount);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         saveStationsToStorage();
         renderStations();
 
         if (isEditingCheckoutModalPrice && currentCheckoutStation && currentCheckoutStation.id === s.id) {
+<<<<<<< HEAD
           document.getElementById('modal-table-fee').innerText = `₹${calculateStationTableCost(s)}`;
+=======
+          document.getElementById('modal-table-fee').innerText = `₹${s.manualOverridePrice}`;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           recalculateModalTotal();
         }
 
@@ -3125,7 +3684,11 @@
           document.getElementById('time-up-total-cost').innerText = '₹' + total;
         }
 
+<<<<<<< HEAD
         showToast(`Updated price on ${s.name} to ₹${calculateStationTableCost(s)}`, 'success');
+=======
+        showToast(`Updated price on ${s.name} to ₹${s.manualOverridePrice}`, 'success');
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       }
 
       closeEditPriceModal();
@@ -3133,9 +3696,13 @@
 
     // Direct Café Ordering Shortcut from Table
     function openCafeForStation(stationId) {
+<<<<<<< HEAD
       if (editingSettledCafeOrderIdentity !== null) cancelSettledCafeOrder();
       cafeReturnTab = 'tables';
       switchTab('cafe', true);
+=======
+      switchTab('cafe');
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       const select = document.getElementById('cafe-target-station');
       if (select) {
         select.value = stationId;
@@ -3178,26 +3745,40 @@
       });
     }
 
+<<<<<<< HEAD
     function calculateAdditionalPlayerCharge(station) {
       if (station.type !== 'pool' && station.type !== 'snooker') return 0;
       return Math.max(0, Math.floor(Number(station.extraPlayers) || 0)) * 10;
     }
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     function calculateStationTableCost(station) {
       // Prior completed games accumulated in this session
       const completedGamesTotal = (station.completedGames && Array.isArray(station.completedGames))
         ? station.completedGames.reduce((acc, g) => acc + (g.cost || 0), 0)
         : 0;
+<<<<<<< HEAD
       const extraPlayerCharge = calculateAdditionalPlayerCharge(station);
 
       // 1. If manual override was entered via the Edit button, always honor it
       if (station.manualOverridePrice !== undefined && station.manualOverridePrice !== null) {
         return station.manualOverridePrice + completedGamesTotal + extraPlayerCharge;
+=======
+
+      // 1. If manual override was entered via the Edit button, always honor it
+      if (station.manualOverridePrice !== undefined && station.manualOverridePrice !== null) {
+        return station.manualOverridePrice + completedGamesTotal;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       }
 
       // 2. If a fixed price was locked in at match start, use the exact fixed fee
       if (station.fixedPrice !== undefined && station.fixedPrice !== null) {
+<<<<<<< HEAD
         return station.fixedPrice + completedGamesTotal + extraPlayerCharge;
+=======
+        return station.fixedPrice + completedGamesTotal;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       }
 
       const billableSeconds = Math.max(station.elapsedSec, 60);
@@ -3207,23 +3788,40 @@
         const players = station.playerCount || 1;
         const tier = ps5Rates[players] || ps5Rates[1];
         if (billableSeconds <= 1800) {
+<<<<<<< HEAD
           return tier.halfHour + completedGamesTotal + extraPlayerCharge;
         } else {
           const extraSec = billableSeconds - 1800;
           const additionalHourlyRate = tier.fullHour - tier.halfHour;
           return Math.round(tier.halfHour + (extraSec / 1800) * additionalHourlyRate) + completedGamesTotal + extraPlayerCharge;
+=======
+          return tier.halfHour + completedGamesTotal;
+        } else {
+          const extraSec = billableSeconds - 1800;
+          const additionalHourlyRate = tier.fullHour - tier.halfHour;
+          return Math.round(tier.halfHour + (extraSec / 1800) * additionalHourlyRate) + completedGamesTotal;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         }
       }
 
       // Explicit halfHourlyRate check for PC / other stations
+<<<<<<< HEAD
       const rates = getStationRates(station);
       if (billableSeconds <= 1800) {
         return rates.halfHourlyRate + completedGamesTotal + extraPlayerCharge;
+=======
+      if (station.halfHourlyRate && billableSeconds <= 1800) {
+        return station.halfHourlyRate + completedGamesTotal;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       }
 
       // Standard hourly fallback
       const hours = billableSeconds / 3600;
+<<<<<<< HEAD
       return Math.round(hours * rates.hourlyRate) + completedGamesTotal + extraPlayerCharge;
+=======
+      return Math.round(hours * station.hourlyRate) + completedGamesTotal;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     }
     // ADD GAME & EXTEND TIME LOGIC
     function openAddNextGameModal(stationId) {
@@ -3250,16 +3848,22 @@
       } else if (s.fixedPrice !== undefined && s.fixedPrice !== null) {
         currentFrameFee = s.fixedPrice;
       } else {
+<<<<<<< HEAD
         const rates = getStationRates(s);
         currentFrameFee = s.elapsedSec <= 1500
           ? rates.frame25Rate
           : (s.elapsedSec <= 1800 ? rates.halfHourlyRate : rates.hourlyRate);
+=======
+        const halfRate = s.halfHourlyRate || Math.round(s.hourlyRate / 2);
+        currentFrameFee = s.elapsedSec <= 1500 ? (s.frame25Rate || 70) : (s.elapsedSec <= 1800 ? halfRate : s.hourlyRate);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       }
       if (prevCostEl) prevCostEl.value = currentFrameFee;
 
       // Populate game options for next game
       if (nextGameSelect) {
         nextGameSelect.innerHTML = '';
+<<<<<<< HEAD
         let selectedNextGame = false;
         const games = s.type === 'ps5'
           ? ps5Games
@@ -3268,21 +3872,33 @@
           : (s.availableGames && s.availableGames.length > 0
             ? s.availableGames
             : (s.type === 'snooker' ? ['Snooker', 'Century', 'Cricket', 'SAFAL', 'RD'] : ['Standard Match']));
+=======
+        const games = s.availableGames && s.availableGames.length > 0 
+          ? s.availableGames 
+          : (s.type === 'snooker' ? ['Snooker', 'Century', 'Cricket', 'SAFAL', 'RD'] : ['Standard Match']);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         
         games.forEach(g => {
           const opt = document.createElement('option');
           opt.value = g;
           opt.innerText = g;
+<<<<<<< HEAD
           if (!selectedNextGame && g !== s.currentGame) {
             opt.selected = true;
             selectedNextGame = true;
           }
+=======
+          if (g !== s.currentGame) opt.selected = true;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           nextGameSelect.appendChild(opt);
         });
       }
 
+<<<<<<< HEAD
       document.getElementById('next-game-duration-select').dataset.defaultGame = '';
       updateNextGameDurationOptions();
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       updateNextGameSlotPricePreview();
       modalEl.classList.remove('hidden');
     }
@@ -3299,6 +3915,7 @@
       document.getElementById('add-next-game-modal').classList.add('hidden');
     }
 
+<<<<<<< HEAD
     function updateNextGameDurationOptions() {
       const stationId = parseInt(document.getElementById('next-game-station-id').value);
       const s = stations.find(x => x.id === stationId);
@@ -3361,6 +3978,8 @@
       updateNextGameSlotPricePreview();
     }
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     function updateNextGameSlotPricePreview() {
       const stationId = parseInt(document.getElementById('next-game-station-id').value);
       const s = stations.find(x => x.id === stationId);
@@ -3376,10 +3995,18 @@
         else if (durationSec === 3600) calculatedPrice = tier.fullHour;
         else calculatedPrice = tier.halfHour;
       } else {
+<<<<<<< HEAD
         const nextGame = document.getElementById('next-game-select').value || s.currentGame;
         calculatedPrice = durationSec === 0
           ? getStationRates(s, nextGame).hourlyRate
           : getFixedSlotPrice(s, durationSec, nextGame);
+=======
+        const halfRate = s.halfHourlyRate || Math.round(s.hourlyRate / 2);
+        if (durationSec === 1500) calculatedPrice = s.frame25Rate || 70;
+        else if (durationSec === 1800) calculatedPrice = halfRate;
+        else if (durationSec === 3600) calculatedPrice = s.hourlyRate;
+        else calculatedPrice = halfRate;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       }
 
       const previewEl = document.getElementById('next-game-price-preview');
@@ -3419,7 +4046,12 @@
           const tier = ps5Rates[s.playerCount || 1] || ps5Rates[1];
           s.fixedPrice = (durationSec === 1500 || durationSec === 1800) ? tier.halfHour : tier.fullHour;
         } else {
+<<<<<<< HEAD
           s.fixedPrice = getFixedSlotPrice(s, durationSec, nextGameMode);
+=======
+          const halfRate = s.halfHourlyRate || Math.round(s.hourlyRate / 2);
+          s.fixedPrice = durationSec === 1500 ? (s.frame25Rate || 70) : (durationSec === 1800 ? halfRate : s.hourlyRate);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         }
       } else {
         s.fixedPrice = null;
@@ -3428,7 +4060,10 @@
       saveStationsToStorage();
       closeAddNextGameModal();
       renderStations();
+<<<<<<< HEAD
       animateStationCompletion(s.id, 'GAME COMPLETE');
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       showToast(`Added ${nextGameMode} to ${s.name} tab! Previous frame locked at ₹${lockedCost}.`, 'success');
     }
 
@@ -3667,6 +4302,7 @@
 
       const orderSum = cafeCart.reduce((acc, cur) => acc + (cur.price * cur.qty), 0);
 
+<<<<<<< HEAD
       if (editingSettledCafeOrderIdentity !== null) {
         const identity = editingSettledCafeOrderIdentity;
         const addedItems = cafeCart.map(item => ({ ...item }));
@@ -3710,6 +4346,34 @@
         document.getElementById('cafe-payment-customer').innerText = pendingCafeWalkInOrder.customerName;
         document.getElementById('cafe-payment-total').innerText = `₹${orderSum}`;
         document.getElementById('cafe-payment-modal').classList.remove('hidden');
+=======
+      if (targetValue === 'walkin') {
+        // Direct cash & carry checkout
+        const invNumber = 'GZ-' + Math.floor(1000 + Math.random() * 9000);
+        const logEntry = {
+          invoice: invNumber,
+          stationName: 'Café Direct Walk-in',
+          durationSec: 0,
+          tableFee: 0,
+          cafeFee: orderSum,
+          tax: 0,
+          discount: 0,
+          grandTotal: orderSum,
+          paymentMethod: 'Cash / UPI',
+          items: [...cafeCart],
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          date: new Date().toLocaleDateString(),
+          isoDate: formatISODate(new Date())
+        };
+
+        settledLogs.unshift(logEntry);
+        saveLogsToStorage();
+        cafeCart = [];
+        renderCafeCart();
+        updateHeaderRevenue();
+        applyDateFilter();
+        showToast(`Direct Café order settled: ₹${orderSum}`, 'success');
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       } else {
         const targetId = parseInt(targetValue);
         const target = stations.find(s => s.id === targetId);
@@ -3728,11 +4392,16 @@
           saveStationsToStorage();
           renderStations();
           showToast(`Attached ₹${orderSum} snacks to ${target.name}`, 'success');
+<<<<<<< HEAD
           switchTab(cafeReturnTab);
+=======
+          switchTab('tables');
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         }
       }
     }
 
+<<<<<<< HEAD
     function closeCafePaymentModal() {
       document.getElementById('cafe-payment-modal').classList.add('hidden');
       pendingCafeWalkInOrder = null;
@@ -3801,15 +4470,20 @@
       document.getElementById('commit-cafe-order-btn').innerHTML = '<i class="fa-solid fa-check"></i> Place Order';
     }
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     // CHECKOUT MODAL & INVOICING
     function openCheckout(stationId) {
       const s = stations.find(x => x.id === stationId);
       if (!s) return;
       currentCheckoutStation = s;
+<<<<<<< HEAD
       currentReceiptLog = null;
       document.getElementById('checkout-payment-method-section').classList.remove('hidden');
       document.getElementById('checkout-settle-button').classList.remove('hidden');
       document.getElementById('checkout-unpaid-button').classList.remove('hidden');
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 
       const tableFee = calculateStationTableCost(s);
       const cafeFee = s.cafeBill || 0;
@@ -3823,6 +4497,7 @@
       const modalMobileEl = document.getElementById('modal-customer-mobile');
       if (modalMobileEl) modalMobileEl.innerText = s.customerMobile ? `Mobile: ${s.customerMobile}` : '';
       document.getElementById('modal-duration').innerText = formatTime(s.elapsedSec);
+<<<<<<< HEAD
       document.getElementById('modal-station-rate').innerText = s.type === 'ps5'
         ? `${s.playerCount || 1} Players Tier`
         : `₹${getStationRates(s).hourlyRate}/hr`;
@@ -3831,6 +4506,10 @@
       document.getElementById('modal-extra-players-row').classList.toggle('hidden', extraPlayers === 0);
       document.getElementById('modal-extra-players-label').innerText = `Additional players (${extraPlayers} × ₹10)`;
       document.getElementById('modal-extra-players-fee').innerText = `₹${extraPlayers * 10}`;
+=======
+      document.getElementById('modal-station-rate').innerText = s.type === 'ps5' ? `${s.playerCount || 1} Players Tier` : `₹${s.hourlyRate}/hr`;
+      document.getElementById('modal-table-fee').innerText = `₹${tableFee}`;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       document.getElementById('modal-cafe-total').innerText = `₹${cafeFee}`;
 
       // Populate Items list
@@ -3875,7 +4554,10 @@
     function closeCheckoutModal() {
       document.getElementById('checkout-modal').classList.add('hidden');
       currentCheckoutStation = null;
+<<<<<<< HEAD
       currentReceiptLog = null;
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     }
 
     function settleAndFreeSlot() {
@@ -3902,7 +4584,10 @@
         stationName: `${s.name} [${s.currentGame || 'Snooker'}]`,
         customerName: s.customerName || 'Guest',
         customerMobile: s.customerMobile || '',
+<<<<<<< HEAD
         extraPlayers: s.extraPlayers || 0,
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         durationSec: s.elapsedSec,
         tableFee: tableFee,
         cafeFee: cafeFee,
@@ -3932,18 +4617,31 @@
       s.elapsedSec = 0;
       s.cafeBill = 0;
       s.items = [];
+<<<<<<< HEAD
       s.extraPlayers = 0;
       removeSettledLegacyPoolTables();
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       saveStationsToStorage();
 
       closeCheckoutModal();
       renderStations();
+<<<<<<< HEAD
       animateStationCompletion(s.id, 'SESSION COMPLETE');
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       applyDateFilter();
       updateHeaderRevenue();
       showToast(`Settled & Invoice created: ₹${grandTotal}`, 'success');
     }
 
+<<<<<<< HEAD
+=======
+    function printReceipt() {
+      window.print();
+    }
+
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     // Handle Unpaid / Due Sessions
     function UNPAID() {
       if (!currentCheckoutStation) return;
@@ -3967,7 +4665,10 @@
         stationName: s.name,
         customerName: s.customerName || 'Guest',
         customerMobile: s.customerMobile || '',
+<<<<<<< HEAD
         extraPlayers: s.extraPlayers || 0,
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         durationSec: s.elapsedSec,
         tableFee: tableFee,
         cafeFee: cafeFee,
@@ -3997,18 +4698,25 @@
       s.elapsedSec = 0;
       s.cafeBill = 0;
       s.items = [];
+<<<<<<< HEAD
       s.extraPlayers = 0;
       removeSettledLegacyPoolTables();
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       saveStationsToStorage();
 
       closeCheckoutModal();
       renderStations();
+<<<<<<< HEAD
       animateStationCompletion(s.id, 'SESSION COMPLETE');
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       applyDateFilter();
       updateHeaderRevenue();
       showToast(`Slot cleared. Marked #${invNumber} as UNPAID (Due: ₹${grandTotal})`, 'error');
     }
 
+<<<<<<< HEAD
     function buildReceiptText() {
       if (!currentCheckoutStation && !currentReceiptLog) return;
       const log = currentReceiptLog;
@@ -4026,10 +4734,25 @@
       const duration = log ? log.durationSec : station.elapsedSec;
       const items = log ? (log.items || []) : (station.items || []);
       const receiptDate = log ? `${log.date || ''} ${log.timestamp || ''}` : new Date().toLocaleString();
+=======
+    // Export thermal text receipt
+    function downloadTextFileReceipt() {
+      if (!currentCheckoutStation) return;
+      const s = currentCheckoutStation;
+      const tableFee = calculateStationTableCost(s);
+      const cafeFee = s.cafeBill || 0;
+      const subtotal = tableFee + cafeFee;
+      const taxApplied = document.getElementById('tax-toggle').checked;
+      const taxAmount = Math.round(subtotal * (taxApplied ? 0.05 : 0.0));
+      const discount = parseFloat(document.getElementById('modal-discount-input').value) || 0;
+      const grandTotal = Math.max(0, subtotal + taxAmount - discount);
+      const invNumber = document.getElementById('receipt-inv-num').innerText;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 
       let billText = `=====================================\n`;
       billText += `       GAMEZONE - SNOOKER STREET      \n`;
       billText += `=====================================\n`;
+<<<<<<< HEAD
       billText += `Date: ${receiptDate}\n`;
       billText += `${invoice}\n`;
       billText += `Station: ${stationName}\n`;
@@ -4043,6 +4766,20 @@
       if (items.length > 0) {
         billText += `Café Orders:\n`;
         items.forEach(i => {
+=======
+      billText += `Date: ${new Date().toLocaleString()}\n`;
+      billText += `${invNumber}\n`;
+      billText += `Station: ${s.name}\n`;
+      billText += `Customer: ${s.customerName || 'Guest'}\n`;
+      if (s.customerMobile) billText += `Mobile: ${s.customerMobile}\n`;
+      billText += `Duration: ${formatTime(s.elapsedSec)}\n`;
+      billText += `Tariff: ${s.type === 'ps5' ? `${s.playerCount || 1} Players Tier` : `Rs. ${s.hourlyRate}/hr`}\n`;
+      billText += `-------------------------------------\n`;
+      billText += `Table Fee:          Rs. ${tableFee}\n`;
+      if (s.items && s.items.length > 0) {
+        billText += `Café Orders:\n`;
+        s.items.forEach(i => {
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           billText += `  - ${i.qty}x ${i.name} = Rs. ${i.price * i.qty}\n`;
         });
       }
@@ -4055,6 +4792,7 @@
       billText += `  Thank you for playing with us!     \n`;
       billText += `=====================================\n`;
 
+<<<<<<< HEAD
       return billText;
     }
 
@@ -4088,6 +4826,16 @@
         `GameZone Receipt #${invoice}`,
         `Receipt_${String(stationName).replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}.pdf`
       );
+=======
+      const blob = new Blob([billText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Bill_${s.name.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Text receipt downloaded', 'info');
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     }
 
     // SETTLED LOGS & AUDIT TRAIL
@@ -4102,6 +4850,7 @@
     }
 
     function editSettledCustomerName(index) {
+<<<<<<< HEAD
       const log = currentFilteredLogs[index];
       if (!log) return;
       editingSettledCustomerNameIdentity = getSettledLogIdentity(log);
@@ -4150,10 +4899,19 @@
       }
 
       closeEditCustomerNameModal();
+=======
+      const log = settledLogs[index];
+      if (!log) return;
+      const updatedName = prompt('Enter the customer name:', log.customerName || 'Guest');
+      if (updatedName === null) return;
+      log.customerName = updatedName.trim() || 'Guest';
+      saveLogsToStorage();
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       applyDateFilter();
       showToast('Customer name updated.', 'success');
     }
 
+<<<<<<< HEAD
     function deleteSettledGame(displayIndex) {
       const log = currentFilteredLogs[displayIndex];
       if (!log) return;
@@ -4242,6 +5000,8 @@
       }, 50);
     }
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     function renderSettledLogs() {
       const tbody = document.getElementById('settled-log-body');
       const emptyMsg = document.getElementById('no-logs-msg');
@@ -4256,7 +5016,12 @@
       }
       emptyMsg.classList.add('hidden');
 
+<<<<<<< HEAD
       logsToDisplay.forEach((log, displayIndex) => {
+=======
+      logsToDisplay.forEach(log => {
+        const logIndex = settledLogs.indexOf(log);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         const isPending = log.paymentMethod && log.paymentMethod.toUpperCase().includes('UNPAID');
         const row = document.createElement('tr');
         row.className = isPending ? 'bg-rose-950/20 hover:bg-rose-950/30 transition border-l-2 border-rose-500' : 'hover:bg-slate-800/40 transition';
@@ -4265,6 +5030,7 @@
           <td class="p-3.5 font-sans font-semibold text-slate-200">
             <div>${log.stationName}</div>
             <div class="text-[10px] text-amber-400/90 font-normal"><i class="fa-solid fa-user text-[9px] mr-1"></i>${escapeHTML(log.customerName || 'Guest')}</div>
+<<<<<<< HEAD
             <button onclick="openCafeForSettledLog(${displayIndex})" title="Add café items to this invoice" class="mt-1 text-[10px] text-emerald-400 hover:text-emerald-300 bg-slate-800 hover:bg-slate-700 px-2 py-1 rounded-md transition font-semibold">
               <i class="fa-solid fa-burger mr-1"></i>Add Snacks
             </button>
@@ -4285,6 +5051,13 @@
               </button>
             </span>
           </td>
+=======
+            ${log.customerMobile ? `<div class="text-[10px] text-slate-400 font-normal"><i class="fa-solid fa-phone text-[9px] mr-1"></i>${escapeHTML(log.customerMobile)}</div>` : ''}
+          </td>
+          <td class="p-3.5">${formatTime(log.durationSec)}</td>
+          <td class="p-3.5">₹${log.tableFee}</td>
+          <td class="p-3.5">₹${log.cafeFee}</td>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           <td class="p-3.5 text-slate-400">₹${log.tax || 0}</td>
           <td class="p-3.5 ${isPending ? 'text-rose-400 font-extrabold' : 'text-emerald-400 font-black'}">₹${log.grandTotal}</td>
           <td class="p-3.5 font-sans">
@@ -4296,11 +5069,16 @@
           <td class="p-3.5 text-center">
             <div class="flex items-center justify-center gap-1.5">
               ${isPending ? `
+<<<<<<< HEAD
                 <button onclick="openSettlePendingModal(${displayIndex})" title="Receive & Clear Payment" class="text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-2 py-1 rounded-lg transition shadow-sm flex items-center gap-1">
+=======
+                <button onclick="openSettlePendingModal(${logIndex})" title="Receive & Clear Payment" class="text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-2 py-1 rounded-lg transition shadow-sm flex items-center gap-1">
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
                   <i class="fa-solid fa-hand-holding-dollar"></i> Pay Now
                 </button>
               ` : ''}
               ${!isPending ? `
+<<<<<<< HEAD
                 <button onclick="openEditLogPaymentMethod(${displayIndex})" title="Edit Payment Method" class="text-slate-400 hover:text-amber-400 px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg transition">
                   <i class="fa-solid fa-pen-to-square"></i>
                 </button>
@@ -4313,6 +5091,17 @@
               </button>
               <button onclick="deleteSettledGame(${displayIndex})" title="Delete Game" class="text-slate-400 hover:text-rose-400 px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg transition">
                 <i class="fa-solid fa-trash"></i>
+=======
+                <button onclick="openEditLogPaymentMethod(${logIndex})" title="Edit Payment Method" class="text-slate-400 hover:text-amber-400 px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg transition">
+                  <i class="fa-solid fa-credit-card"></i>
+                </button>
+              ` : ''}
+              <button onclick="editSettledCustomerName(${logIndex})" title="Edit Customer Name" class="text-slate-400 hover:text-amber-400 px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg transition">
+                <i class="fa-solid fa-user-pen"></i>
+              </button>
+              <button onclick="reprintLogReceipt(${logIndex})" title="Reprint Slip" class="text-slate-400 hover:text-amber-400 px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg transition">
+                <i class="fa-solid fa-print"></i>
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
               </button>
             </div>
           </td>
@@ -4351,6 +5140,10 @@
 
       let cashTotal = 0;
       let upiTotal = 0;
+<<<<<<< HEAD
+=======
+      let cardTotal = 0;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       let unpaidTotal = 0;
       let grandPaid = 0;
 
@@ -4362,6 +5155,10 @@
           grandPaid += (l.grandTotal || 0);
           if (pm.includes('CASH')) cashTotal += (l.grandTotal || 0);
           else if (pm.includes('UPI') || pm.includes('QR')) upiTotal += (l.grandTotal || 0);
+<<<<<<< HEAD
+=======
+          else if (pm.includes('CARD')) cardTotal += (l.grandTotal || 0);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           else cashTotal += (l.grandTotal || 0);
         }
       });
@@ -4375,6 +5172,10 @@
       summaryText += `-------------------------------------\n`;
       summaryText += `Cash Collected:    Rs. ${cashTotal}\n`;
       summaryText += `UPI / QR:          Rs. ${upiTotal}\n`;
+<<<<<<< HEAD
+=======
+      summaryText += `Card:              Rs. ${cardTotal}\n`;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       summaryText += `Unpaid / Due:      Rs. ${unpaidTotal}\n`;
       summaryText += `-------------------------------------\n`;
       summaryText += `TOTAL REVENUE:     Rs. ${grandPaid}\n`;
@@ -4386,6 +5187,7 @@
         summaryText += `${idx + 1}. [#${l.invoice}] ${l.stationName} | Cust: ${l.customerName || 'Guest'} | Rs. ${l.grandTotal} (${l.paymentMethod}) @ ${l.date || ''} ${l.timestamp}\n`;
       });
 
+<<<<<<< HEAD
       saveReportAsPdf(
         summaryText,
         `GameZone Settled History - ${activeDateFilter}`,
@@ -4402,6 +5204,24 @@
       document.getElementById('pending-unpaid-method-option').classList.add('hidden');
       document.getElementById('pending-payment-method-options').classList.remove('grid-cols-3');
       document.querySelector('input[name="pending-payment-method"][value="Cash"]').checked = true;
+=======
+      const blob = new Blob([summaryText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `History_Report_${activeDateFilter}_${Date.now()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded period summary report!', 'info');
+    }
+
+    // Process & clear pending/unpaid transactions from history
+    function openSettlePendingModal(index) {
+      const log = settledLogs[index];
+      if (!log) return;
+      pendingSettleIndex = index;
+      isEditingLogPaymentMethod = false;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       document.getElementById('pending-modal-title').innerText = 'Clear Due Payment';
       document.getElementById('pending-modal-amount-label').innerText = 'Amount Due:';
       document.getElementById('pending-modal-method-label').innerText = 'Select Payment Method Received:';
@@ -4415,6 +5235,7 @@
       document.getElementById('settle-pending-modal').classList.remove('hidden');
     }
 
+<<<<<<< HEAD
     function openEditLogPaymentMethod(displayIndex) {
       const log = currentFilteredLogs[displayIndex];
       if (!log || (log.paymentMethod || '').toUpperCase().includes('UNPAID')) return;
@@ -4424,6 +5245,15 @@
       document.getElementById('pending-payment-method-options').classList.add('grid-cols-3');
       document.getElementById('pending-modal-title').innerText = 'Edit Payment Method';
       document.getElementById('pending-modal-amount-label').innerText = 'Invoice Amount:';
+=======
+    function openEditLogPaymentMethod(index) {
+      const log = settledLogs[index];
+      if (!log || (log.paymentMethod || '').toUpperCase().includes('UNPAID')) return;
+      pendingSettleIndex = index;
+      isEditingLogPaymentMethod = true;
+      document.getElementById('pending-modal-title').innerText = 'Edit Payment Method';
+      document.getElementById('pending-modal-amount-label').innerText = 'Amount Paid:';
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       document.getElementById('pending-modal-method-label').innerText = 'Select Payment Method:';
       document.getElementById('pending-modal-submit-label').innerText = 'Save Payment Method';
 
@@ -4435,8 +5265,12 @@
       const currentMethod = (log.paymentMethod || '').toUpperCase();
       const selectedMethod = currentMethod.includes('UPI') || currentMethod.includes('QR')
         ? 'UPI / QR'
+<<<<<<< HEAD
         : currentMethod.includes('UNPAID') ? 'UNPAID'
         : 'Cash';
+=======
+        : currentMethod.includes('CARD') ? 'Card' : 'Cash';
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       document.querySelectorAll('input[name="pending-payment-method"]').forEach(input => {
         input.checked = input.value === selectedMethod;
       });
@@ -4446,11 +5280,16 @@
 
     function closePendingModal() {
       document.getElementById('settle-pending-modal').classList.add('hidden');
+<<<<<<< HEAD
       pendingSettleIdentity = null;
+=======
+      pendingSettleIndex = null;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       isEditingLogPaymentMethod = false;
     }
 
     function confirmSettlePending() {
+<<<<<<< HEAD
       if (pendingSettleIdentity === null) return;
       const selectedMethodEl = document.querySelector('input[name="pending-payment-method"]:checked');
       const method = selectedMethodEl ? selectedMethodEl.value : 'Cash';
@@ -4505,6 +5344,41 @@
       document.getElementById('checkout-payment-method-section').classList.add('hidden');
       document.getElementById('checkout-settle-button').classList.add('hidden');
       document.getElementById('checkout-unpaid-button').classList.add('hidden');
+=======
+      if (pendingSettleIndex === null || !settledLogs[pendingSettleIndex]) return;
+
+      const log = settledLogs[pendingSettleIndex];
+      const selectedMethodEl = document.querySelector('input[name="pending-payment-method"]:checked');
+      const method = selectedMethodEl ? selectedMethodEl.value : 'Cash';
+
+      if (isEditingLogPaymentMethod) {
+        const wasSettled = (log.paymentMethod || '').toUpperCase().includes('SETTLED');
+        log.paymentMethod = wasSettled ? `${method} (Settled)` : method;
+
+        saveLogsToStorage();
+        closePendingModal();
+        renderSettledLogs();
+        updateHeaderRevenue();
+        showToast(`Payment method updated to ${method} for #${log.invoice}.`, 'success');
+        return;
+      }
+
+      // Update record to paid
+      log.paymentMethod = `${method} (Settled)`;
+      log.settledAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      saveLogsToStorage();
+      closePendingModal();
+      renderSettledLogs();
+      updateHeaderRevenue();
+      showToast(`Payment of ₹${log.grandTotal} cleared via ${method} for #${log.invoice}!`, 'success');
+    }
+
+    function reprintLogReceipt(index) {
+      const log = settledLogs[index];
+      if (!log) return;
+
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       document.getElementById('checkout-subtitle').innerText = `Reprint Receipt: ${log.stationName}`;
       document.getElementById('receipt-inv-num').innerText = 'INV: #' + log.invoice;
       document.getElementById('receipt-date-time').innerText = log.date + ' ' + log.timestamp;
@@ -4516,15 +5390,21 @@
       document.getElementById('modal-duration').innerText = formatTime(log.durationSec);
       document.getElementById('modal-station-rate').innerText = 'Archived Session';
       document.getElementById('modal-table-fee').innerText = `₹${log.tableFee}`;
+<<<<<<< HEAD
       const extraPlayers = Math.max(0, Math.floor(Number(log.extraPlayers) || 0));
       document.getElementById('modal-extra-players-row').classList.toggle('hidden', extraPlayers === 0);
       document.getElementById('modal-extra-players-label').innerText = `Additional players (${extraPlayers} × ₹10)`;
       document.getElementById('modal-extra-players-fee').innerText = `₹${extraPlayers * 10}`;
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       document.getElementById('modal-cafe-total').innerText = `₹${log.cafeFee}`;
       document.getElementById('modal-tax-amount').innerText = `₹${log.tax || 0}`;
       document.getElementById('modal-discount-input').value = log.discount || 0;
       document.getElementById('modal-grand-total').innerText = `₹${log.grandTotal}`;
+<<<<<<< HEAD
       document.getElementById('tax-toggle').checked = (log.tax || 0) > 0;
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 
       const itemsList = document.getElementById('modal-cafe-items-list');
       itemsList.innerHTML = '';
@@ -4571,6 +5451,7 @@
       showToast('Exported CSV file successfully!', 'success');
     }
 
+<<<<<<< HEAD
     function getCurrentShiftRevenueBreakdown() {
       const paidLogs = settledLogs.filter(log =>
         !(log.paymentMethod || '').toUpperCase().includes('UNPAID')
@@ -4643,11 +5524,23 @@
       shiftRevenueEl.innerText = headerRevenueVisibility.shift ? '₹' + shiftBreakdown.totalRevenue : '••••';
       shiftRevenueEl.title = headerRevenueVisibility.shift ? 'Hide shift revenue' : 'Reveal shift revenue';
       shiftRevenueEl.setAttribute('aria-label', shiftRevenueEl.title);
+=======
+    function updateHeaderRevenue() {
+      // Calculate revenue continuously for the current shift (does NOT reset automatically at 12:00 AM)
+      const currentShiftRev = settledLogs
+        .filter(l => !l.paymentMethod.toUpperCase().includes('UNPAID'))
+        .reduce((acc, cur) => acc + (cur.grandTotal || 0), 0);
+      document.getElementById('header-total-revenue').innerText = '₹' + currentShiftRev;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 
       // Calculate All-Time Revenue (All past closed shifts + current shift paid revenue + adjustments)
       const pastShifts = JSON.parse(localStorage.getItem('gz_past_shifts') || '[]');
       const pastRevenue = pastShifts.reduce((acc, shift) => acc + (shift.totalRevenue || 0), 0);
+<<<<<<< HEAD
       const grossAllTime = pastRevenue + shiftBreakdown.paidRevenue;
+=======
+      const grossAllTime = pastRevenue + currentShiftRev;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 
       const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
       let netAdjustments = 0;
@@ -4660,9 +5553,13 @@
 
       const allTimeEl = document.getElementById('header-alltime-revenue');
       if (allTimeEl) {
+<<<<<<< HEAD
         allTimeEl.innerText = headerRevenueVisibility.allTime ? '₹' + allTimeNetRev : '••••';
         allTimeEl.title = headerRevenueVisibility.allTime ? 'Hide all-time revenue' : 'Reveal all-time revenue';
         allTimeEl.setAttribute('aria-label', allTimeEl.title);
+=======
+        allTimeEl.innerText = '₹' + allTimeNetRev;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       }
     }
 
@@ -4736,18 +5633,26 @@
       }
 
       const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
+<<<<<<< HEAD
       const adjustment = {
+=======
+      adjustments.unshift({
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
         id: Date.now(),
         type: currentAdjustMode,
         title: title,
         amount: Math.round(amount),
         category: category,
         timestamp: new Date().toLocaleString()
+<<<<<<< HEAD
       };
       if (currentAdjustMode === 'deduct' && category === 'Cafe Expense') {
         adjustment.shiftStarted = shiftStartTime;
       }
       adjustments.unshift(adjustment);
+=======
+      });
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 
       localStorage.setItem('gz_alltime_adjustments', JSON.stringify(adjustments));
       updateHeaderRevenue();
@@ -4756,6 +5661,7 @@
       showToast(currentAdjustMode === 'deduct' ? `Deducted ₹${Math.round(amount)} expense.` : `Added ₹${Math.round(amount)} to balance.`, 'success');
     }
 
+<<<<<<< HEAD
     function submitCafeExpense(event) {
       event.preventDefault();
       const description = document.getElementById('cafe-expense-description').value.trim();
@@ -4790,6 +5696,8 @@
       showToast(`Café expense of ₹${roundedAmount} recorded and deducted from all-time balance.`, 'success');
     }
 
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     function renderAdjustHistory() {
       const list = document.getElementById('adj-history-list');
       if (!list) return;
@@ -4851,6 +5759,10 @@
 
       let cashTotal = 0;
       let upiTotal = 0;
+<<<<<<< HEAD
+=======
+      let cardTotal = 0;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       let unpaidTotal = 0;
       let grandPaid = 0;
 
@@ -4862,12 +5774,17 @@
           grandPaid += (log.grandTotal || 0);
           if (pm.includes('CASH')) cashTotal += (log.grandTotal || 0);
           else if (pm.includes('UPI') || pm.includes('QR')) upiTotal += (log.grandTotal || 0);
+<<<<<<< HEAD
+=======
+          else if (pm.includes('CARD')) cardTotal += (log.grandTotal || 0);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           else cashTotal += (log.grandTotal || 0);
         }
       });
 
       document.getElementById('cs-cash-total').innerText = '₹' + cashTotal;
       document.getElementById('cs-upi-total').innerText = '₹' + upiTotal;
+<<<<<<< HEAD
       document.getElementById('cs-unpaid-total').innerText = '₹' + unpaidTotal;
       const shiftBreakdown = getCurrentShiftRevenueBreakdown();
       document.getElementById('cs-games-revenue').innerText = '₹' + shiftBreakdown.gamesRevenue;
@@ -4875,6 +5792,11 @@
       document.getElementById('cs-cafe-expenses').innerText = '-₹' + shiftBreakdown.cafeExpenses;
       document.getElementById('cs-cafe-net-revenue').innerText = '₹' + shiftBreakdown.cafeNetRevenue;
       document.getElementById('cs-grand-total').innerText = '₹' + shiftBreakdown.totalRevenue;
+=======
+      document.getElementById('cs-card-total').innerText = '₹' + cardTotal;
+      document.getElementById('cs-unpaid-total').innerText = '₹' + unpaidTotal;
+      document.getElementById('cs-grand-total').innerText = '₹' + grandPaid;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 
       document.getElementById('close-shop-modal').classList.remove('hidden');
     }
@@ -4901,6 +5823,7 @@
           s.elapsedSec = 0;
           s.cafeBill = 0;
           s.items = [];
+<<<<<<< HEAD
           s.extraPlayers = 0;
         });
         removeSettledLegacyPoolTables();
@@ -4909,6 +5832,14 @@
 
       // Share the shift report before resetting the current ledger.
       saveDayClosingReport();
+=======
+        });
+        saveStationsToStorage();
+      }
+
+      // Automatically download shift end audit report before reset
+      downloadDayClosingReport();
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 
       // Store past shift history archive
       const shiftArchive = JSON.parse(localStorage.getItem('gz_past_shifts') || '[]');
@@ -4934,6 +5865,7 @@
 
       closeCloseShopModal();
       renderStations();
+<<<<<<< HEAD
       applyDateFilter();
       updateHeaderRevenue();
       showToast('Shop closed! Revenue reset for the next opening.', 'success');
@@ -4942,6 +5874,17 @@
     function saveDayClosingReport() {
       let cashTotal = 0;
       let upiTotal = 0;
+=======
+      renderSettledLogs();
+      updateHeaderRevenue();
+      showToast('Shop closed! Shift report downloaded and revenue reset for the next opening.', 'success');
+    }
+
+    function downloadDayClosingReport() {
+      let cashTotal = 0;
+      let upiTotal = 0;
+      let cardTotal = 0;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       let unpaidTotal = 0;
       let grandPaid = 0;
 
@@ -4953,6 +5896,10 @@
           grandPaid += (log.grandTotal || 0);
           if (pm.includes('CASH')) cashTotal += (log.grandTotal || 0);
           else if (pm.includes('UPI') || pm.includes('QR')) upiTotal += (log.grandTotal || 0);
+<<<<<<< HEAD
+=======
+          else if (pm.includes('CARD')) cardTotal += (log.grandTotal || 0);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           else cashTotal += (log.grandTotal || 0);
         }
       });
@@ -4967,6 +5914,7 @@
       reportText += `-------------------------------------\n`;
       reportText += `Cash Collected:      Rs. ${cashTotal}\n`;
       reportText += `UPI / QR Collected:  Rs. ${upiTotal}\n`;
+<<<<<<< HEAD
       reportText += `Pending / Unpaid:    Rs. ${unpaidTotal}\n`;
       reportText += `-------------------------------------\n`;
       const shiftBreakdown = getCurrentShiftRevenueBreakdown();
@@ -4976,6 +5924,12 @@
       reportText += `Net Café Revenue:    Rs. ${shiftBreakdown.cafeNetRevenue}\n`;
       reportText += `TOTAL PAID SALES:    Rs. ${grandPaid}\n`;
       reportText += `NET SHIFT REVENUE:   Rs. ${shiftBreakdown.totalRevenue}\n`;
+=======
+      reportText += `Card Collected:      Rs. ${cardTotal}\n`;
+      reportText += `Pending / Unpaid:    Rs. ${unpaidTotal}\n`;
+      reportText += `-------------------------------------\n`;
+      reportText += `TOTAL COLLECTED:     Rs. ${grandPaid}\n`;
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       reportText += `=====================================\n\n`;
       reportText += `SESSION BREAKDOWN:\n`;
       reportText += `-------------------------------------\n`;
@@ -4988,11 +5942,21 @@
       reportText += `End of Shift Audit Report\n`;
       reportText += `=====================================\n`;
 
+<<<<<<< HEAD
       saveReportAsPdf(
         reportText,
         'GameZone Day Closing Report',
         `Day_Closing_Report_${Date.now()}.pdf`
       );
+=======
+      const blob = new Blob([reportText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Day_Closing_Report_${Date.now()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     }
 
     // CONFIGURATION & CUSTOM TABLE MANAGEMENT
@@ -5062,8 +6026,11 @@
           s.name = name;
           s.type = type;
           s.hourlyRate = hourlyRate;
+<<<<<<< HEAD
           if (type === 'ps5') s.availableGames = [...ps5Games];
           else if (type === 'pc') s.availableGames = [...pcGames];
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           showToast(`Updated station: ${name}`, 'success');
         }
       } else {
@@ -5074,8 +6041,11 @@
           name: name,
           type: type,
           hourlyRate: hourlyRate,
+<<<<<<< HEAD
           ...(type === 'ps5' ? { availableGames: [...ps5Games] } : {}),
           ...(type === 'pc' ? { availableGames: [...pcGames] } : {}),
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
           active: false,
           paused: false,
           startTime: null,
@@ -5105,10 +6075,14 @@
     }
 
     // TAB NAVIGATION
+<<<<<<< HEAD
     function switchTab(tabId, preserveCafeReturn = false) {
       if (tabId === 'cafe' && !preserveCafeReturn && editingSettledCafeOrderIdentity === null) {
         cafeReturnTab = 'cafe';
       }
+=======
+    function switchTab(tabId) {
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
       document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
       const activeSec = document.getElementById(`tab-${tabId}`);
       if (activeSec) activeSec.classList.remove('hidden');
@@ -5261,7 +6235,11 @@
           <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center text-xs">
             <span class="text-[11px] text-slate-400 font-mono">Paid: <b class="text-emerald-400">₹${p.paidAmount}</b></span>
             <button onclick="downloadSinglePlayerReport('${encodeURIComponent(p.name)}')" class="px-3 py-1.5 bg-slate-800 hover:bg-amber-400 hover:text-slate-950 text-slate-200 font-bold rounded-xl transition flex items-center gap-1.5 text-[11px] active:scale-95">
+<<<<<<< HEAD
               <i class="fa-solid fa-file-pdf"></i> Player PDF
+=======
+              <i class="fa-solid fa-file-invoice"></i> Player Slip
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
             </button>
           </div>
         `;
@@ -5309,11 +6287,22 @@
       fileText += `GameZone - Snooker Street Lounge POS\n`;
       fileText += `=====================================\n`;
 
+<<<<<<< HEAD
       saveReportAsPdf(
         fileText,
         `Player Dossier - ${p.name}`,
         `Player_Dossier_${p.name.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}.pdf`
       );
+=======
+      const blob = new Blob([fileText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Player_Dossier_${p.name.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported dossier file for ${p.name}`, 'info');
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     }
 
     function exportPlayerSummaryText() {
@@ -5341,11 +6330,22 @@
       summaryText += `End of Player Ledger Summary\n`;
       summaryText += `=====================================\n`;
 
+<<<<<<< HEAD
       saveReportAsPdf(
         summaryText,
         'GameZone All Players File Ledger',
         `All_Players_Ledger_${Date.now()}.pdf`
       );
+=======
+      const blob = new Blob([summaryText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `All_Players_Ledger_${Date.now()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported complete players file ledger!', 'success');
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
     }
 
     // PWA & Offline App Installation Handler
@@ -5402,6 +6402,7 @@
       updateHeaderRevenue();
     };
   </script>
+<<<<<<< HEAD
   <script>
     (() => {
       const shapes = {
@@ -5496,5 +6497,7 @@
       }))).observe(document.body, { childList: true, subtree: true });
     })();
   </script>
+=======
+>>>>>>> 159ff9175cdebc863a916ca2e3cc70f5eae9f5d6
 </body>
 </html>
