@@ -274,18 +274,28 @@
   <!-- TOP HEADER -->
   <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800/80 px-4 sm:px-6 py-2.5 flex items-center justify-between z-30 shadow-md">
     <div class="flex items-center space-x-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-amber-500/20">
-        <i class="fa-solid fa-gamepad"></i>
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-800 to-slate-950 border border-emerald-300/40 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+        <svg viewBox="0 0 48 48" class="w-9 h-9" role="img" aria-label="Snooker table with cue and balls">
+          <rect x="4" y="7" width="40" height="34" rx="6" fill="#064e3b" stroke="#fbbf24" stroke-width="2.5"/>
+          <circle cx="8" cy="11" r="2" fill="#022c22"/>
+          <circle cx="40" cy="11" r="2" fill="#022c22"/>
+          <circle cx="8" cy="37" r="2" fill="#022c22"/>
+          <circle cx="40" cy="37" r="2" fill="#022c22"/>
+          <path d="M14 34 31 16" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="13" cy="35" r="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+          <circle cx="34" cy="14" r="3.5" fill="#dc2626" stroke="#fecaca" stroke-width="1"/>
+          <circle cx="28" cy="25" r="2.5" fill="#facc15"/>
+        </svg>
       </div>
       <div>
-        <h1 class="text-lg font-black tracking-wider text-white flex items-center gap-2">
-          GameZone <span class="text-[10px] uppercase bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 font-black px-2 py-0.5 rounded-full shadow-sm">SNOOKER STREET</span>
+        <h1 class="text-sm sm:text-base font-black tracking-[0.16em] text-white leading-tight">
+          SNOOKER
         </h1>
-        <p class="text-[11px] text-slate-400 font-medium">SNOOKER STREET</p>
+        <p class="text-[10px] font-black tracking-[0.3em] text-emerald-400">STREET</p>
       </div>
     </div>
 
-    <!-- Live Stat Badges & Clock -->
+    <!-- Live Stat Badges -->
     <div class="flex items-center space-x-2 sm:space-x-5">
       <div class="hidden sm:flex items-center gap-2 text-xs font-semibold">
         <div class="bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 flex items-center gap-2 shadow-inner">
@@ -314,9 +324,6 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <div id="live-clock" class="text-xs font-mono font-bold text-slate-200 bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800 shadow-inner">
-          00:00:00
-        </div>
         <button id="pwa-install-btn" onclick="installOfflineApp()" class="hidden bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition shadow shadow-emerald-500/20 active:scale-95">
           <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">Install Offline App</span>
         </button>
@@ -360,16 +367,6 @@
 
       <!-- TAB 1: TABLES & GAMING STATIONS -->
       <section id="tab-tables" class="space-y-5">
-        <!-- Tables overview -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80">
-          <div>
-            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-circle-dot text-amber-400"></i> Active Gaming Tables & Consoles
-            </h2>
-            <p class="text-xs text-slate-400">Monitor active timers, pause/resume matches, order snacks, COUSTMER NAME, CANCLE GAME and complete settlements.</p>
-          </div>
-        </div>
-
         <!-- Station Cards Grid -->
         <div id="station-grid" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5">
           <!-- Dynamically Injected -->
@@ -1861,7 +1858,7 @@
     }
 
     function isTenByFiveTable(station) {
-      return station.type === 'snooker' && /\(10\s*x\s*5\)/i.test(station.name);
+      return station.type === 'snooker' && /10\s*(?:x|\*)\s*5/i.test(station.name);
     }
 
     function isTwelveBySixTable(station) {
@@ -2521,7 +2518,6 @@
     // Timer Loop (1 Second Tick)
     setInterval(() => {
       const now = new Date();
-      document.getElementById('live-clock').innerText = now.toLocaleTimeString();
 
       let stateChanged = false;
       stations.forEach(s => {

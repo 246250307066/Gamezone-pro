@@ -2182,7 +2182,7 @@
     }
 
     function isTenByFiveTable(station) {
-      return station.type === 'snooker' && /\(10\s*x\s*5\)/i.test(station.name);
+      return station.type === 'snooker' && /10\s*(?:x|\*)\s*5/i.test(station.name);
     }
 
     function isTwelveBySixTable(station) {
