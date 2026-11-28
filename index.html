@@ -1982,7 +1982,7 @@
       },
       { 
         id: 3, 
-        name: "Club Snooker Table 1 (10x5)", 
+        name: "Marble 10*5", 
         type: "snooker", 
         hourlyRate: 150, 
         frame25Rate: 70,
@@ -2001,7 +2001,7 @@
       },
       { 
         id: 4, 
-        name: "Club Snooker Table 2 (10x5)", 
+        name: "Slate 10*5", 
         type: "snooker", 
         hourlyRate: 150, 
         frame25Rate: 70,
@@ -2051,7 +2051,7 @@
       
       { 
         id: 7, 
-        name: "PlayStation 5 Console #1 (4K VIP)", 
+        name: "PS5 Disc", 
         type: "ps5", 
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -2067,7 +2067,7 @@
       },
       { 
         id: 8, 
-        name: "PlayStation 5 Console #2 (VIP)", 
+        name: "PS5 Slim", 
         type: "ps5", 
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -2084,7 +2084,7 @@
       },
       {
         id: 11,
-        name: "PlayStation 5 Console #3 (VIP)",
+        name: "PS5 Digital",
         type: "ps5",
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -2299,6 +2299,34 @@
       }
       return true;
     });
+    stations.forEach(station => {
+      if (station.id === 3) {
+        if (station.name !== "Marble 10*5") {
+          station.name = "Marble 10*5";
+          stationConfigurationUpdated = true;
+        }
+      } else if (station.id === 4) {
+        if (station.name !== "Slate 10*5") {
+          station.name = "Slate 10*5";
+          stationConfigurationUpdated = true;
+        }
+      } else if (station.id === 7) {
+        if (station.name !== "PS5 Disc") {
+          station.name = "PS5 Disc";
+          stationConfigurationUpdated = true;
+        }
+      } else if (station.id === 8) {
+        if (station.name !== "PS5 Slim") {
+          station.name = "PS5 Slim";
+          stationConfigurationUpdated = true;
+        }
+      } else if (station.id === 11) {
+        if (station.name !== "PS5 Digital") {
+          station.name = "PS5 Digital";
+          stationConfigurationUpdated = true;
+        }
+      }
+    });
     if (!stations.some(station => station.id === 11)) {
       const thirdPs5 = defaultStations.find(station => station.id === 11);
       if (thirdPs5) {
@@ -2321,7 +2349,7 @@
         station.halfHourlyRate = 90;
         stationConfigurationUpdated = true;
       }
-      if (station.type === 'snooker' && /\(10x5\)/i.test(station.name)) {
+      if (station.type === 'snooker' && /10[*x]5/i.test(station.name)) {
         const availableGames = station.availableGames || [];
         const updatedAvailableGames = [...new Set([...availableGames, '8-Ball Pool'])]
           .filter(game => game !== '9-Ball Pool');

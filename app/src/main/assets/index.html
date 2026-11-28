@@ -1600,10 +1600,10 @@
         </div>
         <div class="flex justify-between text-rose-300">
           <span>Café Expenses:</span>
-          <span id="cs-cafe-expenses" class="font-bold">-₹0</span>
+          <span id="cs-cafe-expenses" class="font-bold">₹0</span>
         </div>
         <div class="flex justify-between text-emerald-300">
-          <span>Net Café Revenue:</span>
+          <span>Café Revenue (before expenses):</span>
           <span id="cs-cafe-net-revenue" class="font-bold">₹0</span>
         </div>
         <div class="border-t border-slate-800 pt-2 flex justify-between items-center text-sm font-black text-amber-400">
@@ -1663,10 +1663,10 @@
         </div>
         <div class="flex justify-between text-rose-300">
           <span><i class="fa-solid fa-receipt mr-1"></i> Café expenses</span>
-          <span id="shift-cafe-expenses" class="font-bold">-₹0</span>
+          <span id="shift-cafe-expenses" class="font-bold">₹0</span>
         </div>
         <div class="border-t border-slate-800 pt-3 flex justify-between text-slate-300">
-          <span>Net café revenue</span>
+          <span>Café revenue (before expenses)</span>
           <span id="shift-cafe-net-revenue" class="font-bold text-emerald-300">₹0</span>
         </div>
         <div class="border-t border-slate-700 pt-3 flex justify-between text-sm font-black text-white">
@@ -1713,7 +1713,7 @@
       },
       { 
         id: 3, 
-        name: "Club Snooker Table 1 (10x5)", 
+        name: "Marble 10*5", 
         type: "snooker", 
         hourlyRate: 150, 
         frame25Rate: 70,
@@ -1728,7 +1728,7 @@
       },
       { 
         id: 4, 
-        name: "Club Snooker Table 2 (10x5)", 
+        name: "Slate 10*5", 
         type: "snooker", 
         hourlyRate: 150, 
         frame25Rate: 70,
@@ -1744,7 +1744,7 @@
       
       { 
         id: 7, 
-        name: "PlayStation 5 Console #1 (4K VIP)", 
+        name: "PS5 Disc", 
         type: "ps5", 
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -1760,7 +1760,7 @@
       },
       { 
         id: 8, 
-        name: "PlayStation 5 Console #2 (VIP)", 
+        name: "PS5 Slim", 
         type: "ps5", 
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -1776,7 +1776,7 @@
       },
       { 
         id: 11, 
-        name: "PlayStation 5 Console #3 (VIP)", 
+        name: "PS5 Digital", 
         type: "ps5", 
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -1975,6 +1975,34 @@
       }
       return true;
     });
+    stations.forEach(station => {
+      if (station.id === 3) {
+        if (station.name !== "Marble 10*5") {
+          station.name = "Marble 10*5";
+          stationConfigurationUpdated = true;
+        }
+      } else if (station.id === 4) {
+        if (station.name !== "Slate 10*5") {
+          station.name = "Slate 10*5";
+          stationConfigurationUpdated = true;
+        }
+      } else if (station.id === 7) {
+        if (station.name !== "PS5 Disc") {
+          station.name = "PS5 Disc";
+          stationConfigurationUpdated = true;
+        }
+      } else if (station.id === 8) {
+        if (station.name !== "PS5 Slim") {
+          station.name = "PS5 Slim";
+          stationConfigurationUpdated = true;
+        }
+      } else if (station.id === 11) {
+        if (station.name !== "PS5 Digital") {
+          station.name = "PS5 Digital";
+          stationConfigurationUpdated = true;
+        }
+      }
+    });
     if (!stations.some(station => station.id === 11)) {
       const thirdPs5 = defaultStations.find(station => station.id === 11);
       if (thirdPs5) {
@@ -1997,7 +2025,7 @@
         station.halfHourlyRate = 90;
         stationConfigurationUpdated = true;
       }
-      if (station.type === 'snooker' && /\(10x5\)/i.test(station.name)) {
+      if (station.type === 'snooker' && /10[*x]5/i.test(station.name)) {
         const availableGames = station.availableGames || [];
         const updatedAvailableGames = [...new Set([...availableGames, '8-Ball Pool'])]
           .filter(game => game !== '9-Ball Pool');
@@ -4607,8 +4635,8 @@
         cashRevenue,
         upiRevenue,
         cafeExpenses,
-        cafeNetRevenue: cafeRevenue - cafeExpenses,
-        totalRevenue: paidRevenue - cafeExpenses,
+        cafeNetRevenue: cafeRevenue,
+        totalRevenue: paidRevenue,
         paidRevenue
       };
     }
@@ -4620,7 +4648,7 @@
       document.getElementById('shift-cafe-revenue').innerText = `₹${breakdown.cafeRevenue}`;
       document.getElementById('shift-cash-revenue').innerText = `₹${breakdown.cashRevenue}`;
       document.getElementById('shift-upi-revenue').innerText = `₹${breakdown.upiRevenue}`;
-      document.getElementById('shift-cafe-expenses').innerText = `-₹${breakdown.cafeExpenses}`;
+      document.getElementById('shift-cafe-expenses').innerText = `₹${breakdown.cafeExpenses}`;
       document.getElementById('shift-cafe-net-revenue').innerText = `₹${breakdown.cafeNetRevenue}`;
       document.getElementById('shift-net-revenue').innerText = `₹${breakdown.totalRevenue}`;
       document.getElementById('shift-revenue-modal').classList.remove('hidden');
@@ -4872,7 +4900,7 @@
       const shiftBreakdown = getCurrentShiftRevenueBreakdown();
       document.getElementById('cs-games-revenue').innerText = '₹' + shiftBreakdown.gamesRevenue;
       document.getElementById('cs-cafe-revenue').innerText = '₹' + shiftBreakdown.cafeRevenue;
-      document.getElementById('cs-cafe-expenses').innerText = '-₹' + shiftBreakdown.cafeExpenses;
+      document.getElementById('cs-cafe-expenses').innerText = '₹' + shiftBreakdown.cafeExpenses;
       document.getElementById('cs-cafe-net-revenue').innerText = '₹' + shiftBreakdown.cafeNetRevenue;
       document.getElementById('cs-grand-total').innerText = '₹' + shiftBreakdown.totalRevenue;
 
@@ -4972,7 +5000,7 @@
       const shiftBreakdown = getCurrentShiftRevenueBreakdown();
       reportText += `Games Revenue:       Rs. ${shiftBreakdown.gamesRevenue}\n`;
       reportText += `Café Sales:          Rs. ${shiftBreakdown.cafeRevenue}\n`;
-      reportText += `Café Expenses:      -Rs. ${shiftBreakdown.cafeExpenses}\n`;
+      reportText += `Café Expenses:       Rs. ${shiftBreakdown.cafeExpenses}\n`;
       reportText += `Net Café Revenue:    Rs. ${shiftBreakdown.cafeNetRevenue}\n`;
       reportText += `TOTAL PAID SALES:    Rs. ${grandPaid}\n`;
       reportText += `NET SHIFT REVENUE:   Rs. ${shiftBreakdown.totalRevenue}\n`;
