@@ -308,17 +308,17 @@
         <div class="bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 flex items-center gap-1.5 shadow-inner">
           <i class="fa-solid fa-coins text-amber-400 text-xs"></i>
           <span class="text-slate-400">Shift:</span>
-          <button type="button" id="header-total-revenue" onclick="toggleHeaderRevenueVisibility(event, 'shift')" title="Reveal shift revenue" aria-label="Reveal shift revenue" class="min-w-[100px] text-right whitespace-nowrap text-amber-400 font-mono font-bold">••••</button>
-          <button type="button" onclick="openShiftRevenueModal()" title="View games and café revenue breakdown" aria-label="View shift revenue breakdown" class="text-slate-400 hover:text-amber-400">
-            <i class="fa-solid fa-circle-info text-xs"></i>
+          <span id="header-total-revenue" aria-label="Shift revenue hidden; open breakdown to view" class="min-w-[100px] text-right whitespace-nowrap text-amber-400 font-mono font-bold">••••</span>
+          <button type="button" onclick="openShiftRevenueModal()" title="View games and café revenue breakdown" aria-label="View shift revenue breakdown" class="h-9 w-9 shrink-0 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-400 hover:bg-slate-700/60 transition">
+            <i class="fa-solid fa-circle-info text-sm"></i>
           </button>
         </div>
         <div class="bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 flex items-center gap-1.5 shadow-inner" title="All-Time Total Revenue (Including Closed Shifts)">
           <i class="fa-solid fa-vault text-emerald-400 text-xs"></i>
           <span class="text-slate-400">All-Time:</span>
-          <button type="button" id="header-alltime-revenue" onclick="toggleHeaderRevenueVisibility(event, 'allTime')" title="Reveal all-time revenue" aria-label="Reveal all-time revenue" class="min-w-[100px] text-right whitespace-nowrap text-emerald-400 font-mono font-bold">••••</button>
-          <button onclick="openAllTimeAdjustModal()" title="Edit All-Time Balance & Log Expenses" class="text-[11px] text-slate-400 hover:text-amber-400 hover:bg-slate-700/60 p-1 rounded transition ml-0.5">
-            <i class="fa-solid fa-pen-to-square"></i>
+          <span id="header-alltime-revenue" aria-label="All-time revenue hidden; edit to view" class="min-w-[100px] text-right whitespace-nowrap text-emerald-400 font-mono font-bold">••••</span>
+          <button type="button" onclick="openAllTimeAdjustModal()" title="Edit All-Time Balance & Log Expenses" aria-label="Edit all-time balance and log expenses" class="h-9 w-9 shrink-0 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-400 hover:bg-slate-700/60 transition ml-0.5">
+            <i class="fa-solid fa-pen-to-square text-sm"></i>
           </button>
         </div>
       </div>
@@ -360,8 +360,11 @@
         <button onclick="switchTab('players')" id="nav-players" class="nav-btn flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-slate-400 transition hover:bg-slate-800/80 hover:text-white">
           <i class="fa-solid fa-folder-open"></i> Player Dossier
         </button>
-        <button onclick="switchTab('manage')" id="nav-manage" class="nav-btn flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-slate-400 transition hover:bg-slate-800/80 hover:text-white">
-          <i class="fa-solid fa-sliders"></i> Station Config
+        <button onclick="switchTab('unpaid')" id="nav-unpaid" class="nav-btn flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-slate-400 transition hover:bg-slate-800/80 hover:text-white">
+          <i class="fa-solid fa-hand-holding-dollar"></i> All-Time Unpaid
+        </button>
+        <button onclick="switchTab('expenses')" id="nav-expenses" class="nav-btn flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-slate-400 transition hover:bg-slate-800/80 hover:text-white">
+          <i class="fa-solid fa-receipt"></i> Expenses
         </button>
       </nav>
 
@@ -400,21 +403,6 @@
             </div>
           </div>
         </div>
-
-        <form onsubmit="submitCafeExpense(event)" class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
-          <div class="flex items-center gap-2 mb-3">
-            <i class="fa-solid fa-receipt text-rose-400"></i>
-            <h3 class="text-sm font-bold text-white">Record Café Expense</h3>
-            <span class="text-[11px] text-slate-500">Deducted from all-time balance</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-[1fr_10rem_auto] gap-2">
-            <input id="cafe-expense-description" type="text" maxlength="120" required placeholder="Expense description (e.g. milk, cups, snacks stock)" class="bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-slate-100 outline-none focus:border-rose-400">
-            <input id="cafe-expense-amount" type="number" min="1" step="1" required placeholder="Amount (₹)" aria-label="Café expense amount in rupees" class="bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-rose-300 font-bold font-mono outline-none focus:border-rose-400">
-            <button type="submit" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-minus"></i> Add Expense
-            </button>
-          </div>
-        </form>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- Items Menu Grid -->
@@ -509,9 +497,6 @@
               <button onclick="setDateFilter('select_date', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1.5">
                 <i class="fa-solid fa-calendar-days"></i> Choose Date
               </button>
-              <button onclick="setDateFilter('this_month', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">This Month</button>
-              <button onclick="setDateFilter('select_month', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Select Month</button>
-              <button onclick="setDateFilter('custom', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Custom Range</button>
               <button onclick="setDateFilter('all', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">All Time</button>
             </div>
 
@@ -523,7 +508,7 @@
             </div>
           </div>
 
-          <!-- Dynamic Input Controls for Date, Month, or Custom Range -->
+          <!-- Date Picker Controls -->
           <div id="filter-controls-container" class="hidden flex flex-wrap items-center gap-3 pt-2">
             <div id="date-picker-wrapper" class="hidden w-full max-w-sm">
               <div class="overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-xl shadow-black/30">
@@ -548,23 +533,6 @@
                   <span id="history-calendar-selected-date" class="font-mono text-xs font-bold text-amber-400"></span>
                 </div>
               </div>
-            </div>
-
-            <!-- Specific Month Picker -->
-            <div id="month-picker-wrapper" class="hidden flex items-center gap-2">
-              <span class="text-xs text-slate-400">Choose Month:</span>
-              <input type="month" id="filter-month-input" onchange="applyDateFilter()" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 px-3 py-1.5 rounded-xl outline-none focus:border-amber-400 font-mono">
-            </div>
-
-            <!-- Custom Range Pickers -->
-            <div id="range-picker-wrapper" class="hidden flex flex-wrap items-center gap-2 text-xs">
-              <span class="text-slate-400">From:</span>
-              <input type="date" id="filter-from-date" onchange="applyDateFilter()" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 px-3 py-1.5 rounded-xl outline-none focus:border-amber-400 font-mono">
-              <span class="text-slate-400">To:</span>
-              <input type="date" id="filter-to-date" onchange="applyDateFilter()" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 px-3 py-1.5 rounded-xl outline-none focus:border-amber-400 font-mono">
-              <button onclick="applyDateFilter()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-3 py-1.5 rounded-xl transition text-xs">
-                Apply
-              </button>
             </div>
 
             <div id="active-filter-label" class="text-xs text-amber-400/90 font-semibold italic ml-auto"></div>
@@ -661,39 +629,156 @@
         </div>
       </section>
 
-      <!-- TAB 4: CONFIGURATION / STATION MANAGEMENT -->
-      <section id="tab-manage" class="hidden space-y-5">
+      <!-- TAB 6: ALL-TIME UNPAID INVOICES -->
+      <section id="tab-unpaid" class="hidden space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80">
           <div>
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-screwdriver-wrench text-amber-400"></i> Station & Tariff Configuration
+              <i class="fa-solid fa-hand-holding-dollar text-rose-400"></i> All-Time Unpaid
             </h2>
-            <p class="text-xs text-slate-400">Edit hourly charges, add newly acquired tables, or remove obsolete slots.</p>
+            <p class="text-xs text-slate-400">All pending invoices from today and every previously closed shift.</p>
           </div>
-          <button onclick="openNewStationModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-md shadow-amber-400/20">
-            <i class="fa-solid fa-plus"></i> New Table / Station
-          </button>
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-semibold text-slate-500">Pending invoices</div>
+              <div id="all-time-unpaid-count" class="font-mono font-bold text-white">0</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-semibold text-slate-500">Total due</div>
+              <div id="all-time-unpaid-total" class="font-mono font-bold text-rose-400">₹0</div>
+            </div>
+            <button type="button" onclick="exportAllTimeUnpaidPdf()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border border-slate-700">
+              <i class="fa-solid fa-file-pdf text-rose-400"></i> Export PDF
+            </button>
+          </div>
         </div>
 
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-300">
               <thead class="bg-slate-800/80 uppercase tracking-wider text-[11px] text-slate-400 border-b border-slate-700/70">
                 <tr>
-                  <th class="p-3">ID</th>
-                  <th class="p-3">Name</th>
-                  <th class="p-3">Type</th>
-                  <th class="p-3">Hourly Rate</th>
-                  <th class="p-3">Status</th>
-                  <th class="p-3 text-right">Actions</th>
+                  <th class="p-3.5">Invoice #</th>
+                  <th class="p-3.5">Station / Customer</th>
+                  <th class="p-3.5">Date</th>
+                  <th class="p-3.5">Amount Due</th>
+                  <th class="p-3.5">Status</th>
+                  <th class="p-3.5 text-center">Action</th>
                 </tr>
               </thead>
-              <tbody id="station-config-body" class="divide-y divide-slate-800/80">
-                <!-- Injected via JS -->
-              </tbody>
+              <tbody id="all-time-unpaid-body" class="divide-y divide-slate-800/80 font-mono text-[12px]"></tbody>
             </table>
           </div>
+          <div id="no-all-time-unpaid-msg" class="hidden p-8 text-center text-slate-500 text-xs italic">
+            No unpaid invoices. All payments are up to date.
+          </div>
         </div>
+      </section>
+
+      <!-- TAB 7: EXPENSES -->
+      <section id="tab-expenses" class="hidden space-y-5">
+        <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80">
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-receipt text-rose-400"></i> Expenses
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">Choose Café Expenses or All-Time Expenses to view their separate records.</p>
+        </div>
+
+        <div class="flex gap-2" role="group" aria-label="Expense sections">
+          <button type="button" id="expense-cafe-tab" aria-pressed="true" aria-controls="expense-cafe-panel" onclick="setExpenseView('cafe')" class="px-4 py-2 rounded-xl border border-amber-400 bg-amber-400/10 text-amber-300 text-xs font-bold transition">
+            <i class="fa-solid fa-mug-saucer mr-1"></i> Café Expenses
+          </button>
+          <button type="button" id="expense-alltime-tab" aria-pressed="false" aria-controls="expense-alltime-panel" onclick="setExpenseView('alltime')" class="px-4 py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-400 text-xs font-bold transition">
+            <i class="fa-solid fa-chart-pie mr-1"></i> All-Time Expenses
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-end gap-2 bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+          <label class="text-[10px] text-slate-400">From
+            <input type="date" id="expense-ledger-from" onchange="renderExpensesTab()" class="block mt-1 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200 outline-none focus:border-amber-400">
+          </label>
+          <label class="text-[10px] text-slate-400">To
+            <input type="date" id="expense-ledger-to" onchange="renderExpensesTab()" class="block mt-1 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200 outline-none focus:border-amber-400">
+          </label>
+          <label id="expense-category-filter" class="hidden text-[10px] text-slate-400">Category
+            <select id="expense-ledger-category" onchange="renderExpensesTab()" class="block mt-1 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200 outline-none focus:border-amber-400">
+              <option value="">All non-café categories</option>
+              <option value="Maintenance">Equipment / Table Maintenance</option>
+              <option value="Rent/Bills">Rent & Utilities</option>
+              <option value="Snacks Restock">Café Stock Purchase</option>
+              <option value="Staff/Salary">Staff / Wages</option>
+              <option value="Other">Other Business Expense</option>
+            </select>
+          </label>
+          <button type="button" onclick="clearExpenseLedgerFilters()" class="px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 transition">Clear filters</button>
+        </div>
+
+        <section id="expense-cafe-panel" aria-labelledby="expense-cafe-tab" class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+            <form onsubmit="submitCafeExpense(event)" class="bg-slate-900/70 border-b border-slate-800 p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <i class="fa-solid fa-receipt text-rose-400"></i>
+                <h3 class="text-sm font-bold text-white">Record Café Expense</h3>
+                <span class="text-[11px] text-slate-500">Deducted from all-time balance</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[1fr_10rem_auto] gap-2">
+                <input id="cafe-expense-description" type="text" maxlength="120" required placeholder="Expense description (e.g. milk, cups, snacks stock)" class="bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-slate-100 outline-none focus:border-rose-400">
+                <input id="cafe-expense-amount" type="number" min="1" step="1" required placeholder="Amount (₹)" aria-label="Café expense amount in rupees" class="bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-rose-300 font-bold font-mono outline-none focus:border-rose-400">
+                <button type="submit" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-minus"></i> Add Expense
+                </button>
+              </div>
+            </form>
+            <div class="p-4 border-b border-slate-800">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-mug-saucer text-amber-400"></i> Café Expenses</h3>
+                  <p class="text-[10px] text-slate-500 mt-1">Only entries in the Café Expense category.</p>
+                </div>
+                <div class="text-right text-xs">
+                  <div class="text-[10px] uppercase text-slate-500">Café total</div>
+                  <div id="expense-cafe-total" class="font-mono font-bold text-amber-400">₹0</div>
+                </div>
+              </div>
+              <div class="mt-3 text-[10px] text-slate-400">This month: <span id="expense-cafe-month-total" class="font-mono font-bold text-amber-300">₹0</span> <span class="mx-1 text-slate-700">|</span> Matching: <span id="expense-cafe-filter-total" class="font-mono font-bold text-white">₹0</span> (<span id="expense-cafe-count">0</span>)</div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs text-slate-300">
+                <thead class="bg-slate-800/80 uppercase tracking-wider text-[10px] text-slate-400 border-b border-slate-700/70">
+                  <tr><th class="p-3">Date / Time</th><th class="p-3">Expense</th><th class="p-3 text-right">Amount</th><th class="p-3">Shift Started</th></tr>
+                </thead>
+                <tbody id="expense-cafe-body" class="divide-y divide-slate-800/80"></tbody>
+              </table>
+            </div>
+            <div id="expense-cafe-empty" class="hidden p-6 text-center text-slate-500 italic text-xs">No café expenses match these dates.</div>
+        </section>
+
+        <section id="expense-alltime-panel" aria-labelledby="expense-alltime-tab" class="hidden bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+            <div class="p-4 border-b border-slate-800">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-chart-pie text-rose-400"></i> All-Time Expenses</h3>
+                  <p class="text-[10px] text-slate-500 mt-1">Complete history of non-café business expenses.</p>
+                </div>
+                <button type="button" onclick="exportExpenseLedgerPdf()" class="shrink-0 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-pdf"></i> Export PDF
+                </button>
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-2 text-[10px]">
+                <div><div class="uppercase text-slate-500">All-time</div><div id="expense-ledger-all-time-total" class="font-mono font-bold text-rose-400 text-xs">₹0</div></div>
+                <div><div class="uppercase text-slate-500">This month</div><div id="expense-ledger-month-total" class="font-mono font-bold text-amber-400 text-xs">₹0</div></div>
+                <div><div id="expense-ledger-filter-summary" class="uppercase text-slate-500">Matching</div><div id="expense-ledger-filter-total" class="font-mono font-bold text-white text-xs">₹0</div></div>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs text-slate-300">
+                <thead class="bg-slate-800/80 uppercase tracking-wider text-[10px] text-slate-400 border-b border-slate-700/70">
+                  <tr><th class="p-3">Date / Time</th><th class="p-3">Expense</th><th class="p-3">Category</th><th class="p-3 text-right">Amount</th><th class="p-3">Shift Started</th></tr>
+                </thead>
+                <tbody id="expense-ledger-body" class="divide-y divide-slate-800/80"></tbody>
+              </table>
+            </div>
+            <div id="expense-ledger-empty" class="hidden p-6 text-center text-slate-500 italic text-xs">No expenses match these filters.</div>
+        </section>
       </section>
 
     </main>
@@ -1311,7 +1396,10 @@
       <div class="mt-4 pt-3 border-t border-slate-800">
         <div class="flex justify-between items-center mb-2">
           <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Recent Adjustments & Expenses</span>
-          <button type="button" onclick="clearAdjustmentHistory()" class="text-[10px] text-slate-500 hover:text-rose-400 transition">Clear History</button>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="openExpensesTab()" class="text-[10px] text-amber-400 hover:text-amber-300 transition">View Expenses</button>
+            <button type="button" onclick="clearAdjustmentHistory()" class="text-[10px] text-slate-500 hover:text-rose-400 transition">Clear History</button>
+          </div>
         </div>
         <div id="adj-history-list" class="space-y-1.5 max-h-36 overflow-y-auto custom-scroll pr-1">
           <!-- Dynamic logs -->
@@ -1596,8 +1684,8 @@
           <span id="cs-cafe-revenue" class="font-bold">₹0</span>
         </div>
         <div class="flex justify-between text-rose-300">
-          <span>Café Expenses:</span>
-          <span id="cs-cafe-expenses" class="font-bold">₹0</span>
+          <span>Shift Expenses:</span>
+          <span id="cs-shift-expenses" class="font-bold">₹0</span>
         </div>
         <div class="flex justify-between text-emerald-300">
           <span>Café Sales (expenses separate):</span>
@@ -2075,7 +2163,6 @@
     let timeUpStationId = null;
     let pendingSettleIdentity = null;
     let isEditingLogPaymentMethod = false;
-    const headerRevenueVisibility = { shift: false, allTime: false };
     let targetEditStationId = null;
     let isEditingCheckoutModalPrice = false;
     let targetCancelStationId = null;
@@ -2086,6 +2173,7 @@
     let selectedHistoryDate = formatISODate(new Date());
     let historyCalendarMonth = new Date();
     let currentFilteredLogs = [];
+    let allTimeUnpaidLogs = [];
 
     // Helper to get normalized Date String (YYYY-MM-DD) from a log entry
     function parseLogISODate(log) {
@@ -2215,45 +2303,22 @@
 
       const container = document.getElementById('filter-controls-container');
       const dateWrapper = document.getElementById('date-picker-wrapper');
-      const monthWrapper = document.getElementById('month-picker-wrapper');
-      const rangeWrapper = document.getElementById('range-picker-wrapper');
 
       if (filterType === 'select_date') {
         container.classList.remove('hidden');
         dateWrapper.classList.remove('hidden');
-        monthWrapper.classList.add('hidden');
-        rangeWrapper.classList.add('hidden');
         renderHistoryCalendar();
         applyDateFilter();
         return;
-      } else if (filterType === 'select_month') {
-        container.classList.remove('hidden');
-        dateWrapper.classList.add('hidden');
-        monthWrapper.classList.remove('hidden');
-        rangeWrapper.classList.add('hidden');
-        const now = new Date();
-        document.getElementById('filter-month-input').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-      } else if (filterType === 'custom') {
-        container.classList.remove('hidden');
-        dateWrapper.classList.add('hidden');
-        monthWrapper.classList.add('hidden');
-        rangeWrapper.classList.remove('hidden');
-        const todayStr = formatISODate(new Date());
-        document.getElementById('filter-from-date').value = todayStr;
-        document.getElementById('filter-to-date').value = todayStr;
-      } else {
-        dateWrapper.classList.add('hidden');
-        monthWrapper.classList.add('hidden');
-        rangeWrapper.classList.add('hidden');
-        container.classList.add('hidden');
       }
 
+      dateWrapper.classList.add('hidden');
+      container.classList.add('hidden');
       applyDateFilter();
     }
 
     function applyDateFilter() {
       const allLogs = getAllCombinedLogs();
-      const todayStr = formatISODate(new Date());
       let filtered = [];
       let label = '';
 
@@ -2265,30 +2330,6 @@
         if (selectedDate) {
           filtered = allLogs.filter(l => parseLogISODate(l) === selectedDate);
           label = `Showing Settled History for ${selectedDate}`;
-        }
-      } else if (activeDateFilter === 'this_month') {
-        const curMonthPrefix = todayStr.slice(0, 7); // YYYY-MM
-        filtered = allLogs.filter(l => parseLogISODate(l).startsWith(curMonthPrefix));
-        label = `Showing Entire Month (${curMonthPrefix})`;
-      } else if (activeDateFilter === 'select_month') {
-        const chosenMonth = document.getElementById('filter-month-input').value;
-        if (chosenMonth) {
-          filtered = allLogs.filter(l => parseLogISODate(l).startsWith(chosenMonth));
-          label = `Showing Month: ${chosenMonth}`;
-        } else {
-          filtered = allLogs;
-        }
-      } else if (activeDateFilter === 'custom') {
-        const fromDate = document.getElementById('filter-from-date').value;
-        const toDate = document.getElementById('filter-to-date').value;
-        if (fromDate && toDate) {
-          filtered = allLogs.filter(l => {
-            const lDate = parseLogISODate(l);
-            return lDate >= fromDate && lDate <= toDate;
-          });
-          label = `Custom Range: ${fromDate} to ${toDate}`;
-        } else {
-          filtered = allLogs;
         }
       } else if (activeDateFilter === 'all') {
         filtered = allLogs;
@@ -2745,7 +2786,6 @@
       document.getElementById('total-stations-count').innerText = stations.length;
       updateHeaderRevenue();
       updateCafeTargetDropdown();
-      renderConfigTable();
     }
 
     function animateStationCompletion(stationId, label) {
@@ -4420,6 +4460,14 @@
     // Process & clear pending/unpaid transactions from history
     function openSettlePendingModal(displayIndex) {
       const log = currentFilteredLogs[displayIndex];
+      openSettlePendingLog(log);
+    }
+
+    function openSettleAllTimePendingModal(displayIndex) {
+      openSettlePendingLog(allTimeUnpaidLogs[displayIndex]);
+    }
+
+    function openSettlePendingLog(log) {
       if (!log) return;
       pendingSettleIdentity = getSettledLogIdentity(log);
       isEditingLogPaymentMethod = false;
@@ -4517,6 +4565,7 @@
       closePendingModal();
       applyDateFilter();
       updateHeaderRevenue();
+      renderAllTimeUnpaid();
       showToast(`Payment of ₹${updatedLog.grandTotal} cleared via ${method} for #${updatedLog.invoice}!`, 'success');
     }
 
@@ -4595,13 +4644,13 @@
       showToast('Exported CSV file successfully!', 'success');
     }
 
-    function getCurrentShiftCafeExpenses() {
+    function getCurrentShiftExpenses() {
       const shiftStartTimestamp = new Date(shiftStartTime).getTime();
       const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
       return adjustments.filter(adjustment => {
-        if (adjustment.type !== 'deduct' || adjustment.category !== 'Cafe Expense') return false;
+        if (adjustment.type !== 'deduct') return false;
         if (adjustment.shiftStarted) return adjustment.shiftStarted === shiftStartTime;
-        const expenseTimestamp = new Date(adjustment.timestamp).getTime();
+        const expenseTimestamp = new Date(adjustment.timestampISO || adjustment.timestamp).getTime();
         return Number.isFinite(shiftStartTimestamp) &&
           Number.isFinite(expenseTimestamp) &&
           expenseTimestamp >= shiftStartTimestamp;
@@ -4625,8 +4674,11 @@
       const cafeRevenue = paidLogs.reduce((total, log) => total + (Number(log.cafeFee) || 0), 0);
       const paidRevenue = paidLogs.reduce((total, log) => total + (Number(log.grandTotal) || 0), 0);
       const gamesRevenue = paidRevenue - cafeRevenue;
-      const cafeExpenseItems = getCurrentShiftCafeExpenses();
+      const expenseItems = getCurrentShiftExpenses();
+      const cafeExpenseItems = expenseItems.filter(expense => expense.category === 'Cafe Expense');
       const cafeExpenses = cafeExpenseItems
+        .reduce((total, adjustment) => total + (Number(adjustment.amount) || 0), 0);
+      const expenses = expenseItems
         .reduce((total, adjustment) => total + (Number(adjustment.amount) || 0), 0);
 
       return {
@@ -4636,6 +4688,8 @@
         upiRevenue,
         cafeExpenses,
         cafeExpenseItems,
+        expenses,
+        expenseItems,
         totalRevenue: paidRevenue,
         paidRevenue
       };
@@ -4658,40 +4712,12 @@
       document.getElementById('shift-revenue-modal').classList.add('hidden');
     }
 
-    function toggleHeaderRevenueVisibility(event, revenueType) {
-      event.stopPropagation();
-      headerRevenueVisibility[revenueType] = !headerRevenueVisibility[revenueType];
-      updateHeaderRevenue();
-    }
-
     function updateHeaderRevenue() {
-      // Shift revenue remains open across midnight; expenses are reported separately.
-      const shiftBreakdown = getCurrentShiftRevenueBreakdown();
       const shiftRevenueEl = document.getElementById('header-total-revenue');
-      shiftRevenueEl.innerText = headerRevenueVisibility.shift ? '₹' + shiftBreakdown.totalRevenue : '••••';
-      shiftRevenueEl.title = headerRevenueVisibility.shift ? 'Hide shift revenue' : 'Reveal shift revenue';
-      shiftRevenueEl.setAttribute('aria-label', shiftRevenueEl.title);
-
-      // Calculate All-Time Revenue (All past closed shifts + current shift paid revenue + adjustments)
-      const pastShifts = JSON.parse(localStorage.getItem('gz_past_shifts') || '[]');
-      const pastRevenue = pastShifts.reduce((acc, shift) => acc + (shift.totalRevenue || 0), 0);
-      const grossAllTime = pastRevenue + shiftBreakdown.paidRevenue;
-
-      const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
-      let netAdjustments = 0;
-      adjustments.forEach(a => {
-        if (a.type === 'add') netAdjustments += (a.amount || 0);
-        else if (a.type === 'deduct') netAdjustments -= (a.amount || 0);
-      });
-
-      const allTimeNetRev = Math.max(0, grossAllTime + netAdjustments);
+      if (shiftRevenueEl) shiftRevenueEl.innerText = '••••';
 
       const allTimeEl = document.getElementById('header-alltime-revenue');
-      if (allTimeEl) {
-        allTimeEl.innerText = headerRevenueVisibility.allTime ? '₹' + allTimeNetRev : '••••';
-        allTimeEl.title = headerRevenueVisibility.allTime ? 'Hide all-time revenue' : 'Reveal all-time revenue';
-        allTimeEl.setAttribute('aria-label', allTimeEl.title);
-      }
+      if (allTimeEl) allTimeEl.innerText = '••••';
     }
 
     // ALL-TIME REVENUE & EXPENSE ADJUSTMENT HANDLERS
@@ -4770,15 +4796,17 @@
         title: title,
         amount: Math.round(amount),
         category: category,
-        timestamp: new Date().toLocaleString()
+        timestamp: new Date().toLocaleString(),
+        timestampISO: new Date().toISOString()
       };
-      if (currentAdjustMode === 'deduct' && category === 'Cafe Expense') {
+      if (currentAdjustMode === 'deduct') {
         adjustment.shiftStarted = shiftStartTime;
       }
       adjustments.unshift(adjustment);
 
       localStorage.setItem('gz_alltime_adjustments', JSON.stringify(adjustments));
       updateHeaderRevenue();
+      renderExpensesTab();
       openAllTimeAdjustModal();
       document.getElementById('alltime-adjust-form').reset();
       showToast(currentAdjustMode === 'deduct' ? `Deducted ₹${Math.round(amount)} expense.` : `Added ₹${Math.round(amount)} to balance.`, 'success');
@@ -4808,6 +4836,7 @@
         amount: roundedAmount,
         category: 'Cafe Expense',
         timestamp: new Date().toLocaleString(),
+        timestampISO: new Date().toISOString(),
         shiftStarted: shiftStartTime
       });
       localStorage.setItem('gz_alltime_adjustments', JSON.stringify(adjustments));
@@ -4815,6 +4844,7 @@
       document.getElementById('cafe-expense-description').value = '';
       document.getElementById('cafe-expense-amount').value = '';
       updateHeaderRevenue();
+      renderExpensesTab();
       showToast(`Café expense of ₹${roundedAmount} recorded and deducted from all-time balance.`, 'success');
     }
 
@@ -4864,6 +4894,180 @@
       showToast('All-time adjustments history cleared.', 'info');
     }
 
+    function getAdjustmentISODate(adjustment) {
+      const date = new Date(adjustment.timestampISO || adjustment.timestamp || '');
+      return Number.isFinite(date.getTime()) ? formatISODate(date) : '';
+    }
+
+    function openExpensesTab() {
+      closeAllTimeAdjustModal();
+      setExpenseView('alltime');
+      switchTab('expenses');
+    }
+
+    function setExpenseView(view) {
+      const showCafe = view === 'cafe';
+      const cafeTab = document.getElementById('expense-cafe-tab');
+      const allTimeTab = document.getElementById('expense-alltime-tab');
+      document.getElementById('expense-cafe-panel').classList.toggle('hidden', !showCafe);
+      document.getElementById('expense-alltime-panel').classList.toggle('hidden', showCafe);
+      document.getElementById('expense-category-filter').classList.toggle('hidden', showCafe);
+      cafeTab.setAttribute('aria-pressed', String(showCafe));
+      allTimeTab.setAttribute('aria-pressed', String(!showCafe));
+      cafeTab.classList.toggle('border-amber-400', showCafe);
+      cafeTab.classList.toggle('bg-amber-400/10', showCafe);
+      cafeTab.classList.toggle('text-amber-300', showCafe);
+      cafeTab.classList.toggle('border-slate-700', !showCafe);
+      cafeTab.classList.toggle('bg-slate-900', !showCafe);
+      cafeTab.classList.toggle('text-slate-400', !showCafe);
+      allTimeTab.classList.toggle('border-rose-400', !showCafe);
+      allTimeTab.classList.toggle('bg-rose-400/10', !showCafe);
+      allTimeTab.classList.toggle('text-rose-300', !showCafe);
+      allTimeTab.classList.toggle('border-slate-700', showCafe);
+      allTimeTab.classList.toggle('bg-slate-900', showCafe);
+      allTimeTab.classList.toggle('text-slate-400', showCafe);
+    }
+
+    function clearExpenseLedgerFilters() {
+      document.getElementById('expense-ledger-from').value = '';
+      document.getElementById('expense-ledger-to').value = '';
+      document.getElementById('expense-ledger-category').value = '';
+      renderExpensesTab();
+    }
+
+    function getFilteredExpenseLedgerEntries() {
+      const fromDate = document.getElementById('expense-ledger-from').value;
+      const toDate = document.getElementById('expense-ledger-to').value;
+      const category = document.getElementById('expense-ledger-category').value;
+      if (fromDate && toDate && fromDate > toDate) {
+        showToast('The start date must be on or before the end date.', 'error');
+        return null;
+      }
+
+      const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
+      return adjustments.filter(adjustment => {
+        if (adjustment.type !== 'deduct' || adjustment.category === 'Cafe Expense') return false;
+        if (category && adjustment.category !== category) return false;
+        const expenseDate = getAdjustmentISODate(adjustment);
+        if (fromDate && (!expenseDate || expenseDate < fromDate)) return false;
+        if (toDate && (!expenseDate || expenseDate > toDate)) return false;
+        return true;
+      });
+    }
+
+    function renderExpensesTab() {
+      const tbody = document.getElementById('expense-ledger-body');
+      if (!tbody) return;
+      const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
+      const expenses = adjustments.filter(adjustment =>
+        adjustment.type === 'deduct' && adjustment.category !== 'Cafe Expense'
+      );
+      const filteredExpenses = getFilteredExpenseLedgerEntries();
+      if (!filteredExpenses) return;
+
+      const fromDate = document.getElementById('expense-ledger-from').value;
+      const toDate = document.getElementById('expense-ledger-to').value;
+      const cafeExpenses = adjustments.filter(adjustment =>
+        adjustment.type === 'deduct' && adjustment.category === 'Cafe Expense'
+      );
+      const dateFilteredCafeExpenses = cafeExpenses.filter(expense => {
+        const expenseDate = getAdjustmentISODate(expense);
+        if (fromDate && (!expenseDate || expenseDate < fromDate)) return false;
+        if (toDate && (!expenseDate || expenseDate > toDate)) return false;
+        return true;
+      });
+      const currentMonth = formatISODate(new Date()).slice(0, 7);
+      const allTimeTotal = expenses.reduce((total, expense) => total + (Number(expense.amount) || 0), 0);
+      const monthTotal = expenses
+        .filter(expense => getAdjustmentISODate(expense).startsWith(currentMonth))
+        .reduce((total, expense) => total + (Number(expense.amount) || 0), 0);
+      const filteredTotal = filteredExpenses
+        .reduce((total, expense) => total + (Number(expense.amount) || 0), 0);
+      const cafeTotal = cafeExpenses.reduce((total, expense) => total + (Number(expense.amount) || 0), 0);
+      const cafeMonthTotal = cafeExpenses
+        .filter(expense => getAdjustmentISODate(expense).startsWith(currentMonth))
+        .reduce((total, expense) => total + (Number(expense.amount) || 0), 0);
+      const filteredCafeTotal = dateFilteredCafeExpenses
+        .reduce((total, expense) => total + (Number(expense.amount) || 0), 0);
+
+      document.getElementById('expense-ledger-all-time-total').innerText = `₹${allTimeTotal}`;
+      document.getElementById('expense-ledger-month-total').innerText = `₹${monthTotal}`;
+      document.getElementById('expense-ledger-filter-summary').innerText = `Matching Expenses (${filteredExpenses.length})`;
+      document.getElementById('expense-ledger-filter-total').innerText = `₹${filteredTotal}`;
+      document.getElementById('expense-cafe-total').innerText = `₹${cafeTotal}`;
+      document.getElementById('expense-cafe-month-total').innerText = `₹${cafeMonthTotal}`;
+      document.getElementById('expense-cafe-filter-total').innerText = `₹${filteredCafeTotal}`;
+      document.getElementById('expense-cafe-count').innerText = dateFilteredCafeExpenses.length;
+      document.getElementById('expense-ledger-empty').classList.toggle('hidden', filteredExpenses.length > 0);
+      document.getElementById('expense-cafe-empty').classList.toggle('hidden', dateFilteredCafeExpenses.length > 0);
+      tbody.innerHTML = '';
+      document.getElementById('expense-cafe-body').innerHTML = '';
+
+      filteredExpenses.forEach(expense => {
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-slate-800/40 transition';
+        row.innerHTML = `
+          <td class="p-3 text-slate-400 whitespace-nowrap">${escapeHTML(expense.timestamp || getAdjustmentISODate(expense) || 'Unknown date')}</td>
+          <td class="p-3 font-semibold text-slate-200">${escapeHTML(expense.title || 'Expense')}</td>
+          <td class="p-3 text-slate-400">${escapeHTML(expense.category || 'Other')}</td>
+          <td class="p-3 text-right font-mono font-bold text-rose-400 whitespace-nowrap">₹${Number(expense.amount) || 0}</td>
+          <td class="p-3 text-slate-500 whitespace-nowrap">${escapeHTML(expense.shiftStarted || 'Not linked to a shift')}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      dateFilteredCafeExpenses.forEach(expense => {
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-slate-800/40 transition';
+        row.innerHTML = `
+          <td class="p-3 text-slate-400 whitespace-nowrap">${escapeHTML(expense.timestamp || getAdjustmentISODate(expense) || 'Unknown date')}</td>
+          <td class="p-3 font-semibold text-slate-200">${escapeHTML(expense.title || 'Expense')}</td>
+          <td class="p-3 text-right font-mono font-bold text-amber-400 whitespace-nowrap">₹${Number(expense.amount) || 0}</td>
+          <td class="p-3 text-slate-500 whitespace-nowrap">${escapeHTML(expense.shiftStarted || 'Not linked to a shift')}</td>
+        `;
+        document.getElementById('expense-cafe-body').appendChild(row);
+      });
+    }
+
+    function exportExpenseLedgerPdf() {
+      const expenses = getFilteredExpenseLedgerEntries();
+      if (!expenses) return;
+      if (expenses.length === 0) {
+        showToast('No expenses to export for these filters.', 'error');
+        return;
+      }
+
+      const total = expenses.reduce((sum, expense) => sum + (Number(expense.amount) || 0), 0);
+      const fromDate = document.getElementById('expense-ledger-from').value || 'Beginning';
+      const toDate = document.getElementById('expense-ledger-to').value || 'Today';
+      const category = document.getElementById('expense-ledger-category');
+      const categoryLabel = category.value ? category.options[category.selectedIndex].text : 'All non-café categories';
+      let reportText = `=====================================\n`;
+      reportText += `  GAMEZONE - ALL-TIME EXPENSE LEDGER  \n`;
+      reportText += `   (Café expenses are listed separately)\n`;
+      reportText += `=====================================\n`;
+      reportText += `Exported:       ${new Date().toLocaleString()}\n`;
+      reportText += `Date range:     ${fromDate} to ${toDate}\n`;
+      reportText += `Category:       ${categoryLabel}\n`;
+      reportText += `Expense count:  ${expenses.length}\n`;
+      reportText += `Total expenses: Rs. ${total}\n`;
+      reportText += `-------------------------------------\n`;
+      expenses.forEach((expense, index) => {
+        const title = String(expense.title || 'Expense').replace(/[\r\n]+/g, ' ').trim();
+        const expenseCategory = String(expense.category || 'Other').replace(/[\r\n]+/g, ' ').trim();
+        reportText += `${index + 1}. ${expense.timestamp || getAdjustmentISODate(expense)}\n`;
+        reportText += `   ${title} (${expenseCategory}): Rs. ${Number(expense.amount) || 0}\n`;
+        reportText += `   Shift started: ${expense.shiftStarted || 'Not linked to a shift'}\n`;
+      });
+      reportText += `=====================================\n`;
+
+      saveReportAsPdf(
+        reportText,
+        'GameZone Expense Ledger',
+        `GameZone_Expense_Ledger_${Date.now()}.pdf`
+      );
+    }
+
     // CLOSE SHOP / SHIFT END LOGIC
     function openCloseShopModal() {
       const activeRunningCount = stations.filter(s => s.active).length;
@@ -4900,7 +5104,7 @@
       const shiftBreakdown = getCurrentShiftRevenueBreakdown();
       document.getElementById('cs-games-revenue').innerText = '₹' + shiftBreakdown.gamesRevenue;
       document.getElementById('cs-cafe-revenue').innerText = '₹' + shiftBreakdown.cafeRevenue;
-      document.getElementById('cs-cafe-expenses').innerText = '₹' + shiftBreakdown.cafeExpenses;
+      document.getElementById('cs-shift-expenses').innerText = '₹' + shiftBreakdown.expenses;
       document.getElementById('cs-cafe-net-revenue').innerText = '₹' + shiftBreakdown.cafeRevenue;
       document.getElementById('cs-grand-total').innerText = '₹' + shiftBreakdown.totalRevenue;
 
@@ -5002,15 +5206,16 @@
       reportText += `Café Sales:          Rs. ${shiftBreakdown.cafeRevenue}\n`;
       reportText += `\nDAILY EXPENSES:\n`;
       reportText += `-------------------------------------\n`;
-      if (shiftBreakdown.cafeExpenseItems.length === 0) {
+      if (shiftBreakdown.expenseItems.length === 0) {
         reportText += `No expenses recorded for this shift.\n`;
       } else {
-        shiftBreakdown.cafeExpenseItems.forEach((expense, idx) => {
+        shiftBreakdown.expenseItems.forEach((expense, idx) => {
           const title = String(expense.title || 'Café Expense').replace(/[\r\n]+/g, ' ').trim();
-          reportText += `${idx + 1}. ${title}: Rs. ${Number(expense.amount) || 0}\n`;
+          const category = String(expense.category || 'Other').replace(/[\r\n]+/g, ' ').trim();
+          reportText += `${idx + 1}. ${title} (${category}): Rs. ${Number(expense.amount) || 0}\n`;
         });
       }
-      reportText += `TOTAL DAILY EXPENSES: Rs. ${shiftBreakdown.cafeExpenses}\n`;
+      reportText += `TOTAL DAILY EXPENSES: Rs. ${shiftBreakdown.expenses}\n`;
       reportText += `-------------------------------------\n`;
       reportText += `TOTAL PAID SALES:    Rs. ${grandPaid}\n`;
       reportText += `TOTAL SHIFT REVENUE: Rs. ${shiftBreakdown.totalRevenue}\n`;
@@ -5031,37 +5236,6 @@
         'GameZone Day Closing Report',
         `Day_Closing_Report_${Date.now()}.pdf`
       );
-    }
-
-    // CONFIGURATION & CUSTOM TABLE MANAGEMENT
-    function renderConfigTable() {
-      const tbody = document.getElementById('station-config-body');
-      if (!tbody) return;
-      tbody.innerHTML = '';
-
-      stations.forEach(s => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td class="p-3 font-mono font-bold text-slate-500">#${s.id}</td>
-          <td class="p-3 font-semibold text-slate-200">${s.name}</td>
-          <td class="p-3 uppercase text-[10px] text-amber-400 font-bold">${s.type}</td>
-          <td class="p-3 font-mono font-semibold">₹${s.hourlyRate} / hour</td>
-          <td class="p-3">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.active ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-400'}">
-              ${s.active ? 'Occupied' : 'Idle'}
-            </span>
-          </td>
-          <td class="p-3 text-right space-x-2">
-            <button onclick="editStation(${s.id})" class="text-slate-400 hover:text-amber-400 transition" title="Edit Rate/Name">
-              <i class="fa-solid fa-pen-to-square"></i>
-            </button>
-            <button onclick="deleteStation(${s.id})" class="text-slate-400 hover:text-red-400 transition" title="Delete Station">
-              <i class="fa-solid fa-trash-can"></i>
-            </button>
-          </td>
-        `;
-        tbody.appendChild(row);
-      });
     }
 
     function openNewStationModal() {
@@ -5162,9 +5336,78 @@
       }
 
       if (tabId === 'billing') applyDateFilter();
-      if (tabId === 'manage') renderConfigTable();
       if (tabId === 'cafe') renderCafe();
       if (tabId === 'players') renderPlayerFiles();
+      if (tabId === 'unpaid') renderAllTimeUnpaid();
+      if (tabId === 'expenses') renderExpensesTab();
+    }
+
+    function renderAllTimeUnpaid() {
+      const tbody = document.getElementById('all-time-unpaid-body');
+      if (!tbody) return;
+
+      allTimeUnpaidLogs = getAllCombinedLogs()
+        .filter(log => (log.paymentMethod || '').toUpperCase().includes('UNPAID'));
+      const totalDue = allTimeUnpaidLogs.reduce((sum, log) => sum + (Number(log.grandTotal) || 0), 0);
+      document.getElementById('all-time-unpaid-count').innerText = allTimeUnpaidLogs.length;
+      document.getElementById('all-time-unpaid-total').innerText = `₹${totalDue}`;
+      document.getElementById('no-all-time-unpaid-msg').classList.toggle('hidden', allTimeUnpaidLogs.length > 0);
+      tbody.innerHTML = '';
+
+      allTimeUnpaidLogs.forEach((log, index) => {
+        const row = document.createElement('tr');
+        row.className = 'bg-rose-950/20 hover:bg-rose-950/30 transition border-l-2 border-rose-500';
+        row.innerHTML = `
+          <td class="p-3.5 font-bold text-rose-400">#${escapeHTML(log.invoice || '')}</td>
+          <td class="p-3.5 font-sans font-semibold text-slate-200">
+            <div>${escapeHTML(log.stationName || 'Unknown station')}</div>
+            <div class="text-[10px] text-amber-400/90 font-normal">${escapeHTML(log.customerName || 'Guest')}</div>
+          </td>
+          <td class="p-3.5 text-slate-400 font-sans text-[11px]">${escapeHTML(log.date || parseLogISODate(log))} ${escapeHTML(log.timestamp || '')}</td>
+          <td class="p-3.5 text-rose-400 font-extrabold">₹${Number(log.grandTotal) || 0}</td>
+          <td class="p-3.5 font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-950 text-rose-300 border border-rose-700/60">${escapeHTML(log.paymentMethod || 'UNPAID')}</span>
+          </td>
+          <td class="p-3.5 text-center">
+            <button onclick="openSettleAllTimePendingModal(${index})" title="Receive & Clear Payment" class="text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-2.5 py-1.5 rounded-lg transition shadow-sm inline-flex items-center gap-1">
+              <i class="fa-solid fa-hand-holding-dollar"></i> Pay Now
+            </button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function exportAllTimeUnpaidPdf() {
+      const unpaidLogs = getAllCombinedLogs()
+        .filter(log => (log.paymentMethod || '').toUpperCase().includes('UNPAID'));
+      if (unpaidLogs.length === 0) {
+        showToast('No unpaid invoices to export.', 'error');
+        return;
+      }
+
+      const totalDue = unpaidLogs.reduce((sum, log) => sum + (Number(log.grandTotal) || 0), 0);
+      let reportText = `=====================================\n`;
+      reportText += `      GAMEZONE - ALL-TIME UNPAID      \n`;
+      reportText += `=====================================\n`;
+      reportText += `Exported:          ${new Date().toLocaleString()}\n`;
+      reportText += `Pending Invoices:  ${unpaidLogs.length}\n`;
+      reportText += `Total Due:         Rs. ${totalDue}\n`;
+      reportText += `-------------------------------------\n`;
+      reportText += `PENDING INVOICES:\n`;
+      reportText += `-------------------------------------\n`;
+      unpaidLogs.forEach((log, index) => {
+        reportText += `${index + 1}. [#${log.invoice || ''}] ${log.stationName || 'Unknown station'} | Customer: ${log.customerName || 'Guest'}\n`;
+        reportText += `   Amount Due: Rs. ${Number(log.grandTotal) || 0} | ${log.paymentMethod || 'UNPAID'}\n`;
+        reportText += `   Date: ${log.date || parseLogISODate(log)} ${log.timestamp || ''}\n`;
+      });
+      reportText += `=====================================\n`;
+
+      saveReportAsPdf(
+        reportText,
+        'GameZone All-Time Unpaid Report',
+        `All_Time_Unpaid_${Date.now()}.pdf`
+      );
     }
 
     // CUSTOMER DOSSIER & DAILY PLAYER SUMMARY FILE
