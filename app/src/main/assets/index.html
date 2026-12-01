@@ -308,7 +308,7 @@
         <div class="bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 flex items-center gap-1.5 shadow-inner">
           <i class="fa-solid fa-coins text-amber-400 text-xs"></i>
           <span class="text-slate-400">Shift:</span>
-          <button type="button" id="header-total-revenue" onclick="toggleHeaderRevenueVisibility(event, 'shift')" title="Reveal shift revenue" aria-label="Reveal shift revenue" class="text-amber-400 font-mono font-bold">••••</button>
+          <button type="button" id="header-total-revenue" onclick="toggleHeaderRevenueVisibility(event, 'shift')" title="Reveal shift revenue" aria-label="Reveal shift revenue" class="min-w-[100px] text-right whitespace-nowrap text-amber-400 font-mono font-bold">••••</button>
           <button type="button" onclick="openShiftRevenueModal()" title="View games and café revenue breakdown" aria-label="View shift revenue breakdown" class="text-slate-400 hover:text-amber-400">
             <i class="fa-solid fa-circle-info text-xs"></i>
           </button>
@@ -316,7 +316,7 @@
         <div class="bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 flex items-center gap-1.5 shadow-inner" title="All-Time Total Revenue (Including Closed Shifts)">
           <i class="fa-solid fa-vault text-emerald-400 text-xs"></i>
           <span class="text-slate-400">All-Time:</span>
-          <button type="button" id="header-alltime-revenue" onclick="toggleHeaderRevenueVisibility(event, 'allTime')" title="Reveal all-time revenue" aria-label="Reveal all-time revenue" class="text-emerald-400 font-mono font-bold">••••</button>
+          <button type="button" id="header-alltime-revenue" onclick="toggleHeaderRevenueVisibility(event, 'allTime')" title="Reveal all-time revenue" aria-label="Reveal all-time revenue" class="min-w-[100px] text-right whitespace-nowrap text-emerald-400 font-mono font-bold">••••</button>
           <button onclick="openAllTimeAdjustModal()" title="Edit All-Time Balance & Log Expenses" class="text-[11px] text-slate-400 hover:text-amber-400 hover:bg-slate-700/60 p-1 rounded transition ml-0.5">
             <i class="fa-solid fa-pen-to-square"></i>
           </button>
@@ -1600,11 +1600,11 @@
           <span id="cs-cafe-expenses" class="font-bold">₹0</span>
         </div>
         <div class="flex justify-between text-emerald-300">
-          <span>Café Revenue (before expenses):</span>
+          <span>Café Sales (expenses separate):</span>
           <span id="cs-cafe-net-revenue" class="font-bold">₹0</span>
         </div>
         <div class="border-t border-slate-800 pt-2 flex justify-between items-center text-sm font-black text-amber-400">
-          <span>NET SHIFT REVENUE:</span>
+          <span>TOTAL SHIFT REVENUE:</span>
           <span id="cs-grand-total" class="text-base text-amber-400">₹0</span>
         </div>
       </div>
@@ -1663,11 +1663,11 @@
           <span id="shift-cafe-expenses" class="font-bold">₹0</span>
         </div>
         <div class="border-t border-slate-800 pt-3 flex justify-between text-slate-300">
-          <span>Café revenue (before expenses)</span>
+          <span>Café sales (expenses separate)</span>
           <span id="shift-cafe-net-revenue" class="font-bold text-emerald-300">₹0</span>
         </div>
         <div class="border-t border-slate-700 pt-3 flex justify-between text-sm font-black text-white">
-          <span>Shift total</span>
+          <span>Total shift revenue</span>
           <span id="shift-net-revenue" class="text-amber-400">₹0</span>
         </div>
       </div>
@@ -4595,6 +4595,19 @@
       showToast('Exported CSV file successfully!', 'success');
     }
 
+    function getCurrentShiftCafeExpenses() {
+      const shiftStartTimestamp = new Date(shiftStartTime).getTime();
+      const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
+      return adjustments.filter(adjustment => {
+        if (adjustment.type !== 'deduct' || adjustment.category !== 'Cafe Expense') return false;
+        if (adjustment.shiftStarted) return adjustment.shiftStarted === shiftStartTime;
+        const expenseTimestamp = new Date(adjustment.timestamp).getTime();
+        return Number.isFinite(shiftStartTimestamp) &&
+          Number.isFinite(expenseTimestamp) &&
+          expenseTimestamp >= shiftStartTimestamp;
+      });
+    }
+
     function getCurrentShiftRevenueBreakdown() {
       const paidLogs = settledLogs.filter(log =>
         !(log.paymentMethod || '').toUpperCase().includes('UNPAID')
@@ -4612,17 +4625,8 @@
       const cafeRevenue = paidLogs.reduce((total, log) => total + (Number(log.cafeFee) || 0), 0);
       const paidRevenue = paidLogs.reduce((total, log) => total + (Number(log.grandTotal) || 0), 0);
       const gamesRevenue = paidRevenue - cafeRevenue;
-      const shiftStartTimestamp = new Date(shiftStartTime).getTime();
-      const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
-      const cafeExpenses = adjustments
-        .filter(adjustment => {
-          if (adjustment.type !== 'deduct' || adjustment.category !== 'Cafe Expense') return false;
-          if (adjustment.shiftStarted) return adjustment.shiftStarted === shiftStartTime;
-          const expenseTimestamp = new Date(adjustment.timestamp).getTime();
-          return Number.isFinite(shiftStartTimestamp) &&
-            Number.isFinite(expenseTimestamp) &&
-            expenseTimestamp >= shiftStartTimestamp;
-        })
+      const cafeExpenseItems = getCurrentShiftCafeExpenses();
+      const cafeExpenses = cafeExpenseItems
         .reduce((total, adjustment) => total + (Number(adjustment.amount) || 0), 0);
 
       return {
@@ -4631,7 +4635,7 @@
         cashRevenue,
         upiRevenue,
         cafeExpenses,
-        cafeNetRevenue: cafeRevenue,
+        cafeExpenseItems,
         totalRevenue: paidRevenue,
         paidRevenue
       };
@@ -4645,7 +4649,7 @@
       document.getElementById('shift-cash-revenue').innerText = `₹${breakdown.cashRevenue}`;
       document.getElementById('shift-upi-revenue').innerText = `₹${breakdown.upiRevenue}`;
       document.getElementById('shift-cafe-expenses').innerText = `₹${breakdown.cafeExpenses}`;
-      document.getElementById('shift-cafe-net-revenue').innerText = `₹${breakdown.cafeNetRevenue}`;
+      document.getElementById('shift-cafe-net-revenue').innerText = `₹${breakdown.cafeRevenue}`;
       document.getElementById('shift-net-revenue').innerText = `₹${breakdown.totalRevenue}`;
       document.getElementById('shift-revenue-modal').classList.remove('hidden');
     }
@@ -4661,7 +4665,7 @@
     }
 
     function updateHeaderRevenue() {
-      // Shift revenue remains open across midnight and subtracts café expenses only.
+      // Shift revenue remains open across midnight; expenses are reported separately.
       const shiftBreakdown = getCurrentShiftRevenueBreakdown();
       const shiftRevenueEl = document.getElementById('header-total-revenue');
       shiftRevenueEl.innerText = headerRevenueVisibility.shift ? '₹' + shiftBreakdown.totalRevenue : '••••';
@@ -4897,7 +4901,7 @@
       document.getElementById('cs-games-revenue').innerText = '₹' + shiftBreakdown.gamesRevenue;
       document.getElementById('cs-cafe-revenue').innerText = '₹' + shiftBreakdown.cafeRevenue;
       document.getElementById('cs-cafe-expenses').innerText = '₹' + shiftBreakdown.cafeExpenses;
-      document.getElementById('cs-cafe-net-revenue').innerText = '₹' + shiftBreakdown.cafeNetRevenue;
+      document.getElementById('cs-cafe-net-revenue').innerText = '₹' + shiftBreakdown.cafeRevenue;
       document.getElementById('cs-grand-total').innerText = '₹' + shiftBreakdown.totalRevenue;
 
       document.getElementById('close-shop-modal').classList.remove('hidden');
@@ -4996,10 +5000,20 @@
       const shiftBreakdown = getCurrentShiftRevenueBreakdown();
       reportText += `Games Revenue:       Rs. ${shiftBreakdown.gamesRevenue}\n`;
       reportText += `Café Sales:          Rs. ${shiftBreakdown.cafeRevenue}\n`;
-      reportText += `Café Expenses:       Rs. ${shiftBreakdown.cafeExpenses}\n`;
-      reportText += `Net Café Revenue:    Rs. ${shiftBreakdown.cafeNetRevenue}\n`;
+      reportText += `\nDAILY EXPENSES:\n`;
+      reportText += `-------------------------------------\n`;
+      if (shiftBreakdown.cafeExpenseItems.length === 0) {
+        reportText += `No expenses recorded for this shift.\n`;
+      } else {
+        shiftBreakdown.cafeExpenseItems.forEach((expense, idx) => {
+          const title = String(expense.title || 'Café Expense').replace(/[\r\n]+/g, ' ').trim();
+          reportText += `${idx + 1}. ${title}: Rs. ${Number(expense.amount) || 0}\n`;
+        });
+      }
+      reportText += `TOTAL DAILY EXPENSES: Rs. ${shiftBreakdown.cafeExpenses}\n`;
+      reportText += `-------------------------------------\n`;
       reportText += `TOTAL PAID SALES:    Rs. ${grandPaid}\n`;
-      reportText += `NET SHIFT REVENUE:   Rs. ${shiftBreakdown.totalRevenue}\n`;
+      reportText += `TOTAL SHIFT REVENUE: Rs. ${shiftBreakdown.totalRevenue}\n`;
       reportText += `=====================================\n\n`;
       reportText += `SESSION BREAKDOWN:\n`;
       reportText += `-------------------------------------\n`;
