@@ -305,22 +305,16 @@
           <span class="text-slate-500 font-normal">/</span>
           <span id="total-stations-count" class="text-slate-300 font-mono">0</span>
         </div>
-        <div class="bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 flex items-center gap-1.5 shadow-inner">
+        <button type="button" onclick="openShiftRevenueModal()" title="View games and café revenue breakdown" aria-label="View shift revenue breakdown" class="bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 flex items-center gap-1.5 shadow-inner text-left cursor-pointer hover:border-amber-400/50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
           <i class="fa-solid fa-coins text-amber-400 text-xs"></i>
           <span class="text-slate-400">Shift:</span>
           <span id="header-total-revenue" aria-label="Shift revenue hidden; open breakdown to view" class="min-w-[100px] text-right whitespace-nowrap text-amber-400 font-mono font-bold">••••</span>
-          <button type="button" onclick="openShiftRevenueModal()" title="View games and café revenue breakdown" aria-label="View shift revenue breakdown" class="h-9 w-9 shrink-0 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-400 hover:bg-slate-700/60 transition">
-            <i class="fa-solid fa-circle-info text-sm"></i>
-          </button>
-        </div>
-        <div class="bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 flex items-center gap-1.5 shadow-inner" title="All-Time Total Revenue (Including Closed Shifts)">
+        </button>
+        <button type="button" onclick="openAllTimeAdjustModal()" title="Edit All-Time Balance & Log Expenses" aria-label="Edit all-time balance and log expenses" class="bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700/60 flex items-center gap-1.5 shadow-inner text-left cursor-pointer hover:border-emerald-400/50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
           <i class="fa-solid fa-vault text-emerald-400 text-xs"></i>
           <span class="text-slate-400">All-Time:</span>
           <span id="header-alltime-revenue" aria-label="All-time revenue hidden; edit to view" class="min-w-[100px] text-right whitespace-nowrap text-emerald-400 font-mono font-bold">••••</span>
-          <button type="button" onclick="openAllTimeAdjustModal()" title="Edit All-Time Balance & Log Expenses" aria-label="Edit all-time balance and log expenses" class="h-9 w-9 shrink-0 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-400 hover:bg-slate-700/60 transition ml-0.5">
-            <i class="fa-solid fa-pen-to-square text-sm"></i>
-          </button>
-        </div>
+        </button>
       </div>
 
       <div class="flex items-center gap-2">
@@ -351,6 +345,9 @@
         <button onclick="switchTab('tables')" id="nav-tables" class="nav-btn flex items-center gap-2 rounded-xl bg-amber-400 px-3 py-2 text-xs font-semibold text-slate-950 transition shadow-md shadow-amber-400/20">
           <i class="fa-solid fa-dice"></i> Tables & Slots
         </button>
+        <button onclick="switchTab('station-config')" id="nav-station-config" class="nav-btn flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-slate-400 transition hover:bg-slate-800/80 hover:text-white">
+          <i class="fa-solid fa-gear"></i> Station Config
+        </button>
         <button onclick="switchTab('cafe')" id="nav-cafe" class="nav-btn flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-slate-400 transition hover:bg-slate-800/80 hover:text-white">
           <i class="fa-solid fa-burger"></i> Café POS
         </button>
@@ -374,6 +371,18 @@
         <div id="station-grid" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5">
           <!-- Dynamically Injected -->
         </div>
+      </section>
+
+      <!-- STATION CONFIGURATIONS -->
+      <section id="tab-station-config" class="hidden space-y-5">
+        <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80">
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-gear text-amber-400"></i> Station Configurations
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">Configure station names, categories, and tariffs, or remove stations. Stations with an active session cannot be edited or deleted.</p>
+        </div>
+        <div id="station-config-list" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4"></div>
+        <div id="station-config-empty" class="hidden p-6 text-center text-slate-500 italic text-xs">No stations are configured.</div>
       </section>
 
       <!-- TAB 2: CAFE POS ORDERING -->
@@ -461,6 +470,81 @@
             </div>
           </div>
         </div>
+
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-chart-column text-amber-400"></i> Café Sales Report
+              </h3>
+              <p class="text-[11px] text-slate-400 mt-1">Review items sold, café sales, café expenses, and net café revenue for a date range.</p>
+            </div>
+            <button type="button" onclick="exportCafeSalesReportPdf()" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-file-pdf"></i> Export PDF
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="cafe-report-from-button" onclick="startCafeReportDateSelection('from')" class="px-3 py-2 rounded-lg border border-slate-700 bg-slate-950 text-xs text-slate-200 hover:border-amber-400 transition">
+              From: <span id="cafe-report-from-label" class="font-mono text-amber-300"></span>
+            </button>
+            <button type="button" id="cafe-report-to-button" onclick="startCafeReportDateSelection('to')" class="px-3 py-2 rounded-lg border border-slate-700 bg-slate-950 text-xs text-slate-200 hover:border-amber-400 transition">
+              To: <span id="cafe-report-to-label" class="font-mono text-amber-300"></span>
+            </button>
+            <button type="button" onclick="renderCafeSalesReport()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">Generate Report</button>
+          </div>
+
+          <div id="cafe-report-calendar" class="hidden w-full max-w-sm overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 shadow-xl">
+            <div class="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+              <button type="button" onclick="changeCafeReportCalendarMonth(-1)" aria-label="Previous café report month" class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-800 hover:text-amber-400">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <div class="text-center">
+                <div id="cafe-report-calendar-month" class="text-sm font-bold text-white"></div>
+                <div id="cafe-report-calendar-instruction" class="text-[10px] text-slate-500">Choose a report date</div>
+              </div>
+              <button type="button" onclick="changeCafeReportCalendarMonth(1)" aria-label="Next café report month" class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-800 hover:text-amber-400">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+            <div class="history-calendar-grid gap-1 px-3 pt-3 text-center text-[10px] font-bold uppercase tracking-wide text-slate-500">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div id="cafe-report-calendar-days" class="history-calendar-grid gap-1 p-3 pt-2"></div>
+            <div class="border-t border-slate-800 px-4 py-2.5 text-[11px] text-slate-400">
+              Selected: <span id="cafe-report-calendar-selected-date" class="font-mono font-bold text-amber-400"></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+            <div class="rounded-xl border border-slate-800 bg-slate-950 p-3">
+              <div class="text-[10px] uppercase text-slate-500">Café Sales</div>
+              <div id="cafe-report-sales-total" class="mt-1 font-mono font-bold text-amber-400">₹0</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950 p-3">
+              <div class="text-[10px] uppercase text-slate-500">Café Expenses</div>
+              <div id="cafe-report-expenses-total" class="mt-1 font-mono font-bold text-rose-400">₹0</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950 p-3">
+              <div class="text-[10px] uppercase text-slate-500">Net Café Revenue</div>
+              <div id="cafe-report-net-revenue" class="mt-1 font-mono font-bold text-emerald-400">₹0</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950 p-3">
+              <div class="text-[10px] uppercase text-slate-500">Items Sold</div>
+              <div id="cafe-report-units-sold" class="mt-1 font-mono font-bold text-white">0</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left text-xs text-slate-300">
+              <thead class="bg-slate-800/80 uppercase tracking-wider text-[10px] text-slate-400">
+                <tr><th class="p-3">Item</th><th class="p-3 text-right">Quantity Sold</th><th class="p-3 text-right">Sales</th></tr>
+              </thead>
+              <tbody id="cafe-report-items-body" class="divide-y divide-slate-800/80"></tbody>
+            </table>
+          </div>
+          <p id="cafe-report-empty" class="hidden text-center text-slate-500 italic text-xs">No café sales or expenses for this date range.</p>
+        </section>
       </section>
 
       <!-- TAB 3: SETTLED AUDIT & RECEIPTS LOG -->
@@ -496,6 +580,9 @@
               <button onclick="setDateFilter('open_day', this)" class="date-chip text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 transition shadow-sm">Open Day</button>
               <button onclick="setDateFilter('select_date', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1.5">
                 <i class="fa-solid fa-calendar-days"></i> Choose Date
+              </button>
+              <button onclick="setDateFilter('date_range', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-calendar-week"></i> Custom Range
               </button>
               <button onclick="setDateFilter('all', this)" class="date-chip text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition">All Time</button>
             </div>
@@ -533,6 +620,16 @@
                   <span id="history-calendar-selected-date" class="font-mono text-xs font-bold text-amber-400"></span>
                 </div>
               </div>
+            </div>
+
+            <div id="history-range-wrapper" class="hidden flex flex-wrap items-end gap-2">
+              <button type="button" id="history-range-from-button" onclick="startHistoryRangeSelection('from')" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-950 text-xs text-slate-200 hover:border-amber-400 transition">
+                From: <span id="history-range-from-label" class="font-mono text-amber-300"></span>
+              </button>
+              <button type="button" id="history-range-to-button" onclick="startHistoryRangeSelection('to')" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-950 text-xs text-slate-200 hover:border-amber-400 transition">
+                To: <span id="history-range-to-label" class="font-mono text-amber-300"></span>
+              </button>
+              <button type="button" onclick="applyHistoryDateRange()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold hover:bg-amber-300 transition">Apply Range</button>
             </div>
 
             <div id="active-filter-label" class="text-xs text-amber-400/90 font-semibold italic ml-auto"></div>
@@ -681,7 +778,7 @@
           <h2 class="text-lg font-bold text-white flex items-center gap-2">
             <i class="fa-solid fa-receipt text-rose-400"></i> Expenses
           </h2>
-          <p class="text-xs text-slate-400 mt-1">Choose Café Expenses or All-Time Expenses to view their separate records.</p>
+          <p class="text-xs text-slate-400 mt-1">View café expenses separately, or review all-time expenses and fund additions together.</p>
         </div>
 
         <div class="flex gap-2" role="group" aria-label="Expense sections">
@@ -702,12 +799,13 @@
           </label>
           <label id="expense-category-filter" class="hidden text-[10px] text-slate-400">Category
             <select id="expense-ledger-category" onchange="renderExpensesTab()" class="block mt-1 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200 outline-none focus:border-amber-400">
-              <option value="">All non-café categories</option>
+              <option value="">All expenses and fund additions</option>
               <option value="Maintenance">Equipment / Table Maintenance</option>
               <option value="Rent/Bills">Rent & Utilities</option>
               <option value="Snacks Restock">Café Stock Purchase</option>
               <option value="Staff/Salary">Staff / Wages</option>
               <option value="Other">Other Business Expense</option>
+              <option value="Fund Addition">Fund Additions</option>
             </select>
           </label>
           <button type="button" onclick="clearExpenseLedgerFilters()" class="px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 transition">Clear filters</button>
@@ -744,7 +842,7 @@
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs text-slate-300">
                 <thead class="bg-slate-800/80 uppercase tracking-wider text-[10px] text-slate-400 border-b border-slate-700/70">
-                  <tr><th class="p-3">Date / Time</th><th class="p-3">Expense</th><th class="p-3 text-right">Amount</th><th class="p-3">Shift Started</th></tr>
+                  <tr><th class="p-3">Date / Time</th><th class="p-3">Expense</th><th class="p-3 text-right">Amount</th><th class="p-3">Shift Started</th><th class="p-3">Actions</th></tr>
                 </thead>
                 <tbody id="expense-cafe-body" class="divide-y divide-slate-800/80"></tbody>
               </table>
@@ -756,28 +854,29 @@
             <div class="p-4 border-b border-slate-800">
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-chart-pie text-rose-400"></i> All-Time Expenses</h3>
-                  <p class="text-[10px] text-slate-500 mt-1">Complete history of non-café business expenses.</p>
+                  <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-chart-pie text-rose-400"></i> All-Time Expenses & Funds</h3>
+                  <p class="text-[10px] text-slate-500 mt-1">Expenses and fund additions; fund additions are shown in green.</p>
                 </div>
                 <button type="button" onclick="exportExpenseLedgerPdf()" class="shrink-0 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold transition flex items-center gap-1.5">
                   <i class="fa-solid fa-file-pdf"></i> Export PDF
                 </button>
               </div>
-              <div class="mt-3 grid grid-cols-3 gap-2 text-[10px]">
-                <div><div class="uppercase text-slate-500">All-time</div><div id="expense-ledger-all-time-total" class="font-mono font-bold text-rose-400 text-xs">₹0</div></div>
+              <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]">
+                <div><div class="uppercase text-slate-500">All-time expenses</div><div id="expense-ledger-all-time-total" class="font-mono font-bold text-rose-400 text-xs">₹0</div></div>
                 <div><div class="uppercase text-slate-500">This month</div><div id="expense-ledger-month-total" class="font-mono font-bold text-amber-400 text-xs">₹0</div></div>
-                <div><div id="expense-ledger-filter-summary" class="uppercase text-slate-500">Matching</div><div id="expense-ledger-filter-total" class="font-mono font-bold text-white text-xs">₹0</div></div>
+                <div><div class="uppercase text-slate-500">Funds added</div><div id="expense-ledger-funds-total" class="font-mono font-bold text-emerald-400 text-xs">₹0</div></div>
+                <div><div id="expense-ledger-filter-summary" class="uppercase text-slate-500">Matching entries</div><div id="expense-ledger-filter-total" class="font-mono font-bold text-white text-xs">₹0</div></div>
               </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs text-slate-300">
                 <thead class="bg-slate-800/80 uppercase tracking-wider text-[10px] text-slate-400 border-b border-slate-700/70">
-                  <tr><th class="p-3">Date / Time</th><th class="p-3">Expense</th><th class="p-3">Category</th><th class="p-3 text-right">Amount</th><th class="p-3">Shift Started</th></tr>
+                  <tr><th class="p-3">Date / Time</th><th class="p-3">Description</th><th class="p-3">Category</th><th class="p-3 text-right">Amount</th><th class="p-3">Shift Started</th><th class="p-3">Actions</th></tr>
                 </thead>
                 <tbody id="expense-ledger-body" class="divide-y divide-slate-800/80"></tbody>
               </table>
             </div>
-            <div id="expense-ledger-empty" class="hidden p-6 text-center text-slate-500 italic text-xs">No expenses match these filters.</div>
+            <div id="expense-ledger-empty" class="hidden p-6 text-center text-slate-500 italic text-xs">No entries match these filters.</div>
         </section>
       </section>
 
@@ -1108,6 +1207,14 @@
           <label class="block text-slate-300 font-semibold mb-1.5">Mobile Number (Optional)</label>
           <input type="tel" id="customer-mobile-input" inputmode="tel" autocomplete="tel" placeholder="e.g. +91 98765 43210" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400 mb-3">
 
+          <div id="wheel-platform-selector-container" class="hidden mb-3">
+            <label for="wheel-platform-select" class="block text-slate-300 font-semibold mb-1.5">Play On</label>
+            <select id="wheel-platform-select" onchange="updateStartDurationOptions()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400">
+              <option value="ps5">PS5 — ₹120/30m, ₹200/60m</option>
+              <option value="pc">PC — ₹150/30m, ₹220/60m</option>
+            </select>
+          </div>
+
           <label class="block text-slate-300 font-semibold mb-1.5">Select Game Mode</label>
           <select id="game-mode-select" onchange="updateStartDurationOptions()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400 mb-3">
             <!-- Dynamically populated per table type -->
@@ -1315,7 +1422,7 @@
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-5 sm:p-6 shadow-2xl relative text-xs">
       <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
         <div>
-          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <h3 id="alltime-adjust-modal-title" class="text-sm font-bold text-white flex items-center gap-2">
             <i class="fa-solid fa-vault text-emerald-400"></i> All-Time Revenue & Expense Ledger
           </h3>
           <p class="text-[11px] text-slate-400">Add income adjustments or deduct business expenses from all-time balance.</p>
@@ -1346,7 +1453,7 @@
       </div>
 
       <!-- Action Mode Selector -->
-      <div class="mb-4">
+      <div id="adjustment-mode-selector" class="mb-4">
         <label class="block text-slate-300 font-semibold mb-1.5">Action Type:</label>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="btn-mode-deduct" onclick="setAdjustMode('deduct')" class="py-2 rounded-xl font-bold text-xs border border-rose-500/40 bg-rose-500/10 text-rose-300 flex items-center justify-center gap-1.5 transition">
@@ -1370,7 +1477,7 @@
             <input type="number" id="adj-amount-input" min="1" step="1" required placeholder="500" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-amber-400 font-bold font-mono outline-none focus:border-amber-400">
           </div>
           <div>
-            <label class="block text-slate-300 font-semibold mb-1">Category</label>
+            <label id="adj-category-label" class="block text-slate-300 font-semibold mb-1">Category</label>
             <select id="adj-category-input" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400">
               <option value="Maintenance">Equipment / Table Maintenance</option>
               <option value="Rent/Bills">Rent & Utilities</option>
@@ -1415,7 +1522,7 @@
         <i class="fa-solid fa-hourglass-end animate-spin"></i>
       </div>
       <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30">
-        TIME'S UP &bull; 30 MIN FRAME COMPLETE
+        TIME'S UP &bull; SLOT COMPLETE
       </span>
       <h3 class="text-xl font-black text-white mt-3" id="time-up-station-name">Table Session Ended</h3>
       <p class="text-xs text-slate-300 mt-2">
@@ -1829,7 +1936,7 @@
       
       { 
         id: 7, 
-        name: "PS5 Disc", 
+        name: "PS5 1",
         type: "ps5", 
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -1845,7 +1952,7 @@
       },
       { 
         id: 8, 
-        name: "PS5 Slim", 
+        name: "PS5 2",
         type: "ps5", 
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -1861,7 +1968,7 @@
       },
       { 
         id: 11, 
-        name: "PS5 Digital", 
+        name: "PS5 3",
         type: "ps5", 
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -1879,7 +1986,7 @@
         id: 9, 
         name: "Alienware RTX Gaming PC #1", 
         type: "pc", 
-        hourlyRate: 180,
+        hourlyRate: 150,
         halfHourlyRate: 90,
         active: false, 
         paused: false, 
@@ -1934,6 +2041,42 @@
       4: { halfHour: 150, fullHour: 250 }
     };
 
+    const pcSlotRates = {
+      1800: 90,
+      3600: 150,
+      7200: 250,
+      10800: 350
+    };
+
+    const wheelSlotRates = {
+      1800: 120,
+      3600: 200
+    };
+
+    const wheelPcSlotRates = {
+      1800: 150,
+      3600: 220
+    };
+
+    function getWheelSlotRates(station, platform = station.wheelPlatform) {
+      return platform === 'pc' ? wheelPcSlotRates : wheelSlotRates;
+    }
+
+    function getStationTariffLabel(station) {
+      if (station.type === 'pc') {
+        return '₹90/30m · ₹150/1h · ₹250/2h · ₹350/3h';
+      }
+      if (station.type === 'wheel') {
+        const platform = station.wheelPlatform;
+        const rates = getWheelSlotRates(station);
+        if (station.active && platform) {
+          return `${platform.toUpperCase()} · ₹${rates[1800]}/30m · ₹${rates[3600]}/60m`;
+        }
+        return 'PS5 ₹120/30m · ₹200/60m | PC ₹150/30m · ₹220/60m';
+      }
+      return `₹${getStationRates(station).hourlyRate}/hr`;
+    }
+
     function getStationRates(station, game = station.currentGame) {
       if (station.type === 'pool' || isPoolGame(game)) {
         return { hourlyRate: 120, halfHourlyRate: 60, frame25Rate: station.frame25Rate || 70 };
@@ -1970,6 +2113,7 @@
     }
 
     function getDefaultSlotDuration(station, game) {
+      if (station.type === 'pc' || station.type === 'wheel') return 1800;
       if (isCricketGame(station, game)) return 2700;
       if (isTenByFiveTable(station)) {
         if (isTenByFiveCenturyGame(station, game)) return 1800;
@@ -1980,6 +2124,12 @@
     }
 
     function getFixedSlotPrice(station, durationSec, game = station.currentGame) {
+      if (station.type === 'pc' && pcSlotRates[durationSec] !== undefined) {
+        return pcSlotRates[durationSec];
+      }
+      if (station.type === 'wheel' && getWheelSlotRates(station)[durationSec] !== undefined) {
+        return getWheelSlotRates(station)[durationSec];
+      }
       if (durationSec === 2700 && isCricketGame(station, game)) {
         return /star/i.test(station.name) ? 220 : 200;
       }
@@ -2072,18 +2222,18 @@
           stationConfigurationUpdated = true;
         }
       } else if (station.id === 7) {
-        if (station.name !== "PS5 Disc") {
-          station.name = "PS5 Disc";
+        if (station.name !== "PS5 1") {
+          station.name = "PS5 1";
           stationConfigurationUpdated = true;
         }
       } else if (station.id === 8) {
-        if (station.name !== "PS5 Slim") {
-          station.name = "PS5 Slim";
+        if (station.name !== "PS5 2") {
+          station.name = "PS5 2";
           stationConfigurationUpdated = true;
         }
       } else if (station.id === 11) {
-        if (station.name !== "PS5 Digital") {
-          station.name = "PS5 Digital";
+        if (station.name !== "PS5 3") {
+          station.name = "PS5 3";
           stationConfigurationUpdated = true;
         }
       }
@@ -2105,8 +2255,9 @@
     }
     stations.forEach(station => {
       if (station.type === 'pc' && station.name === 'Alienware RTX Gaming PC #1' &&
-          station.hourlyRate === 120 && station.halfHourlyRate === 80) {
-        station.hourlyRate = 180;
+          ((station.hourlyRate === 120 && station.halfHourlyRate === 80) ||
+           (station.hourlyRate === 180 && station.halfHourlyRate === 90))) {
+        station.hourlyRate = 150;
         station.halfHourlyRate = 90;
         stationConfigurationUpdated = true;
       }
@@ -2124,9 +2275,25 @@
         }
       }
     });
+    const starTableRestoreKey = 'gz_star_table_restore_v1';
+    if (localStorage.getItem(starTableRestoreKey) !== 'true') {
+      const starTableIndex = stations.findIndex(station => station.id === 1);
+      if (starTableIndex === -1) {
+        const starTable = defaultStations.find(station => station.id === 1);
+        if (starTable) {
+          stations.unshift(JSON.parse(JSON.stringify(starTable)));
+          stationConfigurationUpdated = true;
+        }
+      } else if (starTableIndex > 0) {
+        const starTable = stations.splice(starTableIndex, 1)[0];
+        stations.unshift(starTable);
+        stationConfigurationUpdated = true;
+      }
+    }
     if (stationConfigurationUpdated) {
       localStorage.setItem('gz_stations', JSON.stringify(stations));
     }
+    localStorage.setItem(starTableRestoreKey, 'true');
     let settledLogs = JSON.parse(localStorage.getItem('gz_settled_logs')) || [];
     const storedPs5Games = JSON.parse(localStorage.getItem('gz_ps5_games') || 'null');
     let ps5Games = Array.isArray(storedPs5Games) && storedPs5Games.length > 0
@@ -2167,13 +2334,21 @@
     let isEditingCheckoutModalPrice = false;
     let targetCancelStationId = null;
     let currentAdjustMode = 'deduct'; // 'deduct' or 'add'
+    let editingAdjustmentId = null;
 
     // Settled History Date Filter State
     let activeDateFilter = 'open_day';
     let selectedHistoryDate = formatISODate(new Date());
+    let selectedHistoryStartDate = formatISODate(new Date());
+    let selectedHistoryEndDate = formatISODate(new Date());
+    let historyCalendarSelectionTarget = 'single';
     let historyCalendarMonth = new Date();
     let currentFilteredLogs = [];
     let allTimeUnpaidLogs = [];
+    let cafeReportFromDate = formatISODate(new Date());
+    let cafeReportToDate = formatISODate(new Date());
+    let cafeReportCalendarTarget = null;
+    let cafeReportCalendarMonth = new Date();
 
     // Helper to get normalized Date String (YYYY-MM-DD) from a log entry
     function parseLogISODate(log) {
@@ -2232,11 +2407,21 @@
         month: 'long',
         year: 'numeric'
       });
-      selectedDateLabel.innerText = new Date(`${selectedHistoryDate}T00:00:00`).toLocaleDateString(undefined, {
+      const selectedCalendarDate = historyCalendarSelectionTarget === 'from'
+        ? selectedHistoryStartDate
+        : historyCalendarSelectionTarget === 'to'
+          ? selectedHistoryEndDate
+          : selectedHistoryDate;
+      const selectionLabel = historyCalendarSelectionTarget === 'from'
+        ? 'From'
+        : historyCalendarSelectionTarget === 'to'
+          ? 'To'
+          : 'Selected';
+      selectedDateLabel.innerText = `${selectionLabel}: ${new Date(`${selectedCalendarDate}T00:00:00`).toLocaleDateString(undefined, {
         month: 'short',
         day: 'numeric',
         year: 'numeric'
-      });
+      })}`;
       daysContainer.innerHTML = '';
 
       const firstWeekday = new Date(year, month, 1).getDay();
@@ -2260,9 +2445,9 @@
           day: 'numeric',
           year: 'numeric'
         }));
-        dayButton.setAttribute('aria-pressed', String(dayISO === selectedHistoryDate));
+        dayButton.setAttribute('aria-pressed', String(dayISO === selectedCalendarDate));
         dayButton.className = 'h-9 rounded-lg text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-amber-400 ';
-        if (dayISO === selectedHistoryDate) {
+        if (dayISO === selectedCalendarDate) {
           dayButton.className += 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20';
         } else if (dayISO === today) {
           dayButton.className += 'border border-amber-400/50 text-amber-300 hover:bg-slate-800';
@@ -2284,10 +2469,36 @@
     }
 
     function selectHistoryDate(dateISO) {
+      if (activeDateFilter === 'date_range' && historyCalendarSelectionTarget !== 'single') {
+        if (historyCalendarSelectionTarget === 'from') {
+          selectedHistoryStartDate = dateISO;
+          historyCalendarSelectionTarget = 'to';
+          historyCalendarMonth = new Date(`${dateISO}T00:00:00`);
+          document.getElementById('history-range-from-label').innerText = selectedHistoryStartDate;
+          renderHistoryCalendar();
+          return;
+        }
+
+        selectedHistoryEndDate = dateISO;
+        historyCalendarSelectionTarget = 'single';
+        document.getElementById('history-range-to-label').innerText = selectedHistoryEndDate;
+        document.getElementById('date-picker-wrapper').classList.add('hidden');
+        renderHistoryCalendar();
+        return;
+      }
+
       selectedHistoryDate = dateISO;
       historyCalendarMonth = new Date(`${dateISO}T00:00:00`);
       renderHistoryCalendar();
       applyDateFilter();
+    }
+
+    function startHistoryRangeSelection(endpoint) {
+      historyCalendarSelectionTarget = endpoint;
+      const selectedDate = endpoint === 'from' ? selectedHistoryStartDate : selectedHistoryEndDate;
+      historyCalendarMonth = new Date(`${selectedDate}T00:00:00`);
+      document.getElementById('date-picker-wrapper').classList.remove('hidden');
+      renderHistoryCalendar();
     }
 
     function setDateFilter(filterType, btnEl) {
@@ -2303,17 +2514,49 @@
 
       const container = document.getElementById('filter-controls-container');
       const dateWrapper = document.getElementById('date-picker-wrapper');
+      const rangeWrapper = document.getElementById('history-range-wrapper');
 
       if (filterType === 'select_date') {
         container.classList.remove('hidden');
         dateWrapper.classList.remove('hidden');
+        rangeWrapper.classList.add('hidden');
+        historyCalendarSelectionTarget = 'single';
         renderHistoryCalendar();
         applyDateFilter();
         return;
       }
 
       dateWrapper.classList.add('hidden');
+      if (filterType === 'date_range') {
+        container.classList.remove('hidden');
+        rangeWrapper.classList.remove('hidden');
+        document.getElementById('history-range-from-label').innerText = selectedHistoryStartDate;
+        document.getElementById('history-range-to-label').innerText = selectedHistoryEndDate;
+        historyCalendarSelectionTarget = 'single';
+        applyDateFilter();
+        return;
+      }
+
+      rangeWrapper.classList.add('hidden');
       container.classList.add('hidden');
+      historyCalendarSelectionTarget = 'single';
+      applyDateFilter();
+    }
+
+    function applyHistoryDateRange() {
+      const fromDate = selectedHistoryStartDate;
+      const toDate = selectedHistoryEndDate;
+      if (!fromDate || !toDate) {
+        showToast('Choose both a start date and an end date.', 'error');
+        return;
+      }
+      if (fromDate > toDate) {
+        showToast('The start date must be on or before the end date.', 'error');
+        return;
+      }
+
+      selectedHistoryStartDate = fromDate;
+      selectedHistoryEndDate = toDate;
       applyDateFilter();
     }
 
@@ -2331,6 +2574,12 @@
           filtered = allLogs.filter(l => parseLogISODate(l) === selectedDate);
           label = `Showing Settled History for ${selectedDate}`;
         }
+      } else if (activeDateFilter === 'date_range') {
+        filtered = allLogs.filter(log => {
+          const logDate = parseLogISODate(log);
+          return logDate >= selectedHistoryStartDate && logDate <= selectedHistoryEndDate;
+        });
+        label = `Showing Settled History from ${selectedHistoryStartDate} to ${selectedHistoryEndDate}`;
       } else if (activeDateFilter === 'all') {
         filtered = allLogs;
         label = 'Showing All Time Records';
@@ -2374,7 +2623,6 @@
     }
 
     function triggerTimeUp(station) {
-      station.paused = true;
       station.timeUpTriggered = true;
       timeUpStationId = station.id;
       playBuzzer();
@@ -2572,12 +2820,19 @@
           }
 
           const timerEl = document.getElementById(`timer-${s.id}`);
+          const timerLabelEl = document.getElementById(`timer-label-${s.id}`);
           const costEl = document.getElementById(`cost-${s.id}`);
           if (timerEl) {
-            const remainingSec = Math.max(0, s.timeLimitSec - s.elapsedSec);
             timerEl.innerText = s.timeLimitSec > 0
-              ? formatTime(remainingSec)
+              ? formatTime(s.timeLimitSec - s.elapsedSec)
               : formatTime(s.elapsedSec);
+          }
+          if (timerLabelEl && s.timeLimitSec > 0) {
+            timerLabelEl.innerText = `${s.elapsedSec > s.timeLimitSec ? 'Overtime' : 'Remaining'} · Selected slot: ${Math.ceil(s.timeLimitSec / 60)} min`;
+          }
+          const timeUpModal = document.getElementById('time-up-modal');
+          if (timeUpStationId === s.id && timeUpModal && !timeUpModal.classList.contains('hidden')) {
+            document.getElementById('time-up-duration').innerText = formatTime(s.elapsedSec);
           }
           if (costEl) costEl.innerText = '₹' + calculateCurrentBill(s);
         }
@@ -2589,10 +2844,13 @@
     }, 1000);
 
     function formatTime(seconds) {
-      const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
-      const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
-      const secs = String(seconds % 60).padStart(2, '0');
-      return `${hrs}:${mins}:${secs}`;
+      const value = Number(seconds) || 0;
+      const sign = value < 0 ? '-' : '';
+      const absoluteSeconds = Math.floor(Math.abs(value));
+      const hrs = String(Math.floor(absoluteSeconds / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((absoluteSeconds % 3600) / 60)).padStart(2, '0');
+      const secs = String(absoluteSeconds % 60).padStart(2, '0');
+      return `${sign}${hrs}:${mins}:${secs}`;
     }
 
     function calculateCurrentBill(station) {
@@ -2682,7 +2940,7 @@
                     <i class="fa-solid fa-user-plus text-[10px]"></i> ${s.extraPlayers} added player${s.extraPlayers === 1 ? '' : 's'}: +₹${s.extraPlayers * 10}
                   </div>
                 ` : ''}
-                <p class="text-xs text-slate-400 font-mono mt-0.5">${s.type === 'ps5' ? `PS5 Tier: ${s.playerCount || 1}P (₹${(ps5Rates[s.playerCount || 1] || ps5Rates[1]).halfHour}/30m, ₹${(ps5Rates[s.playerCount || 1] || ps5Rates[1]).fullHour}/1hr)` : `Tariff: ₹${getStationRates(s).hourlyRate}/hour`}</p>
+                <p class="text-xs text-slate-400 font-mono mt-0.5">${s.type === 'ps5' ? `PS5 Tier: ${s.playerCount || 1}P (₹${(ps5Rates[s.playerCount || 1] || ps5Rates[1]).halfHour}/30m, ₹${(ps5Rates[s.playerCount || 1] || ps5Rates[1]).fullHour}/1hr)` : `Tariff: ${getStationTariffLabel(s)}`}</p>
               </div>
               <div class="w-10 h-10 rounded-xl bg-slate-800/80 flex items-center justify-center text-lg shadow-inner">
                 <i class="fa-solid ${iconClass}"></i>
@@ -2692,11 +2950,11 @@
             <!-- Timer & Current Fee Box -->
             <div class="mt-4 p-3 bg-slate-950 rounded-xl border border-slate-800/80 flex justify-between items-center font-mono">
               <div>
-                <span class="text-[10px] text-slate-500 uppercase block font-sans">
-                  ${s.active && s.timeLimitSec > 0 ? `Remaining · Selected slot: ${Math.ceil(s.timeLimitSec / 60)} min` : 'Elapsed Duration'}
+                <span id="timer-label-${s.id}" class="text-[10px] text-slate-500 uppercase block font-sans">
+                  ${s.active && s.timeLimitSec > 0 ? `${s.elapsedSec > s.timeLimitSec ? 'Overtime' : 'Remaining'} · Selected slot: ${Math.ceil(s.timeLimitSec / 60)} min` : 'Elapsed Duration'}
                 </span>
                 <span id="timer-${s.id}" class="text-sm font-bold text-slate-100">${formatTime(
-                  s.active && s.timeLimitSec > 0 ? Math.max(0, s.timeLimitSec - s.elapsedSec) : s.elapsedSec
+                  s.active && s.timeLimitSec > 0 ? s.timeLimitSec - s.elapsedSec : s.elapsedSec
                 )}</span>
                 ${s.active && s.timeLimitSec > 0 ? `
                   <div class="text-[10px] text-amber-400 font-sans">
@@ -2788,6 +3046,74 @@
       updateCafeTargetDropdown();
     }
 
+    function renderStationConfigurations() {
+      const list = document.getElementById('station-config-list');
+      const emptyState = document.getElementById('station-config-empty');
+      if (!list || !emptyState) return;
+
+      list.innerHTML = '';
+      emptyState.classList.toggle('hidden', stations.length > 0);
+
+      const stationTypeLabels = {
+        snooker: 'Snooker',
+        pool: '8-Ball Pool',
+        ps5: 'PlayStation 5',
+        pc: 'Gaming PC',
+        wheel: 'Steering Wheel'
+      };
+
+      stations.forEach(station => {
+        const card = document.createElement('article');
+        card.className = 'bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3';
+
+        const details = document.createElement('div');
+        details.className = 'min-w-0';
+
+        const name = document.createElement('h3');
+        name.className = 'font-bold text-white truncate';
+        name.textContent = station.name;
+
+        const type = document.createElement('p');
+        type.className = 'text-xs text-slate-400 mt-1';
+        type.textContent = stationTypeLabels[station.type] || 'Custom station';
+
+        const tariff = document.createElement('p');
+        tariff.className = 'text-xs text-slate-300 font-mono mt-1';
+        tariff.textContent = station.type === 'ps5'
+          ? 'Tier pricing: 1–4 players'
+          : `Tariff: ${getStationTariffLabel(station)}`;
+
+        const status = document.createElement('p');
+        status.className = `text-[10px] mt-1 ${station.active ? 'text-amber-400' : 'text-emerald-400'}`;
+        status.textContent = station.active ? 'Active session' : 'Available to configure';
+
+        details.append(name, type, tariff, status);
+
+        const actions = document.createElement('div');
+        actions.className = 'shrink-0 flex items-center gap-2';
+
+        const configureButton = document.createElement('button');
+        configureButton.type = 'button';
+        configureButton.className = 'px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition disabled:opacity-50 disabled:cursor-not-allowed';
+        configureButton.textContent = 'Configure';
+        configureButton.disabled = station.active;
+        configureButton.setAttribute('aria-label', `Configure ${station.name}`);
+        configureButton.addEventListener('click', () => editStation(station.id));
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'px-3 py-2 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-300 text-xs font-bold transition hover:bg-rose-500/20 disabled:opacity-50 disabled:cursor-not-allowed';
+        deleteButton.textContent = 'Delete';
+        deleteButton.disabled = station.active;
+        deleteButton.setAttribute('aria-label', `Delete ${station.name}`);
+        deleteButton.addEventListener('click', () => deleteStation(station.id));
+
+        actions.append(configureButton, deleteButton);
+        card.append(details, actions);
+        list.appendChild(card);
+      });
+    }
+
     function animateStationCompletion(stationId, label) {
       const card = document.getElementById(`station-card-${stationId}`);
       if (!card) return;
@@ -2810,6 +3136,8 @@
       document.getElementById('customer-name-input').value = '';
       document.getElementById('customer-mobile-input').value = '';
       document.getElementById('ps5-player-count-select').value = '1';
+      document.getElementById('wheel-platform-select').value = 'ps5';
+      document.getElementById('wheel-platform-selector-container').classList.toggle('hidden', s.type !== 'wheel');
 
       // Populate game options for this specific table/station
       const gameSelect = document.getElementById('game-mode-select');
@@ -2859,6 +3187,18 @@
             { seconds: 1800, label: '30 Minutes' },
             { seconds: 3600, label: '1 Hour' }
           ]
+        : s.type === 'pc'
+        ? [
+            { seconds: 1800, label: '30 Minutes' },
+            { seconds: 3600, label: '60 Minutes' },
+            { seconds: 7200, label: '120 Minutes' },
+            { seconds: 10800, label: '180 Minutes' }
+          ]
+        : s.type === 'wheel'
+        ? [
+            { seconds: 1800, label: '30 Minutes' },
+            { seconds: 3600, label: '60 Minutes' }
+          ]
         : isTenByFive && isPoolGame(selectedGame)
         ? [
             { seconds: 1500, label: '25 Minutes (Pool)' }
@@ -2891,6 +3231,11 @@
           const tier = ps5Rates[players] || ps5Rates[1];
           const price = duration.seconds === 1800 ? tier.halfHour : tier.fullHour;
           option.textContent = `${duration.label} — ₹${price}`;
+        } else if (s.type === 'pc') {
+          option.textContent = `${duration.label} — ₹${pcSlotRates[duration.seconds]}`;
+        } else if (s.type === 'wheel') {
+          const platform = document.getElementById('wheel-platform-select').value;
+          option.textContent = `${duration.label} — ₹${getWheelSlotRates(s, platform)[duration.seconds]}`;
         } else {
           const fixedPrice = isTenByFive && (
             duration.seconds === 1500 || duration.seconds === 1800 || duration.seconds === 3000 ||
@@ -2930,7 +3275,12 @@
       } else {
         const selectedGame = document.getElementById('game-mode-select').value || s.currentGame;
         const rates = getStationRates(s, selectedGame);
-        if (isTenByFiveTable(s) && (
+        if (s.type === 'pc') {
+          calculatedPrice = pcSlotRates[durationSec] || 0;
+        } else if (s.type === 'wheel') {
+          const platform = document.getElementById('wheel-platform-select').value;
+          calculatedPrice = getWheelSlotRates(s, platform)[durationSec] || 0;
+        } else if (isTenByFiveTable(s) && (
           durationSec === 1500 || durationSec === 3000 ||
           (durationSec === 1800 && isTenByFiveCenturyGame(s, selectedGame)) ||
           (durationSec === 3600 && isTenByFiveCenturyGame(s, selectedGame))
@@ -2978,6 +3328,9 @@
       
       const s = stations.find(x => x.id === id);
       if (s) {
+        if (s.type === 'wheel') {
+          s.wheelPlatform = document.getElementById('wheel-platform-select').value;
+        }
         s.active = true;
         s.paused = false;
         s.customerName = custName;
@@ -3242,6 +3595,265 @@
       });
     }
 
+    function renderCafeReportCalendar() {
+      const monthLabel = document.getElementById('cafe-report-calendar-month');
+      const daysContainer = document.getElementById('cafe-report-calendar-days');
+      const selectedDateLabel = document.getElementById('cafe-report-calendar-selected-date');
+      if (!monthLabel || !daysContainer || !selectedDateLabel || !cafeReportCalendarTarget) return;
+
+      const year = cafeReportCalendarMonth.getFullYear();
+      const month = cafeReportCalendarMonth.getMonth();
+      const selectedDate = cafeReportCalendarTarget === 'from' ? cafeReportFromDate : cafeReportToDate;
+      monthLabel.innerText = cafeReportCalendarMonth.toLocaleDateString(undefined, {
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('cafe-report-calendar-instruction').innerText =
+        `Choose ${cafeReportCalendarTarget === 'from' ? 'start' : 'end'} date`;
+      selectedDateLabel.innerText = new Date(`${selectedDate}T00:00:00`).toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+      daysContainer.innerHTML = '';
+
+      const firstWeekday = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      for (let blank = 0; blank < firstWeekday; blank++) {
+        const spacer = document.createElement('span');
+        spacer.className = 'h-9';
+        spacer.setAttribute('aria-hidden', 'true');
+        daysContainer.appendChild(spacer);
+      }
+
+      const today = formatISODate(new Date());
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayDate = new Date(year, month, day);
+        const dayISO = formatISODate(dayDate);
+        const dayButton = document.createElement('button');
+        dayButton.type = 'button';
+        dayButton.innerText = String(day);
+        dayButton.setAttribute('aria-label', dayDate.toLocaleDateString(undefined, {
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric'
+        }));
+        dayButton.setAttribute('aria-pressed', String(dayISO === selectedDate));
+        dayButton.className = 'h-9 rounded-lg text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-amber-400 ';
+        if (dayISO === selectedDate) {
+          dayButton.className += 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20';
+        } else if (dayISO === today) {
+          dayButton.className += 'border border-amber-400/50 text-amber-300 hover:bg-slate-800';
+        } else {
+          dayButton.className += 'text-slate-300 hover:bg-slate-800 hover:text-white';
+        }
+        dayButton.onclick = () => selectCafeReportDate(dayISO);
+        daysContainer.appendChild(dayButton);
+      }
+    }
+
+    function changeCafeReportCalendarMonth(offset) {
+      cafeReportCalendarMonth = new Date(
+        cafeReportCalendarMonth.getFullYear(),
+        cafeReportCalendarMonth.getMonth() + offset,
+        1
+      );
+      renderCafeReportCalendar();
+    }
+
+    function startCafeReportDateSelection(endpoint) {
+      if (endpoint !== 'from' && endpoint !== 'to') return;
+      cafeReportCalendarTarget = endpoint;
+      const selectedDate = endpoint === 'from' ? cafeReportFromDate : cafeReportToDate;
+      cafeReportCalendarMonth = new Date(`${selectedDate}T00:00:00`);
+      document.getElementById('cafe-report-calendar').classList.remove('hidden');
+      renderCafeReportCalendar();
+    }
+
+    function selectCafeReportDate(dateISO) {
+      if (cafeReportCalendarTarget === 'from') {
+        cafeReportFromDate = dateISO;
+        cafeReportCalendarTarget = 'to';
+        cafeReportCalendarMonth = new Date(`${dateISO}T00:00:00`);
+      } else if (cafeReportCalendarTarget === 'to') {
+        cafeReportToDate = dateISO;
+        cafeReportCalendarTarget = null;
+        document.getElementById('cafe-report-calendar').classList.add('hidden');
+      } else {
+        return;
+      }
+
+      document.getElementById('cafe-report-from-label').innerText = cafeReportFromDate;
+      document.getElementById('cafe-report-to-label').innerText = cafeReportToDate;
+      renderCafeReportCalendar();
+    }
+
+    function getCafeSalesReportData() {
+      const fromDate = cafeReportFromDate;
+      const toDate = cafeReportToDate;
+      if (!fromDate || !toDate || fromDate > toDate) return null;
+
+      const cafeLogs = getAllCombinedLogs().filter(log => {
+        const logDate = parseLogISODate(log);
+        const hasCafeItems = Array.isArray(log.items) && log.items.length > 0;
+        return logDate >= fromDate && logDate <= toDate &&
+          ((Number(log.cafeFee) || 0) > 0 || hasCafeItems);
+      });
+      const cafeExpenses = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]')
+        .filter(adjustment => {
+          if (adjustment.type !== 'deduct' || adjustment.category !== 'Cafe Expense') return false;
+          const expenseDate = getAdjustmentISODate(adjustment);
+          return expenseDate >= fromDate && expenseDate <= toDate;
+        });
+
+      const itemTotals = new Map();
+      let cafeSales = 0;
+      let itemizedSales = 0;
+      let totalUnitsSold = 0;
+      cafeLogs.forEach(log => {
+        let logItemSales = 0;
+        (Array.isArray(log.items) ? log.items : []).forEach(item => {
+          const quantity = Math.max(0, Number(item.qty) || 0);
+          if (quantity === 0) return;
+          const name = String(item.name || 'Unnamed item').trim() || 'Unnamed item';
+          const price = Math.max(0, Number(item.price) || 0);
+          const itemSales = price * quantity;
+          const key = name.toLocaleLowerCase();
+          const total = itemTotals.get(key) || { name, quantity: 0, sales: 0 };
+          total.quantity += quantity;
+          total.sales += itemSales;
+          itemTotals.set(key, total);
+          logItemSales += itemSales;
+          itemizedSales += itemSales;
+          totalUnitsSold += quantity;
+        });
+
+        const hasRecordedCafeFee = log.cafeFee !== undefined && log.cafeFee !== null && log.cafeFee !== '';
+        cafeSales += hasRecordedCafeFee
+          ? Math.max(0, Number(log.cafeFee) || 0)
+          : logItemSales;
+      });
+
+      const cafeExpensesTotal = cafeExpenses.reduce((total, expense) =>
+        total + (Number(expense.amount) || 0), 0);
+      const items = Array.from(itemTotals.values())
+        .sort((left, right) => left.name.localeCompare(right.name));
+
+      return {
+        fromDate,
+        toDate,
+        cafeLogs,
+        cafeExpenses,
+        cafeSales,
+        cafeExpensesTotal,
+        cafeRevenue: cafeSales - cafeExpensesTotal,
+        totalUnitsSold,
+        items,
+        unitemizedSales: Math.max(0, cafeSales - itemizedSales)
+      };
+    }
+
+    function renderCafeSalesReport() {
+      document.getElementById('cafe-report-from-label').innerText = cafeReportFromDate;
+      document.getElementById('cafe-report-to-label').innerText = cafeReportToDate;
+      const report = getCafeSalesReportData();
+      if (!report) {
+        showToast('The café report start date must be on or before the end date.', 'error');
+        return;
+      }
+
+      document.getElementById('cafe-report-sales-total').innerText = `₹${report.cafeSales}`;
+      document.getElementById('cafe-report-expenses-total').innerText = `₹${report.cafeExpensesTotal}`;
+      document.getElementById('cafe-report-net-revenue').innerText = `₹${report.cafeRevenue}`;
+      document.getElementById('cafe-report-units-sold').innerText = report.totalUnitsSold;
+
+      const tbody = document.getElementById('cafe-report-items-body');
+      tbody.innerHTML = '';
+      report.items.forEach(item => {
+        const row = document.createElement('tr');
+        const name = document.createElement('td');
+        name.className = 'p-3 font-semibold text-slate-200';
+        name.textContent = item.name;
+        const quantity = document.createElement('td');
+        quantity.className = 'p-3 text-right font-mono';
+        quantity.textContent = item.quantity;
+        const sales = document.createElement('td');
+        sales.className = 'p-3 text-right font-mono text-amber-300';
+        sales.textContent = `₹${item.sales}`;
+        row.append(name, quantity, sales);
+        tbody.appendChild(row);
+      });
+
+      if (report.unitemizedSales > 0) {
+        const row = document.createElement('tr');
+        row.className = 'text-slate-400 italic';
+        row.innerHTML = `<td class="p-3">Unitemized café sales</td><td class="p-3 text-right">—</td><td class="p-3 text-right font-mono">₹${report.unitemizedSales}</td>`;
+        tbody.appendChild(row);
+      }
+      if (report.items.length === 0 && report.unitemizedSales === 0) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 3;
+        cell.className = 'p-4 text-center text-slate-500 italic';
+        cell.textContent = 'No café items sold for this date range.';
+        row.appendChild(cell);
+        tbody.appendChild(row);
+      }
+      document.getElementById('cafe-report-empty').classList.toggle(
+        'hidden',
+        report.cafeLogs.length > 0 || report.cafeExpenses.length > 0
+      );
+    }
+
+    function exportCafeSalesReportPdf() {
+      const report = getCafeSalesReportData();
+      if (!report) {
+        showToast('The café report start date must be on or before the end date.', 'error');
+        return;
+      }
+
+      let reportText = `=====================================\n`;
+      reportText += `       GAMEZONE - CAFE SALES REPORT\n`;
+      reportText += `=====================================\n`;
+      reportText += `Date range:             ${report.fromDate} to ${report.toDate}\n`;
+      reportText += `Café orders:            ${report.cafeLogs.length}\n`;
+      reportText += `Total items sold:       ${report.totalUnitsSold}\n`;
+      reportText += `Café sales:             Rs. ${report.cafeSales}\n`;
+      reportText += `Café expenses:          Rs. ${report.cafeExpensesTotal}\n`;
+      reportText += `Net café revenue:       Rs. ${report.cafeRevenue}\n`;
+      reportText += `-------------------------------------\n`;
+      reportText += `ITEMS SOLD:\n`;
+      reportText += `-------------------------------------\n`;
+      if (report.items.length === 0) {
+        reportText += `No itemized café sales for this date range.\n`;
+      } else {
+        report.items.forEach((item, index) => {
+          reportText += `${index + 1}. ${item.name}: ${item.quantity} sold | Rs. ${item.sales}\n`;
+        });
+      }
+      if (report.unitemizedSales > 0) {
+        reportText += `Unitemized café sales: Rs. ${report.unitemizedSales}\n`;
+      }
+      reportText += `\nCAFE EXPENSES:\n`;
+      reportText += `-------------------------------------\n`;
+      if (report.cafeExpenses.length === 0) {
+        reportText += `No café expenses recorded for this date range.\n`;
+      } else {
+        report.cafeExpenses.forEach((expense, index) => {
+          const title = String(expense.title || 'Café Expense').replace(/[\r\n]+/g, ' ').trim();
+          const timestamp = String(expense.timestamp || getAdjustmentISODate(expense)).replace(/[\r\n]+/g, ' ').trim();
+          reportText += `${index + 1}. ${title}: Rs. ${Number(expense.amount) || 0} @ ${timestamp}\n`;
+        });
+      }
+      reportText += `=====================================\n`;
+
+      saveReportAsPdf(
+        reportText,
+        'GameZone Café Sales Report',
+        `Cafe_Sales_Report_${report.fromDate}_to_${report.toDate}.pdf`
+      );
+    }
+
     function calculateAdditionalPlayerCharge(station) {
       if (station.type !== 'pool' && station.type !== 'snooker') return 0;
       return Math.max(0, Math.floor(Number(station.extraPlayers) || 0)) * 10;
@@ -3376,7 +3988,19 @@
         : durationSelect.value;
       const isTenByFive = isTenByFiveTable(s);
       durationSelect.dataset.defaultGame = nextGame;
-      const durations = isTenByFive && isPoolGame(nextGame)
+      const durations = s.type === 'pc'
+        ? [
+            { seconds: 1800, label: '30 Minutes' },
+            { seconds: 3600, label: '60 Minutes' },
+            { seconds: 7200, label: '120 Minutes' },
+            { seconds: 10800, label: '180 Minutes' }
+          ]
+        : s.type === 'wheel'
+        ? [
+            { seconds: 1800, label: '30 Minutes' },
+            { seconds: 3600, label: '60 Minutes' }
+          ]
+        : isTenByFive && isPoolGame(nextGame)
         ? [
             { seconds: 1500, label: '25 Minutes (Pool)' }
           ]
@@ -3407,7 +4031,11 @@
       durations.forEach(duration => {
         const option = document.createElement('option');
         option.value = duration.seconds;
-        const fixedPrice = isTenByFive && (
+        const fixedPrice = s.type === 'pc'
+          ? ` — ₹${pcSlotRates[duration.seconds]}`
+          : s.type === 'wheel'
+          ? ` — ₹${getWheelSlotRates(s)[duration.seconds]}`
+          : isTenByFive && (
           duration.seconds === 1500 || duration.seconds === 1800 || duration.seconds === 3000 ||
           (duration.seconds === 3600 && isTenByFiveCenturyGame(s, nextGame))
         ) || (duration.seconds === 2700 && isCricketGame(s, nextGame)) ||
@@ -3461,6 +4089,7 @@
       const lockedCost = parseInt(document.getElementById('prev-game-cost').value) || 0;
       const nextGameMode = document.getElementById('next-game-select').value || 'Next Frame';
       const durationSec = parseInt(document.getElementById('next-game-duration-select').value) || 0;
+      const overtimeSec = s.timeLimitSec > 0 ? Math.max(0, s.elapsedSec - s.timeLimitSec) : 0;
 
       if (!s.completedGames) s.completedGames = [];
       s.completedGames.push({
@@ -3471,7 +4100,7 @@
 
       // Reset timer and configure new game frame
       s.currentGame = nextGameMode;
-      s.elapsedSec = 0;
+      s.elapsedSec = overtimeSec;
       s.timeLimitSec = durationSec;
       s.timeUpTriggered = false;
       s.paused = false;
@@ -3832,6 +4461,7 @@
       renderCafeCart();
       updateHeaderRevenue();
       applyDateFilter();
+      renderCafeSalesReport();
       showToast(paymentMethod.includes('UNPAID')
         ? `Direct Café order marked unpaid: ₹${order.orderSum}`
         : `Direct Café order settled: ₹${order.orderSum}`, paymentMethod.includes('UNPAID') ? 'error' : 'success');
@@ -3889,7 +4519,9 @@
       document.getElementById('modal-duration').innerText = formatTime(s.elapsedSec);
       document.getElementById('modal-station-rate').innerText = s.type === 'ps5'
         ? `${s.playerCount || 1} Players Tier`
-        : `₹${getStationRates(s).hourlyRate}/hr`;
+        : getStationTariffLabel(s);
+      document.querySelector('#modal-station-rate').previousElementSibling.innerText =
+        s.type === 'pc' || s.type === 'wheel' ? 'Slot Prices:' : 'Hourly Tariff:';
       document.getElementById('modal-table-fee').innerText = `₹${tableFee}`;
       const extraPlayers = Math.max(0, Math.floor(Number(s.extraPlayers) || 0));
       document.getElementById('modal-extra-players-row').classList.toggle('hidden', extraPlayers === 0);
@@ -4100,7 +4732,7 @@
       billText += `Customer: ${customerName}\n`;
       if (customerMobile) billText += `Mobile: ${customerMobile}\n`;
       billText += `Duration: ${formatTime(duration)}\n`;
-      billText += `Tariff: ${log ? 'Archived Session' : station.type === 'ps5' ? `${station.playerCount || 1} Players Tier` : `Rs. ${getStationRates(station).hourlyRate}/hr`}\n`;
+      billText += `Tariff: ${log ? 'Archived Session' : station.type === 'ps5' ? `${station.playerCount || 1} Players Tier` : station.type === 'pc' || station.type === 'wheel' ? getStationTariffLabel(station) : `Rs. ${getStationRates(station).hourlyRate}/hr`}\n`;
       billText += `-------------------------------------\n`;
       billText += `Table Fee:          Rs. ${tableFee}\n`;
       if (extraPlayers > 0) billText += `Added Players:      ${extraPlayers} x Rs. 10 = Rs. ${extraPlayers * 10}\n`;
@@ -4407,53 +5039,144 @@
     }
 
     function downloadFilteredSummaryReport() {
-      const logs = currentFilteredLogs.length > 0 ? currentFilteredLogs : settledLogs;
-      if (logs.length === 0) {
-        showToast('No records available for the current filter.', 'error');
+      const logs = currentFilteredLogs;
+      const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
+      let periodAdjustments = adjustments;
+      let periodLabel = activeDateFilter.toUpperCase();
+
+      if (activeDateFilter === 'select_date') {
+        periodAdjustments = adjustments.filter(adjustment =>
+          getAdjustmentISODate(adjustment) === selectedHistoryDate
+        );
+        periodLabel = selectedHistoryDate;
+      } else if (activeDateFilter === 'date_range') {
+        periodAdjustments = adjustments.filter(adjustment => {
+          const adjustmentDate = getAdjustmentISODate(adjustment);
+          return adjustmentDate >= selectedHistoryStartDate && adjustmentDate <= selectedHistoryEndDate;
+        });
+        periodLabel = `${selectedHistoryStartDate} to ${selectedHistoryEndDate}`;
+      } else if (activeDateFilter === 'open_day') {
+        const shiftStartTimestamp = new Date(shiftStartTime).getTime();
+        periodAdjustments = adjustments.filter(adjustment => {
+          if (adjustment.type === 'deduct' && adjustment.shiftStarted) {
+            return adjustment.shiftStarted === shiftStartTime;
+          }
+          const adjustmentTimestamp = new Date(adjustment.timestampISO || adjustment.timestamp).getTime();
+          return Number.isFinite(shiftStartTimestamp) &&
+            Number.isFinite(adjustmentTimestamp) &&
+            adjustmentTimestamp >= shiftStartTimestamp;
+        });
+      }
+
+      const expenses = periodAdjustments.filter(adjustment =>
+        adjustment.type === 'deduct' && adjustment.category !== 'Cafe Expense'
+      );
+      const cafeExpenses = periodAdjustments.filter(adjustment =>
+        adjustment.type === 'deduct' && adjustment.category === 'Cafe Expense'
+      );
+      const fundAdditions = periodAdjustments.filter(adjustment => adjustment.type === 'add');
+      if (logs.length === 0 && expenses.length === 0 && cafeExpenses.length === 0 && fundAdditions.length === 0) {
+        showToast('No history, expenses, or fund additions available for the current filter.', 'error');
         return;
       }
 
       let cashTotal = 0;
+      let gpayTotal = 0;
       let upiTotal = 0;
       let unpaidTotal = 0;
       let grandPaid = 0;
+      let cafeSalesTotal = 0;
+      const totalExpenses = [...expenses, ...cafeExpenses]
+        .reduce((total, expense) => total + (Number(expense.amount) || 0), 0);
+      const totalFundAdditions = fundAdditions
+        .reduce((total, fund) => total + (Number(fund.amount) || 0), 0);
 
       logs.forEach(l => {
         const pm = (l.paymentMethod || '').toUpperCase();
+        const grandTotal = Number(l.grandTotal) || 0;
+        cafeSalesTotal += Number(l.cafeFee) || 0;
         if (pm.includes('UNPAID')) {
-          unpaidTotal += (l.grandTotal || 0);
+          unpaidTotal += grandTotal;
         } else {
-          grandPaid += (l.grandTotal || 0);
-          if (pm.includes('CASH')) cashTotal += (l.grandTotal || 0);
-          else if (pm.includes('UPI') || pm.includes('QR')) upiTotal += (l.grandTotal || 0);
-          else cashTotal += (l.grandTotal || 0);
+          grandPaid += grandTotal;
+          if (pm.includes('GPAY') || pm.includes('GOOGLE PAY') || pm.includes('GOOGLEPAY')) {
+            gpayTotal += grandTotal;
+          } else if (pm.includes('UPI') || pm.includes('QR')) {
+            upiTotal += grandTotal;
+          } else {
+            cashTotal += grandTotal;
+          }
         }
       });
 
       let summaryText = `=====================================\n`;
       summaryText += `    GAMEZONE - SETTLED HISTORY REPORT \n`;
       summaryText += `=====================================\n`;
-      summaryText += `Filter Period:     ${activeDateFilter.toUpperCase()}\n`;
+      summaryText += `Filter Period:     ${periodLabel}\n`;
       summaryText += `Export Timestamp:  ${new Date().toLocaleString()}\n`;
       summaryText += `Total Invoices:    ${logs.length}\n`;
       summaryText += `-------------------------------------\n`;
       summaryText += `Cash Collected:    Rs. ${cashTotal}\n`;
+      summaryText += `GPay Collected:    Rs. ${gpayTotal}\n`;
       summaryText += `UPI / QR:          Rs. ${upiTotal}\n`;
       summaryText += `Unpaid / Due:      Rs. ${unpaidTotal}\n`;
+      summaryText += `Café Sales (all invoices): Rs. ${cafeSalesTotal}\n`;
       summaryText += `-------------------------------------\n`;
-      summaryText += `TOTAL REVENUE:     Rs. ${grandPaid}\n`;
+      summaryText += `TOTAL PAID REVENUE: Rs. ${grandPaid}\n`;
+      summaryText += `TOTAL INVOICED:     Rs. ${grandPaid + unpaidTotal}\n`;
+      summaryText += `\nEXPENSES:\n`;
+      summaryText += `-------------------------------------\n`;
+      if (expenses.length === 0) {
+        summaryText += `No other expenses recorded for this period.\n`;
+      } else {
+        expenses.forEach((expense, idx) => {
+          const title = String(expense.title || 'Expense').replace(/[\r\n]+/g, ' ').trim();
+          const category = String(expense.category || 'Other').replace(/[\r\n]+/g, ' ').trim();
+          summaryText += `${idx + 1}. ${title} (${category}): Rs. ${Number(expense.amount) || 0} @ ${expense.timestamp || getAdjustmentISODate(expense)}\n`;
+        });
+      }
+      summaryText += `Other Expenses Total: Rs. ${expenses.reduce((total, expense) => total + (Number(expense.amount) || 0), 0)}\n`;
+      summaryText += `\nCAFE EXPENSES:\n`;
+      summaryText += `-------------------------------------\n`;
+      if (cafeExpenses.length === 0) {
+        summaryText += `No café expenses recorded for this period.\n`;
+      } else {
+        cafeExpenses.forEach((expense, idx) => {
+          const title = String(expense.title || 'Café Expense').replace(/[\r\n]+/g, ' ').trim();
+          summaryText += `${idx + 1}. ${title}: Rs. ${Number(expense.amount) || 0} @ ${expense.timestamp || getAdjustmentISODate(expense)}\n`;
+        });
+      }
+      summaryText += `Café Expenses Total: Rs. ${cafeExpenses.reduce((total, expense) => total + (Number(expense.amount) || 0), 0)}\n`;
+      summaryText += `TOTAL EXPENSES:    Rs. ${totalExpenses}\n`;
+      summaryText += `\nFUND ADDITIONS:\n`;
+      summaryText += `-------------------------------------\n`;
+      if (fundAdditions.length === 0) {
+        summaryText += `No fund additions recorded for this period.\n`;
+      } else {
+        fundAdditions.forEach((fund, idx) => {
+          const title = String(fund.title || 'Fund addition').replace(/[\r\n]+/g, ' ').trim();
+          const method = fund.category === 'UPI' || fund.category === 'Cash' ? ` (${fund.category})` : '';
+          summaryText += `${idx + 1}. ${title}${method}: Rs. ${Number(fund.amount) || 0} @ ${fund.timestamp || getAdjustmentISODate(fund)}\n`;
+        });
+      }
+      summaryText += `TOTAL FUND ADDITIONS: Rs. ${totalFundAdditions}\n`;
+      summaryText += `NET EXPENSE / FUND ADJUSTMENT: Rs. ${totalFundAdditions - totalExpenses}\n`;
       summaryText += `=====================================\n\n`;
       summaryText += `TRANSACTIONS LOG:\n`;
       summaryText += `-------------------------------------\n`;
 
-      logs.forEach((l, idx) => {
-        summaryText += `${idx + 1}. [#${l.invoice}] ${l.stationName} | Cust: ${l.customerName || 'Guest'} | Rs. ${l.grandTotal} (${l.paymentMethod}) @ ${l.date || ''} ${l.timestamp}\n`;
-      });
+      if (logs.length === 0) {
+        summaryText += `No settled transactions recorded for this period.\n`;
+      } else {
+        logs.forEach((l, idx) => {
+          summaryText += `${idx + 1}. [#${l.invoice}] ${l.stationName} | Cust: ${l.customerName || 'Guest'} | Rs. ${l.grandTotal} (${l.paymentMethod}) @ ${l.date || ''} ${l.timestamp}\n`;
+        });
+      }
 
       saveReportAsPdf(
         summaryText,
-        `GameZone Settled History - ${activeDateFilter}`,
-        `History_Report_${activeDateFilter}_${Date.now()}.pdf`
+        `GameZone Settled History - ${periodLabel}`,
+        `History_Report_${periodLabel.replace(/[^a-zA-Z0-9_-]/g, '_')}_${Date.now()}.pdf`
       );
     }
 
@@ -4752,6 +5475,10 @@
     function closeAllTimeAdjustModal() {
       document.getElementById('alltime-adjust-modal').classList.add('hidden');
       document.getElementById('alltime-adjust-form').reset();
+      editingAdjustmentId = null;
+      document.getElementById('adjustment-mode-selector').classList.remove('hidden');
+      document.getElementById('alltime-adjust-modal-title').innerText = 'All-Time Revenue & Expense Ledger';
+      setAdjustMode('deduct');
     }
 
     function setAdjustMode(mode) {
@@ -4760,8 +5487,19 @@
       const btnAdd = document.getElementById('btn-mode-add');
       const submitBtn = document.getElementById('adj-submit-btn');
       const titleLabel = document.getElementById('adj-title-label');
+      const categoryLabel = document.getElementById('adj-category-label');
+      const categorySelect = document.getElementById('adj-category-input');
 
       if (mode === 'deduct') {
+        categoryLabel.innerText = 'Category';
+        categorySelect.innerHTML = `
+          <option value="Maintenance">Equipment / Table Maintenance</option>
+          <option value="Rent/Bills">Rent & Utilities</option>
+          <option value="Snacks Restock">Café Stock Purchase</option>
+          <option value="Cafe Expense">Café Expense</option>
+          <option value="Staff/Salary">Staff / Wages</option>
+          <option value="Other">Other Business Expense</option>
+        `;
         btnDeduct.className = 'py-2 rounded-xl font-bold text-xs border border-rose-500/40 bg-rose-500/10 text-rose-300 flex items-center justify-center gap-1.5 transition';
         btnAdd.className = 'py-2 rounded-xl font-bold text-xs border border-slate-700 bg-slate-950 text-slate-400 hover:text-emerald-300 flex items-center justify-center gap-1.5 transition';
         submitBtn.className = 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition shadow-md shadow-rose-600/20';
@@ -4769,6 +5507,11 @@
         titleLabel.innerText = 'Expense Reason / Purchase Title';
         document.getElementById('adj-title-input').placeholder = 'e.g. Table Cloth, Rent, Cues, Snacks Stock';
       } else {
+        categoryLabel.innerText = 'Payment Method';
+        categorySelect.innerHTML = `
+          <option value="UPI">UPI</option>
+          <option value="Cash">Cash</option>
+        `;
         btnAdd.className = 'py-2 rounded-xl font-bold text-xs border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 flex items-center justify-center gap-1.5 transition';
         btnDeduct.className = 'py-2 rounded-xl font-bold text-xs border border-slate-700 bg-slate-950 text-slate-400 hover:text-rose-300 flex items-center justify-center gap-1.5 transition';
         submitBtn.className = 'px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition shadow-md shadow-emerald-500/20';
@@ -4783,6 +5526,8 @@
       const title = document.getElementById('adj-title-input').value.trim();
       const amount = parseFloat(document.getElementById('adj-amount-input').value);
       const category = document.getElementById('adj-category-input').value;
+      const adjustmentType = currentAdjustMode;
+      const wasEditing = editingAdjustmentId !== null;
 
       if (!title || isNaN(amount) || amount <= 0) {
         showToast('Please enter a valid title and positive amount.', 'error');
@@ -4790,26 +5535,58 @@
       }
 
       const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
-      const adjustment = {
-        id: Date.now(),
-        type: currentAdjustMode,
-        title: title,
-        amount: Math.round(amount),
-        category: category,
-        timestamp: new Date().toLocaleString(),
-        timestampISO: new Date().toISOString()
-      };
-      if (currentAdjustMode === 'deduct') {
-        adjustment.shiftStarted = shiftStartTime;
+      if (wasEditing) {
+        const index = adjustments.findIndex(adjustment =>
+          String(adjustment.id) === String(editingAdjustmentId)
+        );
+        if (index === -1 || adjustments[index].type !== adjustmentType) {
+          showToast('This entry could not be found. Refresh the expense list and try again.', 'error');
+          return;
+        }
+        adjustments[index] = {
+          ...adjustments[index],
+          title,
+          amount: Math.round(amount),
+          category
+        };
+      } else {
+        const adjustment = {
+          id: Date.now(),
+          type: adjustmentType,
+          title,
+          amount: Math.round(amount),
+          category,
+          timestamp: new Date().toLocaleString(),
+          timestampISO: new Date().toISOString()
+        };
+        if (adjustmentType === 'deduct') {
+          adjustment.shiftStarted = shiftStartTime;
+        }
+        adjustments.unshift(adjustment);
       }
-      adjustments.unshift(adjustment);
 
       localStorage.setItem('gz_alltime_adjustments', JSON.stringify(adjustments));
+      if (wasEditing) {
+        closeAllTimeAdjustModal();
+      } else {
+        editingAdjustmentId = null;
+        document.getElementById('adjustment-mode-selector').classList.remove('hidden');
+        document.getElementById('alltime-adjust-modal-title').innerText = 'All-Time Revenue & Expense Ledger';
+      }
       updateHeaderRevenue();
       renderExpensesTab();
-      openAllTimeAdjustModal();
-      document.getElementById('alltime-adjust-form').reset();
-      showToast(currentAdjustMode === 'deduct' ? `Deducted ₹${Math.round(amount)} expense.` : `Added ₹${Math.round(amount)} to balance.`, 'success');
+      if (!wasEditing) {
+        openAllTimeAdjustModal();
+        document.getElementById('alltime-adjust-form').reset();
+      }
+      showToast(
+        wasEditing
+          ? `Updated ${adjustmentType === 'add' ? 'fund addition' : 'expense'} to ₹${Math.round(amount)}.`
+          : adjustmentType === 'deduct'
+            ? `Deducted ₹${Math.round(amount)} expense.`
+            : `Added ₹${Math.round(amount)} to balance.`,
+        'success'
+      );
     }
 
     function submitCafeExpense(event) {
@@ -4877,19 +5654,58 @@
       });
     }
 
-    function deleteAdjustmentItem(id) {
-      let adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
-      adjustments = adjustments.filter(a => a.id !== id);
-      localStorage.setItem('gz_alltime_adjustments', JSON.stringify(adjustments));
-      updateHeaderRevenue();
+    function editAdjustmentItem(id) {
+      const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
+      const adjustment = adjustments.find(item =>
+        String(item.id) === String(id) &&
+        (item.type === 'deduct' || item.type === 'add')
+      );
+      if (!adjustment) {
+        showToast('Entry not found. Refresh the expense list and try again.', 'error');
+        return;
+      }
+
       openAllTimeAdjustModal();
-      showToast('Adjustment entry removed', 'info');
+      setAdjustMode(adjustment.type);
+      editingAdjustmentId = adjustment.id;
+      document.getElementById('alltime-adjust-modal-title').innerText =
+        adjustment.type === 'add' ? 'Edit Fund Addition' : 'Edit Expense';
+      document.getElementById('adjustment-mode-selector').classList.add('hidden');
+      document.getElementById('adj-title-input').value = adjustment.title || '';
+      document.getElementById('adj-amount-input').value = Number(adjustment.amount) || '';
+      const categorySelect = document.getElementById('adj-category-input');
+      const category = adjustment.category || 'Other';
+      if (!Array.from(categorySelect.options).some(option => option.value === category)) {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        categorySelect.appendChild(option);
+      }
+      categorySelect.value = category;
+      document.getElementById('adj-submit-btn').innerText = 'Save Changes';
+    }
+
+    function deleteAdjustmentItem(id) {
+      const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
+      const adjustment = adjustments.find(item => String(item.id) === String(id));
+      if (!adjustment) {
+        showToast('Entry not found. Refresh the expense list and try again.', 'error');
+        return;
+      }
+      const updatedAdjustments = adjustments.filter(a => String(a.id) !== String(id));
+      const isAdjustmentModalOpen = !document.getElementById('alltime-adjust-modal').classList.contains('hidden');
+      localStorage.setItem('gz_alltime_adjustments', JSON.stringify(updatedAdjustments));
+      updateHeaderRevenue();
+      renderExpensesTab();
+      if (isAdjustmentModalOpen) openAllTimeAdjustModal();
+      showToast(adjustment.type === 'add' ? 'Fund addition deleted.' : 'Expense deleted.', 'success');
     }
 
     function clearAdjustmentHistory() {
       if (!confirm('Are you sure you want to clear all expense and adjustment logs?')) return;
       localStorage.removeItem('gz_alltime_adjustments');
       updateHeaderRevenue();
+      renderExpensesTab();
       openAllTimeAdjustModal();
       showToast('All-time adjustments history cleared.', 'info');
     }
@@ -4946,8 +5762,12 @@
 
       const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
       return adjustments.filter(adjustment => {
-        if (adjustment.type !== 'deduct' || adjustment.category === 'Cafe Expense') return false;
-        if (category && adjustment.category !== category) return false;
+        const isFundAddition = adjustment.type === 'add';
+        const isExpense = adjustment.type === 'deduct' && adjustment.category !== 'Cafe Expense';
+        if (!isFundAddition && !isExpense) return false;
+        if (category === 'Fund Addition' && !isFundAddition) return false;
+        if (category && category !== 'Fund Addition' &&
+            (isFundAddition || adjustment.category !== category)) return false;
         const expenseDate = getAdjustmentISODate(adjustment);
         if (fromDate && (!expenseDate || expenseDate < fromDate)) return false;
         if (toDate && (!expenseDate || expenseDate > toDate)) return false;
@@ -4962,8 +5782,9 @@
       const expenses = adjustments.filter(adjustment =>
         adjustment.type === 'deduct' && adjustment.category !== 'Cafe Expense'
       );
-      const filteredExpenses = getFilteredExpenseLedgerEntries();
-      if (!filteredExpenses) return;
+      const filteredEntries = getFilteredExpenseLedgerEntries();
+      if (!filteredEntries) return;
+      const fundsAdded = adjustments.filter(adjustment => adjustment.type === 'add');
 
       const fromDate = document.getElementById('expense-ledger-from').value;
       const toDate = document.getElementById('expense-ledger-to').value;
@@ -4981,8 +5802,10 @@
       const monthTotal = expenses
         .filter(expense => getAdjustmentISODate(expense).startsWith(currentMonth))
         .reduce((total, expense) => total + (Number(expense.amount) || 0), 0);
-      const filteredTotal = filteredExpenses
-        .reduce((total, expense) => total + (Number(expense.amount) || 0), 0);
+      const fundsAddedTotal = fundsAdded
+        .reduce((total, fund) => total + (Number(fund.amount) || 0), 0);
+      const filteredNetTotal = filteredEntries.reduce((total, entry) =>
+        total + (entry.type === 'add' ? 1 : -1) * (Number(entry.amount) || 0), 0);
       const cafeTotal = cafeExpenses.reduce((total, expense) => total + (Number(expense.amount) || 0), 0);
       const cafeMonthTotal = cafeExpenses
         .filter(expense => getAdjustmentISODate(expense).startsWith(currentMonth))
@@ -4992,31 +5815,58 @@
 
       document.getElementById('expense-ledger-all-time-total').innerText = `₹${allTimeTotal}`;
       document.getElementById('expense-ledger-month-total').innerText = `₹${monthTotal}`;
-      document.getElementById('expense-ledger-filter-summary').innerText = `Matching Expenses (${filteredExpenses.length})`;
-      document.getElementById('expense-ledger-filter-total').innerText = `₹${filteredTotal}`;
+      document.getElementById('expense-ledger-funds-total').innerText = `₹${fundsAddedTotal}`;
+      document.getElementById('expense-ledger-filter-summary').innerText = `Net adjustment (${filteredEntries.length} entries)`;
+      const filteredTotalEl = document.getElementById('expense-ledger-filter-total');
+      filteredTotalEl.innerText = `${filteredNetTotal > 0 ? '+' : filteredNetTotal < 0 ? '-' : ''}₹${Math.abs(filteredNetTotal)}`;
+      filteredTotalEl.classList.toggle('text-emerald-400', filteredNetTotal > 0);
+      filteredTotalEl.classList.toggle('text-rose-400', filteredNetTotal < 0);
+      filteredTotalEl.classList.toggle('text-white', filteredNetTotal === 0);
       document.getElementById('expense-cafe-total').innerText = `₹${cafeTotal}`;
       document.getElementById('expense-cafe-month-total').innerText = `₹${cafeMonthTotal}`;
       document.getElementById('expense-cafe-filter-total').innerText = `₹${filteredCafeTotal}`;
       document.getElementById('expense-cafe-count').innerText = dateFilteredCafeExpenses.length;
-      document.getElementById('expense-ledger-empty').classList.toggle('hidden', filteredExpenses.length > 0);
+      document.getElementById('expense-ledger-empty').classList.toggle('hidden', filteredEntries.length > 0);
       document.getElementById('expense-cafe-empty').classList.toggle('hidden', dateFilteredCafeExpenses.length > 0);
       tbody.innerHTML = '';
       document.getElementById('expense-cafe-body').innerHTML = '';
 
-      filteredExpenses.forEach(expense => {
+      filteredEntries.forEach(expense => {
+        const isFundAddition = expense.type === 'add';
+        const fundMethod = isFundAddition && (expense.category === 'UPI' || expense.category === 'Cash')
+          ? ` (${expense.category})`
+          : '';
+        const adjustmentId = Number(expense.id);
+        const entryLabel = isFundAddition ? 'fund addition' : 'expense';
+        const actions = Number.isFinite(adjustmentId)
+          ? `<div class="flex items-center gap-1">
+              <button type="button" onclick="editAdjustmentItem(${adjustmentId})" class="px-2 py-1 rounded-md text-sky-300 hover:bg-sky-500/10 transition" aria-label="Edit ${entryLabel}"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+              <button type="button" onclick="deleteAdjustmentItem(${adjustmentId})" class="px-2 py-1 rounded-md text-rose-300 hover:bg-rose-500/10 transition" aria-label="Delete ${entryLabel}"><i class="fa-solid fa-trash-can"></i> Delete</button>
+            </div>`
+          : '';
         const row = document.createElement('tr');
-        row.className = 'hover:bg-slate-800/40 transition';
+        row.className = isFundAddition
+          ? 'bg-emerald-950/20 hover:bg-emerald-950/40 transition'
+          : 'hover:bg-slate-800/40 transition';
         row.innerHTML = `
           <td class="p-3 text-slate-400 whitespace-nowrap">${escapeHTML(expense.timestamp || getAdjustmentISODate(expense) || 'Unknown date')}</td>
-          <td class="p-3 font-semibold text-slate-200">${escapeHTML(expense.title || 'Expense')}</td>
-          <td class="p-3 text-slate-400">${escapeHTML(expense.category || 'Other')}</td>
-          <td class="p-3 text-right font-mono font-bold text-rose-400 whitespace-nowrap">₹${Number(expense.amount) || 0}</td>
+          <td class="p-3 font-semibold ${isFundAddition ? 'text-emerald-200' : 'text-slate-200'}">${escapeHTML(expense.title || (isFundAddition ? 'Fund addition' : 'Expense'))}</td>
+          <td class="p-3 ${isFundAddition ? 'text-emerald-300' : 'text-slate-400'}">${isFundAddition ? `Fund Addition${fundMethod}` : escapeHTML(expense.category || 'Other')}</td>
+          <td class="p-3 text-right font-mono font-bold ${isFundAddition ? 'text-emerald-400' : 'text-rose-400'} whitespace-nowrap">${isFundAddition ? '+' : ''}₹${Number(expense.amount) || 0}</td>
           <td class="p-3 text-slate-500 whitespace-nowrap">${escapeHTML(expense.shiftStarted || 'Not linked to a shift')}</td>
+          <td class="p-3 whitespace-nowrap">${actions}</td>
         `;
         tbody.appendChild(row);
       });
 
       dateFilteredCafeExpenses.forEach(expense => {
+        const adjustmentId = Number(expense.id);
+        const actions = Number.isFinite(adjustmentId)
+          ? `<div class="flex items-center gap-1">
+              <button type="button" onclick="editAdjustmentItem(${adjustmentId})" class="px-2 py-1 rounded-md text-sky-300 hover:bg-sky-500/10 transition" aria-label="Edit café expense"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+              <button type="button" onclick="deleteAdjustmentItem(${adjustmentId})" class="px-2 py-1 rounded-md text-rose-300 hover:bg-rose-500/10 transition" aria-label="Delete café expense"><i class="fa-solid fa-trash-can"></i> Delete</button>
+            </div>`
+          : '';
         const row = document.createElement('tr');
         row.className = 'hover:bg-slate-800/40 transition';
         row.innerHTML = `
@@ -5024,40 +5874,51 @@
           <td class="p-3 font-semibold text-slate-200">${escapeHTML(expense.title || 'Expense')}</td>
           <td class="p-3 text-right font-mono font-bold text-amber-400 whitespace-nowrap">₹${Number(expense.amount) || 0}</td>
           <td class="p-3 text-slate-500 whitespace-nowrap">${escapeHTML(expense.shiftStarted || 'Not linked to a shift')}</td>
+          <td class="p-3 whitespace-nowrap">${actions}</td>
         `;
         document.getElementById('expense-cafe-body').appendChild(row);
       });
     }
 
     function exportExpenseLedgerPdf() {
-      const expenses = getFilteredExpenseLedgerEntries();
-      if (!expenses) return;
-      if (expenses.length === 0) {
-        showToast('No expenses to export for these filters.', 'error');
+      const entries = getFilteredExpenseLedgerEntries();
+      if (!entries) return;
+      if (entries.length === 0) {
+        showToast('No ledger entries to export for these filters.', 'error');
         return;
       }
 
-      const total = expenses.reduce((sum, expense) => sum + (Number(expense.amount) || 0), 0);
+      const expenses = entries.filter(entry => entry.type === 'deduct');
+      const fundsAdded = entries.filter(entry => entry.type === 'add');
+      const totalExpenses = expenses.reduce((sum, expense) => sum + (Number(expense.amount) || 0), 0);
+      const totalFundsAdded = fundsAdded.reduce((sum, fund) => sum + (Number(fund.amount) || 0), 0);
+      const netAdjustments = totalFundsAdded - totalExpenses;
       const fromDate = document.getElementById('expense-ledger-from').value || 'Beginning';
       const toDate = document.getElementById('expense-ledger-to').value || 'Today';
       const category = document.getElementById('expense-ledger-category');
-      const categoryLabel = category.value ? category.options[category.selectedIndex].text : 'All non-café categories';
+      const categoryLabel = category.value ? category.options[category.selectedIndex].text : 'All expenses and fund additions';
       let reportText = `=====================================\n`;
-      reportText += `  GAMEZONE - ALL-TIME EXPENSE LEDGER  \n`;
+      reportText += `  GAMEZONE - ALL-TIME EXPENSE & FUND LEDGER  \n`;
       reportText += `   (Café expenses are listed separately)\n`;
       reportText += `=====================================\n`;
       reportText += `Exported:       ${new Date().toLocaleString()}\n`;
       reportText += `Date range:     ${fromDate} to ${toDate}\n`;
       reportText += `Category:       ${categoryLabel}\n`;
-      reportText += `Expense count:  ${expenses.length}\n`;
-      reportText += `Total expenses: Rs. ${total}\n`;
+      reportText += `Ledger entries: ${entries.length}\n`;
+      reportText += `Total expenses: Rs. ${totalExpenses}\n`;
+      reportText += `Funds added:    Rs. ${totalFundsAdded}\n`;
+      reportText += `Net adjustment: Rs. ${netAdjustments}\n`;
       reportText += `-------------------------------------\n`;
-      expenses.forEach((expense, index) => {
-        const title = String(expense.title || 'Expense').replace(/[\r\n]+/g, ' ').trim();
-        const expenseCategory = String(expense.category || 'Other').replace(/[\r\n]+/g, ' ').trim();
-        reportText += `${index + 1}. ${expense.timestamp || getAdjustmentISODate(expense)}\n`;
-        reportText += `   ${title} (${expenseCategory}): Rs. ${Number(expense.amount) || 0}\n`;
-        reportText += `   Shift started: ${expense.shiftStarted || 'Not linked to a shift'}\n`;
+      entries.forEach((entry, index) => {
+        const isFundAddition = entry.type === 'add';
+        const title = String(entry.title || (isFundAddition ? 'Fund addition' : 'Expense')).replace(/[\r\n]+/g, ' ').trim();
+        const entryCategory = isFundAddition
+          ? `Fund Addition${entry.category === 'UPI' || entry.category === 'Cash' ? ` (${entry.category})` : ''}`
+          : String(entry.category || 'Other').replace(/[\r\n]+/g, ' ').trim();
+        const signedAmount = `${isFundAddition ? '+' : '-'}Rs. ${Number(entry.amount) || 0}`;
+        reportText += `${index + 1}. ${entry.timestamp || getAdjustmentISODate(entry)}\n`;
+        reportText += `   ${title} (${entryCategory}): ${signedAmount}\n`;
+        reportText += `   Shift started: ${entry.shiftStarted || 'Not linked to a shift'}\n`;
       });
       reportText += `=====================================\n`;
 
@@ -5176,6 +6037,15 @@
       let upiTotal = 0;
       let unpaidTotal = 0;
       let grandPaid = 0;
+      const reportDate = formatISODate(new Date());
+      const todaysAdjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]')
+        .filter(adjustment => getAdjustmentISODate(adjustment) === reportDate);
+      const dailyExpenses = todaysAdjustments.filter(adjustment => adjustment.type === 'deduct');
+      const dailyFundAdditions = todaysAdjustments.filter(adjustment => adjustment.type === 'add');
+      const dailyExpensesTotal = dailyExpenses.reduce((total, expense) =>
+        total + (Number(expense.amount) || 0), 0);
+      const dailyFundsAddedTotal = dailyFundAdditions.reduce((total, fund) =>
+        total + (Number(fund.amount) || 0), 0);
 
       settledLogs.forEach(log => {
         const pm = (log.paymentMethod || '').toUpperCase();
@@ -5195,6 +6065,7 @@
       reportText += `=====================================\n`;
       reportText += `Shift Opened: ${shiftStartTime}\n`;
       reportText += `Shift Closed: ${new Date().toLocaleString()}\n`;
+      reportText += `Report Date: ${reportDate}\n`;
       reportText += `Total Invoices: ${settledLogs.length}\n`;
       reportText += `-------------------------------------\n`;
       reportText += `Cash Collected:      Rs. ${cashTotal}\n`;
@@ -5204,18 +6075,32 @@
       const shiftBreakdown = getCurrentShiftRevenueBreakdown();
       reportText += `Games Revenue:       Rs. ${shiftBreakdown.gamesRevenue}\n`;
       reportText += `Café Sales:          Rs. ${shiftBreakdown.cafeRevenue}\n`;
-      reportText += `\nDAILY EXPENSES:\n`;
+      reportText += `\nTODAY'S EXPENSES:\n`;
       reportText += `-------------------------------------\n`;
-      if (shiftBreakdown.expenseItems.length === 0) {
-        reportText += `No expenses recorded for this shift.\n`;
+      if (dailyExpenses.length === 0) {
+        reportText += `No expenses recorded today.\n`;
       } else {
-        shiftBreakdown.expenseItems.forEach((expense, idx) => {
+        dailyExpenses.forEach((expense, idx) => {
           const title = String(expense.title || 'Café Expense').replace(/[\r\n]+/g, ' ').trim();
           const category = String(expense.category || 'Other').replace(/[\r\n]+/g, ' ').trim();
           reportText += `${idx + 1}. ${title} (${category}): Rs. ${Number(expense.amount) || 0}\n`;
         });
       }
-      reportText += `TOTAL DAILY EXPENSES: Rs. ${shiftBreakdown.expenses}\n`;
+      reportText += `TOTAL TODAY'S EXPENSES: Rs. ${dailyExpensesTotal}\n`;
+      reportText += `\nTODAY'S FUND ADDITIONS:\n`;
+      reportText += `-------------------------------------\n`;
+      if (dailyFundAdditions.length === 0) {
+        reportText += `No fund additions recorded today.\n`;
+      } else {
+        dailyFundAdditions.forEach((fund, idx) => {
+          const title = String(fund.title || 'Fund addition').replace(/[\r\n]+/g, ' ').trim();
+          const method = fund.category === 'UPI' || fund.category === 'Cash'
+            ? ` (${fund.category})`
+            : '';
+          reportText += `${idx + 1}. ${title}${method}: Rs. ${Number(fund.amount) || 0}\n`;
+        });
+      }
+      reportText += `TOTAL TODAY'S FUND ADDITIONS: Rs. ${dailyFundsAddedTotal}\n`;
       reportText += `-------------------------------------\n`;
       reportText += `TOTAL PAID SALES:    Rs. ${grandPaid}\n`;
       reportText += `TOTAL SHIFT REVENUE: Rs. ${shiftBreakdown.totalRevenue}\n`;
@@ -5248,6 +6133,10 @@
     function editStation(id) {
       const s = stations.find(x => x.id === id);
       if (!s) return;
+      if (s.active) {
+        showToast('Cannot configure a station with an active session.', 'error');
+        return;
+      }
       document.getElementById('edit-station-id').value = s.id;
       document.getElementById('station-name-input').value = s.name;
       document.getElementById('station-type-input').value = s.type;
@@ -5301,6 +6190,7 @@
       saveStationsToStorage();
       closeStationModal();
       renderStations();
+      renderStationConfigurations();
     }
 
     function deleteStation(id) {
@@ -5310,9 +6200,11 @@
         showToast('Cannot delete a running station. Settle or cancel first.', 'error');
         return;
       }
+      if (!confirm(`Delete station "${s.name}"? This cannot be undone.`)) return;
       stations = stations.filter(x => x.id !== id);
       saveStationsToStorage();
       renderStations();
+      renderStationConfigurations();
       showToast(`Removed station #${id}`, 'info');
     }
 
@@ -5336,7 +6228,11 @@
       }
 
       if (tabId === 'billing') applyDateFilter();
-      if (tabId === 'cafe') renderCafe();
+      if (tabId === 'station-config') renderStationConfigurations();
+      if (tabId === 'cafe') {
+        renderCafe();
+        renderCafeSalesReport();
+      }
       if (tabId === 'players') renderPlayerFiles();
       if (tabId === 'unpaid') renderAllTimeUnpaid();
       if (tabId === 'expenses') renderExpensesTab();
@@ -5679,6 +6575,7 @@
       renderStations();
       renderCafe();
       renderCafeCart();
+      renderCafeSalesReport();
       applyDateFilter();
       updateHeaderRevenue();
     };

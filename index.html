@@ -1288,7 +1288,7 @@
             <input type="number" id="adj-amount-input" min="1" step="1" required placeholder="500" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-amber-400 font-bold font-mono outline-none focus:border-amber-400">
           </div>
           <div>
-            <label class="block text-slate-300 font-semibold mb-1">Category</label>
+            <label id="adj-category-label" class="block text-slate-300 font-semibold mb-1">Category</label>
             <select id="adj-category-input" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-slate-100 outline-none focus:border-amber-400">
               <option value="Maintenance">Equipment / Table Maintenance</option>
               <option value="Rent/Bills">Rent & Utilities</option>
@@ -1744,7 +1744,7 @@
       
       { 
         id: 7, 
-        name: "PS5 Disc", 
+        name: "PS5 1",
         type: "ps5", 
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -1760,7 +1760,7 @@
       },
       { 
         id: 8, 
-        name: "PS5 Slim", 
+        name: "PS5 2",
         type: "ps5", 
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -1776,7 +1776,7 @@
       },
       {
         id: 11,
-        name: "PS5 Digital",
+        name: "PS5 3",
         type: "ps5",
         hourlyRate: 100,
         halfHourlyRate: 60,
@@ -1987,18 +1987,18 @@
           stationConfigurationUpdated = true;
         }
       } else if (station.id === 7) {
-        if (station.name !== "PS5 Disc") {
-          station.name = "PS5 Disc";
+        if (station.name !== "PS5 1") {
+          station.name = "PS5 1";
           stationConfigurationUpdated = true;
         }
       } else if (station.id === 8) {
-        if (station.name !== "PS5 Slim") {
-          station.name = "PS5 Slim";
+        if (station.name !== "PS5 2") {
+          station.name = "PS5 2";
           stationConfigurationUpdated = true;
         }
       } else if (station.id === 11) {
-        if (station.name !== "PS5 Digital") {
-          station.name = "PS5 Digital";
+        if (station.name !== "PS5 3") {
+          station.name = "PS5 3";
           stationConfigurationUpdated = true;
         }
       }
@@ -4738,8 +4738,19 @@
       const btnAdd = document.getElementById('btn-mode-add');
       const submitBtn = document.getElementById('adj-submit-btn');
       const titleLabel = document.getElementById('adj-title-label');
+      const categoryLabel = document.getElementById('adj-category-label');
+      const categorySelect = document.getElementById('adj-category-input');
 
       if (mode === 'deduct') {
+        categoryLabel.innerText = 'Category';
+        categorySelect.innerHTML = `
+          <option value="Maintenance">Equipment / Table Maintenance</option>
+          <option value="Rent/Bills">Rent & Utilities</option>
+          <option value="Snacks Restock">Café Stock Purchase</option>
+          <option value="Cafe Expense">Café Expense</option>
+          <option value="Staff/Salary">Staff / Wages</option>
+          <option value="Other">Other Business Expense</option>
+        `;
         btnDeduct.className = 'py-2 rounded-xl font-bold text-xs border border-rose-500/40 bg-rose-500/10 text-rose-300 flex items-center justify-center gap-1.5 transition';
         btnAdd.className = 'py-2 rounded-xl font-bold text-xs border border-slate-700 bg-slate-950 text-slate-400 hover:text-emerald-300 flex items-center justify-center gap-1.5 transition';
         submitBtn.className = 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition shadow-md shadow-rose-600/20';
@@ -4747,6 +4758,11 @@
         titleLabel.innerText = 'Expense Reason / Purchase Title';
         document.getElementById('adj-title-input').placeholder = 'e.g. Table Cloth, Rent, Cues, Snacks Stock';
       } else {
+        categoryLabel.innerText = 'Payment Method';
+        categorySelect.innerHTML = `
+          <option value="UPI">UPI</option>
+          <option value="Cash">Cash</option>
+        `;
         btnAdd.className = 'py-2 rounded-xl font-bold text-xs border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 flex items-center justify-center gap-1.5 transition';
         btnDeduct.className = 'py-2 rounded-xl font-bold text-xs border border-slate-700 bg-slate-950 text-slate-400 hover:text-rose-300 flex items-center justify-center gap-1.5 transition';
         submitBtn.className = 'px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition shadow-md shadow-emerald-500/20';
@@ -4761,6 +4777,7 @@
       const title = document.getElementById('adj-title-input').value.trim();
       const amount = parseFloat(document.getElementById('adj-amount-input').value);
       const category = document.getElementById('adj-category-input').value;
+      const adjustmentType = currentAdjustMode;
 
       if (!title || isNaN(amount) || amount <= 0) {
         showToast('Please enter a valid title and positive amount.', 'error');
@@ -4770,13 +4787,13 @@
       const adjustments = JSON.parse(localStorage.getItem('gz_alltime_adjustments') || '[]');
       const adjustment = {
         id: Date.now(),
-        type: currentAdjustMode,
+        type: adjustmentType,
         title: title,
         amount: Math.round(amount),
         category: category,
         timestamp: new Date().toLocaleString()
       };
-      if (currentAdjustMode === 'deduct' && category === 'Cafe Expense') {
+      if (adjustmentType === 'deduct' && category === 'Cafe Expense') {
         adjustment.shiftStarted = shiftStartTime;
       }
       adjustments.unshift(adjustment);
@@ -4785,7 +4802,7 @@
       updateHeaderRevenue();
       openAllTimeAdjustModal();
       document.getElementById('alltime-adjust-form').reset();
-      showToast(currentAdjustMode === 'deduct' ? `Deducted ₹${Math.round(amount)} expense.` : `Added ₹${Math.round(amount)} to balance.`, 'success');
+      showToast(adjustmentType === 'deduct' ? `Deducted ₹${Math.round(amount)} expense.` : `Added ₹${Math.round(amount)} to balance.`, 'success');
     }
 
     function submitCafeExpense(event) {
